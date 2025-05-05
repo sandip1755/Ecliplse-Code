@@ -842,6 +842,7 @@ public class Admin_Sanction_Application_Creation {
 
 	@Test(priority = 6,dependsOnMethods = "ESS_Sanction_Applicant_Side_Login")
 	public static void ESS_Sanction_Applicant_Side_Application_Finding() throws Exception {
+		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
 		String Sanction_Application_ID = Sanction_Applicant_Details.get_Applicant_Sanction_Application_ID();
 		ds.ImpWait(5);
 		
@@ -859,6 +860,7 @@ public class Admin_Sanction_Application_Creation {
 
 		int total_Records = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
 
+
 		int Application_ID_Column_No = 0;
 		int Employee_Code_Column_No = 0;
 		int Branch_Column_No = 0;
@@ -871,6 +873,8 @@ public class Admin_Sanction_Application_Creation {
 		int Applied_By_Column_No = 0;
 		int Manager_Column_No = 0;
 		int Status_Column_No = 0;
+		int View_Column_No = 0;
+		
 		
 		boolean Employee_Code_Column_Displayed = false;
 		boolean Branch_Column_Displayed = false;
@@ -883,6 +887,7 @@ public class Admin_Sanction_Application_Creation {
 		boolean Applied_By_Column_Displayed = false;
 		boolean Manager_Column_Displayed = false;
 		boolean Status_Column_Displayed = false;
+		boolean View_Column_Displayed = false;
 		
 
 		int totalTableHeaders = ds.xTotalRecords("//table[@id='tblrp']//thead//td");
@@ -948,6 +953,11 @@ public class Admin_Sanction_Application_Creation {
 			if(HeaderName.contains("Status")) {
 				Status_Column_Displayed = true;
 				Status_Column_No = i;
+			}
+			
+			if(HeaderName.contains("View")) {
+				View_Column_Displayed = true;
+				View_Column_No = i;
 			}
 
 			
@@ -1113,8 +1123,26 @@ public class Admin_Sanction_Application_Creation {
 					}
 				}
 				
+				if (View_Column_Displayed == true) {
+					ds.xClick(BaseXpath + "[" + a + "]/td[" + View_Column_No + "]/a");
+					String domain = Sanction_Applicant_Details.get_Applicant_Login_ID().split("@")[1];
+					
+					for(int aa=1;aa<=8;aa++) {
+						String ApproverID=ds.XpGetText("//tr[@id='ctl00_ContentPlaceHolder2_trTrack']//tr[2]/td["+(aa+1)+"]/div");
+						if(!(ApproverID.isBlank()||ApproverID.isEmpty())) {
+							ApproverID=ApproverID.split("Manager")[1].split(":")[1].split("-")[0].replace(" ", "");
+							System.out.println("Approver ID="+ApproverID);
+							Sanction_Application_Creation.getRow(12).createCell(1).setCellValue(aa);
+							Sanction_Application_Creation.getRow(aa+12).createCell(1).setCellValue(ApproverID+"@"+domain);
+						}else {
+							break;
+						}
+					}
+					ex.SanctionApplicationFileWrite();
+				}
+				
 				if(pic ==true) {						
-					ds.TakeScreenshotOnImage("Application details was not showing properly in records table In ESS Side ",Issues,FolderName);
+					ds.TakeScreenshotOnImage("Application details was not showing properly in records table In ESS Applicant Side ",Issues,FolderName);
 				}
 
 				ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");

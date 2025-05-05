@@ -68,6 +68,7 @@ public class Admin_Sanction_Application_Approval {
 		int Applied_By_Column_No = 0;
 		int Manager_Column_No = 0;
 		int Status_Column_No = 0;
+		int Employee_Name_Column_No = 0;
 		
 		boolean Employee_Code_Column_Displayed = false;
 		boolean Branch_Column_Displayed = false;
@@ -80,6 +81,7 @@ public class Admin_Sanction_Application_Approval {
 		boolean Applied_By_Column_Displayed = false;
 		boolean Manager_Column_Displayed = false;
 		boolean Status_Column_Displayed = false;
+		boolean Employee_Name_Column_Displayed = false;
 		
 
 		int totalTableHeaders = ds.xTotalRecords("//table[@id='tblrp']/thead//td");
@@ -109,6 +111,11 @@ public class Admin_Sanction_Application_Approval {
 			if(HeaderName.contains("Employee Code")) {
 				Employee_Code_Column_Displayed = true;
 				Employee_Code_Column_No = i;
+			}
+
+			if(HeaderName.contains("Employee Name")) {
+				Employee_Name_Column_Displayed = true;
+				Employee_Name_Column_No = i;
 			}
 
 			if(HeaderName.contains("Branch Name")) {
@@ -164,7 +171,8 @@ public class Admin_Sanction_Application_Approval {
 			
 		}
 
-		//String Expected_Reporting_Manager= Sanction_Applicant_Details.get_Applicant_Reporting_Manager();		
+		//String Expected_Reporting_Manager= Sanction_Applicant_Details.get_Applicant_Reporting_Manager();
+		String Expected_Employee_Name = Sanction_Applicant_Details.get_Applicant_User_Name();
 		String Expected_Employee_Code = Sanction_Applicant_Details.get_Applicant_User_ID();
 		String Expected_Month			 = Sanction_Applicant_Details.get_Sanction_Month();
 		int Expected_Year				 = Sanction_Applicant_Details.get_Sanction_Year();
@@ -201,6 +209,19 @@ public class Admin_Sanction_Application_Approval {
 					}
 
 				}
+				
+				if(Employee_Name_Column_Displayed==true){
+					String Actual_Employee_Name = ds.XpGetText((BaseXpath+"["+a+"]/td["+Employee_Name_Column_No+"]"));
+
+					if(Actual_Employee_Name.equalsIgnoreCase(Expected_Employee_Name)) {
+						ds.makeGreen("x", (BaseXpath+"["+a+"]/td["+Employee_Name_Column_No+"]"));
+					}else {
+						ds.makeRed("x", (BaseXpath+"["+a+"]/td["+Employee_Name_Column_No+"]"));
+						pic = true;
+						Issues = Issues+"\n"+"Expected: "+Expected_Employee_Name+" Actual: "+Actual_Employee_Name;
+					}
+				}				
+				
 				if (Branch_Column_Displayed == true) {
 					String Actual_Branch = ds.XpGetText(BaseXpath + "[" + a + "]/td[" + Branch_Column_No + "]");
 
@@ -640,7 +661,6 @@ public class Admin_Sanction_Application_Approval {
         testng.run();	
 	}
 	
-
 
 	
 	

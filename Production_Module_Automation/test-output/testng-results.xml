@@ -1,97 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+<testng-results ignored="0" total="11" passed="11" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-<<<<<<< HEAD
-  <suite started-at="2025-05-05T16:08:52 IST" name="Default suite" finished-at="2025-05-05T16:08:54 IST" duration-ms="2182">
+  <suite started-at="2025-05-05T18:49:01 IST" name="Admin_Sanction_Application_And_Approval Suite" finished-at="2025-05-05T18:54:14 IST" duration-ms="312916">
     <groups>
     </groups>
-    <test started-at="2025-05-05T16:08:52 IST" name="Default test" finished-at="2025-05-05T16:08:54 IST" duration-ms="2182">
+    <test started-at="2025-05-05T18:49:01 IST" name="Admin Side Sanction Application And Approval Testing" finished-at="2025-05-05T18:54:14 IST" duration-ms="312916">
       <class name="ESS_Side.Sanction_Approval_Flow_Multi_Level">
-        <test-method signature="Approvals()[pri:0, instance:ESS_Side.Sanction_Approval_Flow_Multi_Level@659eef7]" started-at="2025-05-05T16:08:52 IST" name="Approvals" finished-at="2025-05-05T16:08:54 IST" duration-ms="2067" status="FAIL">
-          <exception class="java.lang.ExceptionInInitializerError">
-            <full-stacktrace>
-              <![CDATA[java.lang.ExceptionInInitializerError
-at ESS_Side.ESS_Sanction_Application_Approval.<clinit>(ESS_Sanction_Application_Approval.java:13)
-at ESS_Side.Sanction_Approval_Flow_Multi_Level.Approvals(Sanction_Approval_Flow_Multi_Level.java:98)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-=======
-  <suite started-at="2025-05-02T19:21:07 IST" name="Default suite" finished-at="2025-05-02T19:21:07 IST" duration-ms="192">
-    <groups>
-    </groups>
-    <test started-at="2025-05-02T19:21:07 IST" name="Default test" finished-at="2025-05-02T19:21:07 IST" duration-ms="192">
-      <class name="CommonClasses.Sanction_Data_Providers">
-        <test-method signature="testApproval(int)[pri:0, instance:CommonClasses.Sanction_Data_Providers@15f861ee]" started-at="2025-05-02T19:21:07 IST" name="testApproval" finished-at="2025-05-02T19:21:07 IST" duration-ms="0" status="FAIL">
-          <exception class="org.testng.TestNGException">
-            <message>
-              <![CDATA[
-Parameter 'approvalLevel' is required by @Test on method testApproval but has not been marked @Optional or defined
-in C:\Users\Heli\AppData\Local\Temp\testng-eclipse-1090093196\testng-customsuite.xml]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.testng.TestNGException: 
-Parameter 'approvalLevel' is required by @Test on method testApproval but has not been marked @Optional or defined
-in C:\Users\Heli\AppData\Local\Temp\testng-eclipse-1090093196\testng-customsuite.xml
-at org.testng.internal.Parameters.createParams(Parameters.java:289)
-at org.testng.internal.Parameters.createParametersForMethod(Parameters.java:377)
-at org.testng.internal.Parameters.createParameters(Parameters.java:721)
-at org.testng.internal.Parameters.handleParameters(Parameters.java:895)
-at org.testng.internal.Parameters.handleParameters(Parameters.java:762)
-at org.testng.internal.ParameterHandler.handleParameters(ParameterHandler.java:60)
-at org.testng.internal.ParameterHandler.createParameters(ParameterHandler.java:39)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:771)
->>>>>>> e4eb1eb381f1529a4ae80be7f394e2c4f5a73425
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-at org.testng.TestRunner.privateRun(TestRunner.java:770)
-at org.testng.TestRunner.run(TestRunner.java:591)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-at org.testng.TestNG.runSuites(TestNG.java:1032)
-at org.testng.TestNG.run(TestNG.java:1000)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-<<<<<<< HEAD
-Caused by: java.lang.IllegalArgumentException: Extension must exist: C:\Users\Heli\eclipse-workspace\Production_Module_Automation\Chrome_Extensions\SelectorsHubChromeExtension.crx
-at org.openqa.selenium.internal.Require$FileChecker.isFile(Require.java:270)
-at org.openqa.selenium.chromium.ChromiumOptions.lambda$addExtensions$2(ChromiumOptions.java:161)
-at java.base/java.util.Arrays$ArrayList.forEach(Arrays.java:4305)
-at org.openqa.selenium.chromium.ChromiumOptions.addExtensions(ChromiumOptions.java:161)
-at org.openqa.selenium.chromium.ChromiumOptions.addExtensions(ChromiumOptions.java:150)
-at BaseSetup.DriverSetup.ChromeDriver(DriverSetup.java:59)
-at BaseSetup.DriverSetup.<clinit>(DriverSetup.java:47)
-... 28 more
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.ExceptionInInitializerError -->
+        <test-method signature="Approvals()[pri:0, instance:ESS_Side.Sanction_Approval_Flow_Multi_Level@667a467f]" started-at="2025-05-05T18:50:48 IST" name="Approvals" finished-at="2025-05-05T18:54:14 IST" duration-ms="206259" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Approvals -->
       </class> <!-- ESS_Side.Sanction_Approval_Flow_Multi_Level -->
-=======
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.testng.TestNGException -->
+      <class name="Admin_Side.Admin_Sanction_Application_Creation">
+        <test-method signature="Sanction_Admin_Login()[pri:1, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:49:05 IST" name="Sanction_Admin_Login" finished-at="2025-05-05T18:49:32 IST" duration-ms="27559" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- testApproval -->
-      </class> <!-- CommonClasses.Sanction_Data_Providers -->
->>>>>>> e4eb1eb381f1529a4ae80be7f394e2c4f5a73425
-    </test> <!-- Default test -->
-  </suite> <!-- Default suite -->
+        </test-method> <!-- Sanction_Admin_Login -->
+        <test-method signature="Admin_Sanction_Application_Navigation()[pri:1, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:49:32 IST" name="Admin_Sanction_Application_Navigation" finished-at="2025-05-05T18:49:35 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.Sanction_Admin_Login" duration-ms="2424" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Sanction_Application_Navigation -->
+        <test-method signature="Admin_Sanction_Application_Existing_Application_IDs_Storing()[pri:2, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:49:35 IST" name="Admin_Sanction_Application_Existing_Application_IDs_Storing" finished-at="2025-05-05T18:49:39 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.Admin_Sanction_Application_Navigation" duration-ms="4672" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Sanction_Application_Existing_Application_IDs_Storing -->
+        <test-method signature="Admin_Sanction_Application_Creating()[pri:3, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:49:39 IST" name="Admin_Sanction_Application_Creating" finished-at="2025-05-05T18:50:14 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.Admin_Sanction_Application_Navigation" duration-ms="34991" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Sanction_Application_Creating -->
+        <test-method signature="Admin_Sanction_Applicant_Side_Application_Finding()[pri:3, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:14 IST" name="Admin_Sanction_Applicant_Side_Application_Finding" finished-at="2025-05-05T18:50:21 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.Admin_Sanction_Application_Creating" duration-ms="6527" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Sanction_Applicant_Side_Application_Finding -->
+        <test-method signature="Admin_Saved_Sanction_Application_Validation_and_Recheck_Data()[pri:4, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:21 IST" name="Admin_Saved_Sanction_Application_Validation_and_Recheck_Data" finished-at="2025-05-05T18:50:27 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.Admin_Sanction_Applicant_Side_Application_Finding" duration-ms="6435" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Saved_Sanction_Application_Validation_and_Recheck_Data -->
+        <test-method signature="ESS_Sanction_Applicant_Side_Login()[pri:5, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:27 IST" name="ESS_Sanction_Applicant_Side_Login" finished-at="2025-05-05T18:50:37 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.Admin_Sanction_Application_Creating" duration-ms="9798" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Sanction_Applicant_Side_Login -->
+        <test-method signature="ESS_Sanction_Applicant_Side_Application_Finding()[pri:6, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:37 IST" name="ESS_Sanction_Applicant_Side_Application_Finding" finished-at="2025-05-05T18:50:44 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.ESS_Sanction_Applicant_Side_Login" duration-ms="7290" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Sanction_Applicant_Side_Application_Finding -->
+        <test-method signature="ESS_Sanction_Applicant_Side_Application_Data_Validation()[pri:7, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:45 IST" name="ESS_Sanction_Applicant_Side_Application_Data_Validation" finished-at="2025-05-05T18:50:48 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.ESS_Sanction_Applicant_Side_Application_Finding" duration-ms="3110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Sanction_Applicant_Side_Application_Data_Validation -->
+        <test-method signature="Sanction_Applicant_LogOut()[pri:7, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:48 IST" name="Sanction_Applicant_LogOut" finished-at="2025-05-05T18:50:48 IST" depends-on-methods="Admin_Side.Admin_Sanction_Application_Creation.ESS_Sanction_Applicant_Side_Application_Data_Validation" duration-ms="151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Sanction_Applicant_LogOut -->
+        <test-method is-config="true" signature="All_Files_close()[pri:0, instance:Admin_Side.Admin_Sanction_Application_Creation@64420e34]" started-at="2025-05-05T18:50:48 IST" name="All_Files_close" finished-at="2025-05-05T18:50:48 IST" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- All_Files_close -->
+      </class> <!-- Admin_Side.Admin_Sanction_Application_Creation -->
+    </test> <!-- Admin Side Sanction Application And Approval Testing -->
+  </suite> <!-- Admin_Sanction_Application_And_Approval Suite -->
 </testng-results>

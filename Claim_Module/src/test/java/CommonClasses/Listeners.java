@@ -16,7 +16,7 @@ import BaseSetup.DriverSetup;
 
 public class Listeners implements ITestListener {
 
-	static WebDriver driver = DriverSetup.driver;
+	//static WebDriver driver = DriverSetup.driver;
 	private static ExtentReports extent;
 	private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 	private static String ScreenShotsFileLocation=System.getProperty("user.dir")+("\\Claim_Files\\Claim_Issues_Pictures\\");
@@ -60,6 +60,8 @@ public class Listeners implements ITestListener {
 		String FileName = result.getTestName();
 
 		test.get().fail(result.getThrowable(), MediaEntityBuilder.createScreenCaptureFromPath(ScreenShotsFileLocation,FileName).build());
+		
+		
 	}
 
 	@Override

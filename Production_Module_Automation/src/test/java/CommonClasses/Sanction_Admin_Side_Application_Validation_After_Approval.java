@@ -70,6 +70,7 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 		int Applied_By_Column_No = 0;
 		int Manager_Column_No = 0;
 		int Status_Column_No = 0;
+		int Employee_Name_Column_No = 0;
 		
 		boolean Employee_Code_Column_Displayed = false;
 		boolean Branch_Column_Displayed = false;
@@ -82,6 +83,7 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 		boolean Applied_By_Column_Displayed = false;
 		boolean Manager_Column_Displayed = false;
 		boolean Status_Column_Displayed = false;
+		boolean Employee_Name_Column_Displayed = false;
 		
 
 		int totalTableHeaders = ds.xTotalRecords("//table[@id='tblrp']/thead//td");
@@ -111,6 +113,11 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 			if(HeaderName.contains("Employee Code")) {
 				Employee_Code_Column_Displayed = true;
 				Employee_Code_Column_No = i;
+			}
+
+			if(HeaderName.contains("Employee Name")) {
+				Employee_Name_Column_Displayed = true;
+				Employee_Name_Column_No = i;
 			}
 
 			if(HeaderName.contains("Branch Name")) {
@@ -166,7 +173,8 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 			
 		}
 
-		//String Expected_Reporting_Manager= Sanction_Applicant_Details.get_Applicant_Reporting_Manager();		
+		//String Expected_Reporting_Manager= Sanction_Applicant_Details.get_Applicant_Reporting_Manager();
+		String Expected_Employee_Name = Sanction_Applicant_Details.get_Applicant_User_Name();
 		String Expected_Employee_Code = Sanction_Applicant_Details.get_Applicant_User_ID();
 		String Expected_Month			 = Sanction_Applicant_Details.get_Sanction_Month();
 		int Expected_Year				 = Sanction_Applicant_Details.get_Sanction_Year();
@@ -201,8 +209,19 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 						pic = true;
 						Issues = Issues+"\n"+"Expected: "+Expected_Employee_Code+" Actual: "+Actual_Employee_Code;
 					}
-
 				}
+				
+				if(Employee_Name_Column_Displayed==true){
+					String Actual_Employee_Name = ds.XpGetText((BaseXpath+"["+a+"]/td["+Employee_Name_Column_No+"]"));
+
+					if(Actual_Employee_Name.equalsIgnoreCase(Expected_Employee_Name)) {
+						ds.makeGreen("x", (BaseXpath+"["+a+"]/td["+Employee_Name_Column_No+"]"));
+					}else {
+						ds.makeRed("x", (BaseXpath+"["+a+"]/td["+Employee_Name_Column_No+"]"));
+						pic = true;
+						Issues = Issues+"\n"+"Expected: "+Expected_Employee_Name+" Actual: "+Actual_Employee_Name;
+					}
+				}	
 				if (Branch_Column_Displayed == true) {
 					String Actual_Branch = ds.XpGetText(BaseXpath + "[" + a + "]/td[" + Branch_Column_No + "]");
 
@@ -350,9 +369,6 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 		ds.ImpWait(5);
 		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
 
-		ds.xClick("//label[normalize-space()='Approved/Rejected']");
-		Thread.sleep(3000);
-		
 		//Element ID Values
 		String monthID = "ctl00_ContentPlaceHolder2_ddlmonth";
 		String yearID = "ctl00_ContentPlaceHolder2_ddlYear_WhosOff";
@@ -614,4 +630,105 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
 	}
 
 
+
+	@Test(priority = 1,dependsOnMethods = "Admin_Sanction_Approved_Sanction_Application_Validation_After_Approval")	
+	public static void Admin_Sanction_Pending_Side_Application_Finding_After_Approval() throws Exception {
+
+		ds.ImpWait(5);
+		
+		ds.xClick("//span[normalize-space()='Loan/Claim']");
+		ds.xClick("//span[normalize-space()='Production']");
+		ds.xClick("//span[normalize-space()='Sanction Strength Application']");
+		Thread.sleep(2000);
+		
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_month", Sanction_Applicant_Details.get_Sanction_Month());
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_year", Sanction_Applicant_Details.get_Sanction_Year());
+		ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Sanc");
+		Thread.sleep(2000);
+		try {
+			ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
+			Thread.sleep(2000);
+		} catch (Exception e) {
+		
+		}
+
+		
+		int Application_ID_Column_No = 0;
+		int Employee_Code_Column_No = 0;
+		
+		
+		boolean Employee_Code_Column_Displayed = false;
+		
+		
+
+		int totalTableHeaders = ds.xTotalRecords("//table[@id='tblrp']//th");
+
+		String Issues = "";
+		
+		String BaseXpath = "//table[@id='tblrp']/tbody//tr";
+
+		int total_Records = ds.xTotalRecords(BaseXpath)-1;
+		
+		if(total_Records == 0) {
+			ds.TakeScreenshotOnImage("Sanction Application ID was Not Found in the Admin Side After Approval ","Sanction Application ID was Not Found in the Admin Side ",FolderName);
+			Assert.assertTrue(false);
+			
+		}
+		
+		for(int i=1; i<= totalTableHeaders; i++) {
+
+			String HeaderName = ds.XpGetText("//table[@id='tblrp']//th["+i+"]");
+
+			if(HeaderName.contains("Application ID")) {
+				Application_ID_Column_No = i;
+			}
+
+			if(HeaderName.contains("Employee Code")) {
+				Employee_Code_Column_Displayed = true;
+				Employee_Code_Column_No = i;
+			}
+		}
+
+		//String Expected_Reporting_Manager= Sanction_Applicant_Details.get_Applicant_Reporting_Manager();
+		String Expected_Employee_Code = Sanction_Applicant_Details.get_Applicant_User_ID();
+		String Sanction_Application_ID = Sanction_Applicant_Details.get_Applicant_Sanction_Application_ID();
+
+		
+		
+
+		boolean ApplicationFound=false;
+		
+		for(int a =1; a<=total_Records;a++) {
+			String ID = ds.XpGetText(BaseXpath+"["+a+"]/td["+Application_ID_Column_No+"]/a");
+			
+			if(ID.equalsIgnoreCase(Sanction_Application_ID)) {
+				
+				ApplicationFound=true;
+				
+				ds.makeRed("x", (BaseXpath+"["+a+"]/td["+Application_ID_Column_No+"]/a"));
+
+				// If application ID is matched with the Expected id then validation begun
+				if(Employee_Code_Column_Displayed==true){
+					String Actual_Employee_Code = ds.XpGetText((BaseXpath+"["+a+"]/td["+Employee_Code_Column_No+"]"));
+
+					if(Actual_Employee_Code.equalsIgnoreCase(Expected_Employee_Code)) {
+						ds.makeGreen("x", (BaseXpath+"["+a+"]/td["+Employee_Code_Column_No+"]"));
+					}else {
+						ds.makeRed("x", (BaseXpath+"["+a+"]/td["+Employee_Code_Column_No+"]"));
+						Issues = Issues+"\n"+"Expected: "+Expected_Employee_Code+" Actual: "+Actual_Employee_Code;
+					}
+
+				}
+				break;
+			}
+		}
+
+		if(ApplicationFound==true) {
+			ds.TakeScreenshotOnImage("Sanction Application Was still showing In the Pending Table In Admin Sanction Application side After Approval  ",Issues,FolderName);
+		}
+
+	}
+
+
+    
 }

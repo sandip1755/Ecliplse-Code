@@ -1,5 +1,7 @@
 package CommonClasses;
 
+import java.io.IOException;
+
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -15,20 +17,19 @@ import BaseSetup.DriverSetup;
 
 public class Listeners implements ITestListener {
 
-	static WebDriver driver = DriverSetup.driver;
+	private static DriverSetup ds = new DriverSetup();
 	private static ExtentReports extent;
 	private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
-	private static String ScreenShotsFileLocation=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\");
 
 	@Override
 	public void onFinish(ITestContext result) {
 		extent.flush();
-		
+
 	}
 
 	@Override
 	public void onStart(ITestContext result) {
-		
+
 		ProductionExcelFIleHandler ex= new ProductionExcelFIleHandler();
 		try {
 			ex.ProductionAdminFileOpen();
@@ -39,10 +40,10 @@ public class Listeners implements ITestListener {
 
 		ExtentSparkReporter htmlReporter = new ExtentSparkReporter(System.getProperty("user.dir") + ("\\extentReports.html"));
 		htmlReporter.config().setTheme(Theme.STANDARD);
-		htmlReporter.config().setDocumentTitle("Test Report For Travel");
-		htmlReporter.config().setReportName("Travel Automation Test Report");
+		htmlReporter.config().setDocumentTitle("Test Report For Production Module");
+		htmlReporter.config().setReportName("Production Module Automation Test Report");
 
-		
+
 		extent = new ExtentReports();
 		extent.attachReporter(htmlReporter);
 		extent.setSystemInfo("User Name", "Krishna");
@@ -55,11 +56,15 @@ public class Listeners implements ITestListener {
 
 	@Override
 	public void onTestFailure(ITestResult result)  {
-		String FileName = result.getTestName();
 
-		test.get().fail(result.getThrowable(), MediaEntityBuilder.createScreenCaptureFromPath(ScreenShotsFileLocation,FileName).build());
-	
-		
+		System.out.println("Test Failed Due to "+result.getThrowable());
+
+		try {
+			ds.TakeScreenshotOnImage(result.getInstanceName(),"Due To :"+result.getThrowable(),result.getInstance().getClass().getSimpleName());
+		} catch (IOException e) {
+			
+		}
+
 	}
 
 	@Override
@@ -71,14 +76,14 @@ public class Listeners implements ITestListener {
 	public void onTestStart(ITestResult result) {
 		ExtentTest extentTest = extent.createTest(result.getMethod().getMethodName());
 		test.set(extentTest);
-		
+
 	}
 
 	@Override
 	public void onTestSuccess(ITestResult result) {
 		test.get().pass("Test Passed");
 		System.out.println("Test Case: "+result.getMethod().getMethodName()+" is Passed");
-		
+
 	}
 
 }

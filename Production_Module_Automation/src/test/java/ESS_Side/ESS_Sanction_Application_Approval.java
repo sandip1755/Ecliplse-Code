@@ -1242,7 +1242,7 @@ public class ESS_Sanction_Application_Approval {
 	}
 
 	@Test(dependsOnMethods = "Sanction_Approver_LogOut")
-	public static void Sanction_Approved_Validation_In_Admin_And_ESS_Side() throws Exception {
+	public static void Sanction_Approved_Validation_In_ESS_Side() throws Exception {
 		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();
 		
 		if(Level==totalApprovalLevels) {
@@ -1253,6 +1253,18 @@ public class ESS_Sanction_Application_Approval {
 			CommonClasses. Sanction_ESS_Applicant_Side_Application_Validation_After_Approval.FolderName =FolderName;
 			testng.run();
 			
+		}		
+		
+	}
+
+
+	@Test(dependsOnMethods = "Sanction_Approver_LogOut")
+	public static void Sanction_Approved_Validation_In_Admin_Side() throws Exception {
+		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();
+		
+		if(Level==totalApprovalLevels) {
+			TestNG testng = new TestNG();
+		
 			// Add the test class you want to run
 			testng.setTestClasses(new Class[] { CommonClasses.Sanction_Admin_Side_Application_Validation_After_Approval.class });
 			CommonClasses. Sanction_Admin_Side_Application_Validation_After_Approval.FolderName =FolderName;
@@ -1261,6 +1273,5 @@ public class ESS_Sanction_Application_Approval {
 		}		
 		
 	}
-
 
 }

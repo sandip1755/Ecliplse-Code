@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ESS_Sanction_Application_Admin_Side_Approval Suite">
+
+<listeners>
+		<listener class-name="CommonClasses.Listeners" />
+</listeners>
+  <test thread-count="5" name="ESS Side Sanction Application Andn Admin Side Approval Testing">
+    <classes>
+    
+	 <class name="ESS_Side.ESS_Sanction_Application_Creation"/>
+	 <class name="Admin_Side.Admin_Sanction_Application_Approval"/>
+     
+    </classes>
+  </test> <!-- Admin Side Sanction Application And Approval Testing -->
+</suite> <!-- Admin_Sanction_Application_And_Approval Suite -->

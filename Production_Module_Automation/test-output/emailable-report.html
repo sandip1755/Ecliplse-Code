@@ -8,70 +8,21 @@
 <body>
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
-<tr><th colspan="7">Default suite</th></tr>
-<<<<<<< HEAD
-<tr><td><a href="#t0">Default test</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">2,182</td><td></td><td></td></tr>
+<tr><th colspan="7">Admin_Sanction_Application_And_Approval Suite</th></tr>
+<tr><td><a href="#t0">Admin Side Sanction Application And Approval Testing</a></td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">312,916</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">ESS_Side.Sanction_Approval_Flow_Multi_Level</td><td><a href="#m0">Approvals</a></td><td rowspan="1">1746441532828</td><td rowspan="1">2067</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Admin_Sanction_Application_And_Approval Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Admin Side Sanction Application And Approval Testing &#8212; passed</th></tr><tr class="passedeven"><td rowspan="10">Admin_Side.Admin_Sanction_Application_Creation</td><td><a href="#m0">Admin_Sanction_Applicant_Side_Application_Finding</a></td><td rowspan="1">1746451214939</td><td rowspan="1">6527</td></tr><tr class="passedeven"><td><a href="#m1">Admin_Sanction_Application_Creating</a></td><td rowspan="1">1746451179946</td><td rowspan="1">34991</td></tr><tr class="passedeven"><td><a href="#m2">Admin_Sanction_Application_Existing_Application_IDs_Storing</a></td><td rowspan="1">1746451175268</td><td rowspan="1">4672</td></tr><tr class="passedeven"><td><a href="#m3">Admin_Sanction_Application_Navigation</a></td><td rowspan="1">1746451172841</td><td rowspan="1">2424</td></tr><tr class="passedeven"><td><a href="#m4">Admin_Saved_Sanction_Application_Validation_and_Recheck_Data</a></td><td rowspan="1">1746451221468</td><td rowspan="1">6435</td></tr><tr class="passedeven"><td><a href="#m5">ESS_Sanction_Applicant_Side_Application_Data_Validation</a></td><td rowspan="1">1746451245001</td><td rowspan="1">3110</td></tr><tr class="passedeven"><td><a href="#m6">ESS_Sanction_Applicant_Side_Application_Finding</a></td><td rowspan="1">1746451237709</td><td rowspan="1">7290</td></tr><tr class="passedeven"><td><a href="#m7">ESS_Sanction_Applicant_Side_Login</a></td><td rowspan="1">1746451227908</td><td rowspan="1">9798</td></tr><tr class="passedeven"><td><a href="#m8">Sanction_Admin_Login</a></td><td rowspan="1">1746451145255</td><td rowspan="1">27559</td></tr><tr class="passedeven"><td><a href="#m9">Sanction_Applicant_LogOut</a></td><td rowspan="1">1746451248115</td><td rowspan="1">151</td></tr><tr class="passedodd"><td rowspan="1">ESS_Side.Sanction_Approval_Flow_Multi_Level</td><td><a href="#m10">Approvals</a></td><td rowspan="1">1746451248283</td><td rowspan="1">206259</td></tr></tbody>
 </table>
-<h2>Default test</h2><h3 id="m0">ESS_Side.Sanction_Approval_Flow_Multi_Level#Approvals</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.ExceptionInInitializerError
-	at ESS_Side.ESS_Sanction_Application_Approval.&lt;clinit&gt;(ESS_Sanction_Application_Approval.java:13)
-	at ESS_Side.Sanction_Approval_Flow_Multi_Level.Approvals(Sanction_Approval_Flow_Multi_Level.java:98)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-=======
-<tr><td><a href="#t0">Default test</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">192</td><td></td><td></td></tr>
-</table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">CommonClasses.Sanction_Data_Providers</td><td><a href="#m0">testApproval</a></td><td rowspan="1">1746193867845</td><td rowspan="1">0</td></tr></tbody>
-</table>
-<h2>Default test</h2><h3 id="m0">CommonClasses.Sanction_Data_Providers#testApproval</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.testng.TestNGException: 
-Parameter &apos;approvalLevel&apos; is required by @Test on method testApproval but has not been marked @Optional or defined
-in C:\Users\Heli\AppData\Local\Temp\testng-eclipse-1090093196\testng-customsuite.xml
-	at org.testng.internal.Parameters.createParams(Parameters.java:289)
-	at org.testng.internal.Parameters.createParametersForMethod(Parameters.java:377)
-	at org.testng.internal.Parameters.createParameters(Parameters.java:721)
-	at org.testng.internal.Parameters.handleParameters(Parameters.java:895)
-	at org.testng.internal.Parameters.handleParameters(Parameters.java:762)
-	at org.testng.internal.ParameterHandler.handleParameters(ParameterHandler.java:60)
-	at org.testng.internal.ParameterHandler.createParameters(ParameterHandler.java:39)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:771)
->>>>>>> e4eb1eb381f1529a4ae80be7f394e2c4f5a73425
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-<<<<<<< HEAD
-Caused by: java.lang.IllegalArgumentException: Extension must exist: C:\Users\Heli\eclipse-workspace\Production_Module_Automation\Chrome_Extensions\SelectorsHubChromeExtension.crx
-	at org.openqa.selenium.internal.Require$FileChecker.isFile(Require.java:270)
-	at org.openqa.selenium.chromium.ChromiumOptions.lambda$addExtensions$2(ChromiumOptions.java:161)
-	at java.base/java.util.Arrays$ArrayList.forEach(Arrays.java:4305)
-	at org.openqa.selenium.chromium.ChromiumOptions.addExtensions(ChromiumOptions.java:161)
-	at org.openqa.selenium.chromium.ChromiumOptions.addExtensions(ChromiumOptions.java:150)
-	at BaseSetup.DriverSetup.ChromeDriver(DriverSetup.java:59)
-	at BaseSetup.DriverSetup.&lt;clinit&gt;(DriverSetup.java:47)
-	... 28 more
-=======
->>>>>>> e4eb1eb381f1529a4ae80be7f394e2c4f5a73425
-</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Admin Side Sanction Application And Approval Testing</h2><h3 id="m0">Admin_Side.Admin_Sanction_Application_Creation#Admin_Sanction_Applicant_Side_Application_Finding</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">Admin_Side.Admin_Sanction_Application_Creation#Admin_Sanction_Application_Creating</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">Admin_Side.Admin_Sanction_Application_Creation#Admin_Sanction_Application_Existing_Application_IDs_Storing</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">Admin_Side.Admin_Sanction_Application_Creation#Admin_Sanction_Application_Navigation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">Admin_Side.Admin_Sanction_Application_Creation#Admin_Saved_Sanction_Application_Validation_and_Recheck_Data</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">Admin_Side.Admin_Sanction_Application_Creation#ESS_Sanction_Applicant_Side_Application_Data_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">Admin_Side.Admin_Sanction_Application_Creation#ESS_Sanction_Applicant_Side_Application_Finding</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">Admin_Side.Admin_Sanction_Application_Creation#ESS_Sanction_Applicant_Side_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m8">Admin_Side.Admin_Sanction_Application_Creation#Sanction_Admin_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m9">Admin_Side.Admin_Sanction_Application_Creation#Sanction_Applicant_LogOut</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m10">ESS_Side.Sanction_Approval_Flow_Multi_Level#Approvals</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>
