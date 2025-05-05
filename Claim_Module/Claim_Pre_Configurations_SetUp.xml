@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Claim Pre Configurations Set Up Soit">
+	<listeners>
+		<listener class-name="CommonClasses.Listeners" />
+	</listeners>
+  <test thread-count="5" name="Claim Pre Configurations Set Up">
+    <classes>
+      <class name="ClaimMasterConfiguration.Claim_Master_Configuration"/>
+      
+      	
+    </classes>
+  </test> <!-- Claim Application Admin side Testing -->
+</suite> <!-- Claim Module Testing -->

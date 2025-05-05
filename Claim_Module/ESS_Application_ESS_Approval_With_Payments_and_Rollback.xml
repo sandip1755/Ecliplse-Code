@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Claim Module Testing: ESS_Application_ESS_Approval_With_Payments_and_Rollback">
+	<listeners>
+		<listener class-name="CommonClasses.Listeners" />
+	</listeners>
+  <test thread-count="5" name="ESS_Application_ESS_Approval_With_Payments_and_Rollback">
+    <classes>
+		<class name="Claim_ESS_Application_And_Approval.ESS_Claim_Application_Creation_New_Method"/>
+     	<class name="Claim_ESS_Application_And_Approval.ESS_Claim_Approval_Multi_Level"/>
+     	<class name="ClaimMasterConfiguration.Claim_Admin_Payment_Process_For_Effect_On_No_Salary" />
+     	<class name="ClaimMasterConfiguration.Claim_Salary_Process_For_Effect_On_Salary" />
+     	<class name="ClaimMasterConfiguration.Claims_Roll_Back" />
+      	<class name="ClaimMasterConfiguration.Admin_Schemes_Roll_Back" />
+      	
+    </classes>
+  </test> <!-- Claim Application Admin side Testing -->
+</suite> <!-- Claim Module Testing -->

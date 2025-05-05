@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-02-12T18:22:36 IST" name="Default suite" finished-at="2025-02-12T18:23:18 IST" duration-ms="41057">
+    <groups>
+    </groups>
+    <test started-at="2025-02-12T18:22:36 IST" name="Default test" finished-at="2025-02-12T18:23:18 IST" duration-ms="41057">
+      <class name="Mobile_Modules.Mobile_Profile_Data_Validation">
+        <test-method signature="Mobile_User_Login()[pri:0, instance:Mobile_Modules.Mobile_Profile_Data_Validation@34645867]" started-at="2025-02-12T18:22:37 IST" name="Mobile_User_Login" finished-at="2025-02-12T18:22:57 IST" duration-ms="20261" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Mobile_User_Login -->
+        <test-method signature="Profile_Data_Validation()[pri:0, instance:Mobile_Modules.Mobile_Profile_Data_Validation@34645867]" started-at="2025-02-12T18:22:57 IST" name="Profile_Data_Validation" finished-at="2025-02-12T18:23:18 IST" depends-on-methods="Mobile_Modules.Mobile_Profile_Data_Validation.Mobile_User_Login" duration-ms="20691" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Profile_Data_Validation -->
+      </class> <!-- Mobile_Modules.Mobile_Profile_Data_Validation -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>

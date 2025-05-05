@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Default test(failed)">
+    <classes>
+<<<<<<< HEAD
+      <class name="ESS_Side.Sanction_Approval_Flow_Multi_Level">
+        <methods>
+          <include name="Approvals"/>
+        </methods>
+      </class> <!-- ESS_Side.Sanction_Approval_Flow_Multi_Level -->
+=======
+      <class name="CommonClasses.Sanction_Data_Providers">
+        <methods>
+          <include name="testApproval"/>
+        </methods>
+      </class> <!-- CommonClasses.Sanction_Data_Providers -->
+>>>>>>> e4eb1eb381f1529a4ae80be7f394e2c4f5a73425
+    </classes>
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->

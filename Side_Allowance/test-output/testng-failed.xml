@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Default test(failed)">
+    <classes>
+      <class name="Admin_Side_Allowance.Applicant_Data_Gathering">
+        <methods>
+          <include name="Side_Allowance_Admin_Login"/>
+          <include name="FilesOpenBeforeClass"/>
+          <include name="Side_Allowance_Master_Data_Gethering"/>
+        </methods>
+      </class> <!-- Admin_Side_Allowance.Applicant_Data_Gathering -->
+    </classes>
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->

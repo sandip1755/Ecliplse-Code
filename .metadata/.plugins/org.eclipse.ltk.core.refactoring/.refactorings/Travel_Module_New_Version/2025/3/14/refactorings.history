@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;ESS_Travel_Settlement_Application.java&apos; to &apos;Travel_Module_New_Version/src/test/java/Admin_Side&apos;&#x0D;&#x0A;- Original project: &apos;Travel_Module_New_Version&apos;&#x0D;&#x0A;- Destination element: &apos;Travel_Module_New_Version/src/test/java/Admin_Side&apos;&#x0D;&#x0A;- Original element: &apos;ESS_Travel.ESS_Travel_Settlement_Application.java&apos;" description="Copy compilation unit" destination="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;Admin_Side" element1="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;ESS_Travel{ESS_Travel_Settlement_Application.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1743406068138" units="1" version="1.0"/>
+</session>

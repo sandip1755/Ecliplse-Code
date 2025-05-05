@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Command line suite]">
+  <test thread-count="5" name="Command line test(failed)">
+    <classes>
+      <class name="ESS_Side.ESS_Sanction_Application_Approval">
+        <methods>
+          <include name="Sanction_Approver_LogOut"/>
+          <include name="ESS_Sanction_Approver_Side_Application_Finding"/>
+          <include name="ESS_Sanction_Application_Approver_Login"/>
+          <include name="ESS_Sanction_Approver_Sid_Application_Finding_After_Approval"/>
+          <include name="ESS_Sanction_Approver_Side_Application_Data_Validation_And_Approval"/>
+        </methods>
+      </class> <!-- ESS_Side.ESS_Sanction_Application_Approval -->
+    </classes>
+  </test> <!-- Command line test(failed) -->
+</suite> <!-- Failed suite [Command line suite] -->

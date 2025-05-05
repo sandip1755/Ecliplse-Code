@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="4" failed="2" skipped="0">
+  <reporter-output>
+    <line>
+      <![CDATA[Admin_Claim_Application_User_Data_Validatio failed due to: User details not matched as Expected in Claim Admin Approver]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Claim_Approval_Validation_After_Approval failed due to: User details not matched as Expected After Claim Admin Approval]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Claim_Approval_Validation_After_Approval failed due to: Amounts showing Wrong in the After admin approval verification page ]]>
+    </line>
+  </reporter-output>
+  <suite started-at="2025-03-31T17:54:56 IST" name="Default suite" finished-at="2025-03-31T17:56:10 IST" duration-ms="74257">
+    <groups>
+    </groups>
+    <test started-at="2025-03-31T17:54:56 IST" name="Default test" finished-at="2025-03-31T17:56:10 IST" duration-ms="74257">
+      <class name="Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method">
+        <test-method signature="AdminLogin()[pri:1, instance:Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method@47eae91d]" started-at="2025-03-31T17:54:56 IST" name="AdminLogin" finished-at="2025-03-31T17:55:30 IST" duration-ms="34602" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- AdminLogin -->
+        <test-method signature="Admin_Claim_Approval_Option_Selection()[pri:2, instance:Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method@47eae91d]" started-at="2025-03-31T17:55:30 IST" name="Admin_Claim_Approval_Option_Selection" finished-at="2025-03-31T17:55:33 IST" duration-ms="2800" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Claim_Approval_Option_Selection -->
+        <test-method signature="Admin_Claim_Application_Selection_From_Table()[pri:3, instance:Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method@47eae91d]" started-at="2025-03-31T17:55:33 IST" name="Admin_Claim_Application_Selection_From_Table" finished-at="2025-03-31T17:55:34 IST" duration-ms="1222" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Claim_Application_Selection_From_Table -->
+        <test-method signature="Admin_Claim_Application_User_Data_Validatio()[pri:4, instance:Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method@47eae91d]" started-at="2025-03-31T17:55:34 IST" name="Admin_Claim_Application_User_Data_Validatio" finished-at="2025-03-31T17:55:37 IST" duration-ms="2901" status="FAIL">
+          <exception class="java.lang.Throwable">
+            <message>
+              <![CDATA[Admin_Claim_Application_User_Data_Validatio: User details not matched as Expected in Claim Admin Approver]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Throwable: Admin_Claim_Application_User_Data_Validatio: User details not matched as Expected in Claim Admin Approver
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:452)
+at Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method.Admin_Claim_Application_User_Data_Validatio(Admin_Claim_Approval_New_Method.java:204)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:794)
+at org.testng.TestRunner.run(TestRunner.java:596)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+at org.testng.TestNG.runSuites(TestNG.java:1063)
+at org.testng.TestNG.run(TestNG.java:1031)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Throwable -->
+          <reporter-output>
+            <line>
+              <![CDATA[Admin_Claim_Application_User_Data_Validatio failed due to: User details not matched as Expected in Claim Admin Approver]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- Admin_Claim_Application_User_Data_Validatio -->
+        <test-method signature="Admin_Claim_Application_Data_Validation()[pri:5, instance:Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method@47eae91d]" started-at="2025-03-31T17:55:37 IST" name="Admin_Claim_Application_Data_Validation" finished-at="2025-03-31T17:56:06 IST" duration-ms="29196" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Claim_Application_Data_Validation -->
+        <test-method signature="Admin_Claim_Approval_Validation_After_Approval()[pri:6, instance:Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method@47eae91d]" started-at="2025-03-31T17:56:06 IST" name="Admin_Claim_Approval_Validation_After_Approval" finished-at="2025-03-31T17:56:10 IST" duration-ms="3411" status="FAIL">
+          <exception class="java.lang.NullPointerException">
+            <message>
+              <![CDATA[Cannot invoke "org.apache.poi.ss.usermodel.Cell.getBooleanCellValue()" because the return value of "org.apache.poi.ss.usermodel.Row.getCell(int)" is null]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NullPointerException: Cannot invoke "org.apache.poi.ss.usermodel.Cell.getBooleanCellValue()" because the return value of "org.apache.poi.ss.usermodel.Row.getCell(int)" is null
+at Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method.Total_Credit_Amounts_Calculation(Admin_Claim_Approval_New_Method.java:1132)
+at Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method.Admin_Claim_Approval_Validation_After_Approval(Admin_Claim_Approval_New_Method.java:1098)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:598)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:794)
+at org.testng.TestRunner.run(TestRunner.java:596)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+at org.testng.TestNG.runSuites(TestNG.java:1063)
+at org.testng.TestNG.run(TestNG.java:1031)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+            <line>
+              <![CDATA[Admin_Claim_Approval_Validation_After_Approval failed due to: User details not matched as Expected After Claim Admin Approval]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Claim_Approval_Validation_After_Approval failed due to: Amounts showing Wrong in the After admin approval verification page ]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- Admin_Claim_Approval_Validation_After_Approval -->
+      </class> <!-- Claim_Admin_Application_and_Approval.Admin_Claim_Approval_New_Method -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
