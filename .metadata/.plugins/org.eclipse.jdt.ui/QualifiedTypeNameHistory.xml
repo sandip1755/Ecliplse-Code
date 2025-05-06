@@ -18,7 +18,6 @@
     <fullyQualifiedTypeName name="org.testng.reporters.jq.Main"/>
     <fullyQualifiedTypeName name="org.testng.annotations.Test"/>
     <fullyQualifiedTypeName name="java.util.ArrayList"/>
-    <fullyQualifiedTypeName name="BaseSetup.DriverSetup"/>
     <fullyQualifiedTypeName name="org.testng.Assert"/>
     <fullyQualifiedTypeName name="java.lang.Thread"/>
     <fullyQualifiedTypeName name="CommonClasses.Sanction_Applicant_Details"/>
@@ -27,4 +26,5 @@
     <fullyQualifiedTypeName name="Admin_Side.Masters_Data_Gethering"/>
     <fullyQualifiedTypeName name="ESS_Side.ESS_Sanction_Application_Approval"/>
     <fullyQualifiedTypeName name="org.testng.annotations.AfterClass"/>
+    <fullyQualifiedTypeName name="BaseSetup.DriverSetup"/>
 </qualifiedTypeNameHistroy>

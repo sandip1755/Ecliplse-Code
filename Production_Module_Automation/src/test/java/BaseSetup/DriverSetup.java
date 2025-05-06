@@ -28,6 +28,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -41,18 +44,23 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class DriverSetup {
 
-	//private static String fileLocation=System.getProperty("user.dir")+("\\Files\\Issues_Pictures\\");
 	private static String fileLocation=ScreecnShotFollder()+("\\");
-	
-	public static WebDriver driver=ChromeDriver();
 
+	public static WebDriver driver=ChromeDriver();
+	
+	//public static WebDriver driver=FireFoxDriver();
+
+	
+	////////////////// Drivers
+
+	// 
 	@BeforeClass
 	public static WebDriver ChromeDriver() {
 
 		ChromeOptions options = new ChromeOptions();
 		//options.addArguments("--remote-allow-origins=*","--incognito");
 		options.addArguments("--remote-allow-origins=*");
-		
+
 		// Adding Extensions to the Driver
 		File SelectorsHubChromeExtension = new File(System.getProperty("user.dir")+("\\Chrome_Extensions\\SelectorsHubChromeExtension.crx"));
 		File selectorsHubTestCaseWrirer = new File(System.getProperty("user.dir")+("\\Chrome_Extensions\\selectorsHubTestCaseWrirer.crx"));
@@ -68,73 +76,87 @@ public class DriverSetup {
 	}
 	
 	
-	public static String ScreecnShotFollder() {
-	       
-        Date currentDate = new Date();
-        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
-        String folderName = sdf.format(currentDate)+" Screen Shots";
+	public static WebDriver FireFoxDriver() {
 
-        // Create a File object with the folder name
-        File folder = new File(System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName);
-        String folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") ;
+		//profile.setPreference("browser.privatebrowsing.autostart", true);
+	 
+	    File extensionFile = new File(System.getProperty("user.dir") + File.separator + "Firefox_Extensions" + File.separator + "Selector_Hub_Extension.xpi");
 
-        // Check if the folder already exists
-        if (!folder.exists()) {
-            // Try to create the folder
-            boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
-            if (created) {
-            	folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName;
-                System.out.println("Folder '" + folderName+ "' created successfully.");
-                return folderPath;
-            } else {
-                System.out.println("Failed to create folder '" + folderName + "'.");
-            }
-        } else {            
-            folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName;
-            System.out.println("Folder '" + folderName + "' already exists.");
-            return folderPath;
-        }
-		return folderPath;
-		
-    }
-	
-	public static String Issues_Module_Name(String ModuleFolder) {
-	   
-        String folderName = ModuleFolder;
+	    if (!extensionFile.exists()) {
+	        throw new RuntimeException("Extension file not found: " + extensionFile.getAbsolutePath());
+	    }
 
-        // Create a File object with the folder name
-        File folder = new File((fileLocation+folderName));
-        String folderPath=fileLocation;
+	    FirefoxProfile profile = new FirefoxProfile();
+	    profile.addExtension(extensionFile);
 
-        // Check if the folder already exists
-        if (!folder.exists()) {
-            // Try to create the folder
-            boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
-            if (created) {
-            	folderPath=fileLocation+folderName+"\\";
-                return folderPath;
-            }
-        } else {	            
-            folderPath=fileLocation+folderName+"\\";
-            return folderPath;
-        }
-		return folderPath;
-		
-    }
+	    FirefoxOptions options = new FirefoxOptions();
+	    options.setProfile(profile);
 
-	
- 	public void Logout() throws Exception {
-		DriverSetup cl = new DriverSetup();
-		cl.idClick("ctl00_user_image");
-		{
-			WebElement dropdown = driver.findElement(By.id("ctl00_user_image"));
-			dropdown.findElement(By.xpath("//a[@id='ctl00_btnSignOut']")).click();
-			try {driver.switchTo().alert().accept();}
-			catch(Exception e) {
-				System.out.println(e);
-			}
-		}
+	    WebDriverManager.firefoxdriver().setup();
+	    WebDriver driver = new FirefoxDriver(options);
+	    driver.manage().window().maximize();
+
+	    return driver;
 	}
+
+
+	////////////////// Folders Creation
+
+	public static String ScreecnShotFollder() {
+
+		Date currentDate = new Date();
+		SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+		String folderName = sdf.format(currentDate)+" Screen Shots";
+
+		// Create a File object with the folder name
+		File folder = new File(System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName);
+		String folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") ;
+
+		// Check if the folder already exists
+		if (!folder.exists()) {
+			// Try to create the folder
+			boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
+			if (created) {
+				folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName;
+				System.out.println("Folder '" + folderName+ "' created successfully.");
+				return folderPath;
+			} else {
+				System.out.println("Failed to create folder '" + folderName + "'.");
+			}
+		} else {            
+			folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName;
+			System.out.println("Folder '" + folderName + "' already exists.");
+			return folderPath;
+		}
+		return folderPath;
+
+	}
+
+
+	public static String Issues_Module_Name(String ModuleFolder) {
+
+		String folderName = ModuleFolder;
+
+		// Create a File object with the folder name
+		File folder = new File((fileLocation+folderName));
+		String folderPath=fileLocation;
+
+		// Check if the folder already exists
+		if (!folder.exists()) {
+			// Try to create the folder
+			boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
+			if (created) {
+				folderPath=fileLocation+folderName+"\\";
+				return folderPath;
+			}
+		} else {	            
+			folderPath=fileLocation+folderName+"\\";
+			return folderPath;
+		}
+		return folderPath;
+
+	}
+
 
 	public  String LatestDownloadedFile() {
 		String file="C:\\Users\\Administrator\\Downloads\\";
@@ -152,58 +174,9 @@ public class DriverSetup {
 		return downloadedFile;
 	}
 
-	public String getCurrentURL() {
-		String url=driver.getCurrentUrl();
-		return url;
-	}
+	////////////////// ID Locator Related Creation
 
-	public void getURL(String URL) {
-		driver.get(URL);
-
-	}
-
-
-	public static void Login(String UserID, String Password) throws Exception {
-
-		driver.findElement(By.id("txtusename")).sendKeys(UserID);
-		driver.findElement(By.id("txtpassword")).sendKeys(Password);
-		driver.findElement(By.id("btnlogin")).click();
-
-
-		try {
-			Thread.sleep(3000);
-			driver.switchTo().alert().accept();
-			driver.switchTo().alert().accept();
-			driver.switchTo().alert().accept();
-			driver.switchTo().alert().accept();
-			driver.switchTo().alert().accept();
-			driver.switchTo().alert().accept();
-		}
-		catch (Exception e) {	Thread.sleep(1000);	}
-
-	}
-
-
-
-
-	public void PageRefresh() {
-		driver.navigate().refresh();
-	}
-
-	public static void DeclineAlert() {
-		driver.switchTo().alert().dismiss();
-	}
-
-
-	public void acceptAlert() {
-		driver.switchTo().alert().accept();
-	}
-
-	public String GetAlertText() {
-		String text =driver.switchTo().alert().getText();
-		return text;
-	}
-
+	//////////////////ID Related
 	public boolean idDisplayed(String id) {
 		boolean displayed=false;
 		try {
@@ -215,19 +188,55 @@ public class DriverSetup {
 		return displayed;
 	}
 
-
-
-
 	public  boolean idSelected(String id) {
 		DriverSetup.makeOrange("id", id);
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		return driver.findElement(By.id(id)).isSelected();
 	}
 
-	public  boolean xpSelected(String xpath) {
-		DriverSetup.makeOrange("xpath", xpath);
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		return driver.findElement(By.xpath(xpath)).isSelected();
+	public void idSendStringDate(String id,String StringDate) throws Exception {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,StringDate.replace("/", ""));
+
+	}
+
+	public void idSendDate(String id,Date Date) throws Exception {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+
+		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,DateToString(Date).replace("/", ""),Keys.TAB);
+
+	}
+
+	public void idClear(String id) throws Exception {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		driver.findElement(By.id(id)).clear();
+	}
+
+	public void idClick(String id) throws Exception {
+		try {
+			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+			DriverSetup.makeOrange("id", id);
+			driver.findElement(By.id(id)).click();
+		} catch (Exception e) {
+			DriverSetup.makeOrange("id", id);
+			driver.findElement(By.id(id)).click();
+		}
+	}
+
+	public WebElement IdEWbElement(String id) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		WebElement element =driver.findElement(By.id(id));
+		return element;
+	}
+
+	public int idTotalRecords(String id) {
+		int aaaaa=0;
+		aaaaa=driver.findElements(By.id(id)).size();
+		return aaaaa;
 	}
 
 	public  boolean idEnabled(String id) {
@@ -257,119 +266,6 @@ public class DriverSetup {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));		
 	}
 
-
-	public void ScrollToXpathElement(String id) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));		
-	}
-
-	public boolean xDisplayed(String xpath) {
-		boolean result =false;
-
-		try {
-			driver.findElement(By.xpath(xpath)).isDisplayed();
-			result =true;
-		} catch (Exception e) {
-			result =false;
-		}
-		return result;
-
-	}
-	public boolean xSelected(String xpath) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		return driver.findElement(By.xpath(xpath)).isSelected();
-	}
-	public boolean xEnabled(String xpath) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		return driver.findElement(By.xpath(xpath)).isEnabled();
-	}
-
-
-	public void rejectAlert() {
-		driver.switchTo().alert().dismiss();
-	}
-
-	public void idSendStringDate(String id,String StringDate) throws Exception {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,StringDate.replace("/", ""));
-
-	}
-
-	public void idSendDate(String id,Date Date) throws Exception {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-
-		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,DateToString(Date).replace("/", ""),Keys.TAB);
-
-	}
-
-	public void xSendDate(String xpath,Date Date) throws Exception {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		DriverSetup.makeOrange("xpath", xpath);
-
-		driver.findElement(By.xpath(xpath)).sendKeys(Keys.ARROW_UP,DateToString(Date).replace("/", ""),Keys.TAB);
-
-	}
-
-	public void idClear(String id) throws Exception {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-		driver.findElement(By.id(id)).clear();
-	}
-
-	public void idClick(String id) throws Exception {
-		try {
-			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-			DriverSetup.makeOrange("id", id);
-			driver.findElement(By.id(id)).click();
-		} catch (Exception e) {
-			DriverSetup.makeOrange("id", id);
-			driver.findElement(By.id(id)).click();
-		}
-	}
-
-	public WebElement IdEWbElement(String id) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-		WebElement element =driver.findElement(By.id(id));
-		return element;
-	}
-	
-	public WebElement xWebElement(String xpath) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		DriverSetup.makeOrange("x", xpath);
-		WebElement element =driver.findElement(By.xpath(xpath));
-		return element;
-	}
-
-	public int xTotalRecords(String xpath) {
-		int a=0;
-		a=driver.findElements(By.xpath(xpath)).size();
-		return 	a;
-
-	}
-
-	public int idTotalRecords(String id) {
-		int aaaaa=0;
-		aaaaa=driver.findElements(By.id(id)).size();
-		return aaaaa;
-	}
-
-	public void xClick(String xpath) throws Exception {
-		try {
-
-			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-			DriverSetup.makeOrange("xpath", xpath);
-			driver.findElement(By.xpath(xpath)).click();
-			Thread.sleep(500);
-		} catch (Exception e) {
-			DriverSetup.makeOrange("xpath", xpath);
-			driver.findElement(By.xpath(xpath)).click();
-			Thread.sleep(500);
-		}
-
-	}
-
 	public void ltClick(String LinkText) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.linkText(LinkText)));
 		DriverSetup.makeOrange("LinkText", LinkText);
@@ -382,12 +278,10 @@ public class DriverSetup {
 		driver.findElement(By.partialLinkText(PartialLinkText)).click();
 	}
 
-
 	public static void cssClick(String cssSelector) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.cssSelector(cssSelector)));
 		driver.findElement(By.cssSelector(cssSelector)).click();
 	}
-
 
 	public void idSendFile(String id,String FileLocationDetails) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
@@ -396,21 +290,19 @@ public class DriverSetup {
 		send.sendKeys(FileLocationDetails);
 	}
 
-
 	public void idSendkeys(String id,String sendKeysData) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		DriverSetup.makeOrange("id", id);
 		driver.findElement(By.id(id)).clear();
 		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,sendKeysData);
 	}
-	
+
 	public void idSendkeys(String id,double sendKeysData) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		DriverSetup.makeOrange("id", id);
 		driver.findElement(By.id(id)).clear();
 		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,String.valueOf(sendKeysData));
 	}
-	
 
 	public void idSendkeysTime(String id,String sendKeysData) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
@@ -485,6 +377,238 @@ public class DriverSetup {
 
 	}
 
+	public void idSendkeysDate(String id,String StringDate) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,StringDate,Keys.TAB);
+	}
+
+	public void idSendkeys(String id,int sendKeysData) {
+		DriverSetup ds = new DriverSetup();
+		ds.idWaitClickable(2, id);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		driver.findElement(By.id(id)).clear();
+		driver.findElement(By.id(id)).sendKeys(Keys.BACK_SPACE,String.valueOf(sendKeysData),Keys.TAB);
+	}
+
+	public String idGetText(String id) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		return driver.findElement(By.id(id)).getText();
+	}
+
+	public String IDGetAttriVal(String idLocator, String AttributeName) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(idLocator)));
+		DriverSetup.makeOrange("id", idLocator);
+		return driver.findElement(By.id(idLocator)).getAttribute(AttributeName);
+	}
+
+	public void idWaitVisible(int time, String id) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+	}
+
+	public void idWaitClickable(int time, String id) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
+		wait.until(ExpectedConditions.elementToBeClickable(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+	}
+
+	public void idDropDownSelect(String id, String VisibleTextName) throws Exception {
+		DriverSetup ds = new DriverSetup();
+		ds.idWaitClickable(3, id);
+		Select a = new Select(driver.findElement(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		a.selectByVisibleText(VisibleTextName);
+	}
+
+	public void idDropDownSelect(String id, int VisibleTextName) throws Exception {
+		Select a = new Select(driver.findElement(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		a.selectByVisibleText(String.valueOf(VisibleTextName));
+	}
+
+	public void idDropDownSelectWithValue(String id, String Value) throws Exception {
+		Select a = new Select(driver.findElement(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		a.selectByValue(Value);
+	}
+
+	public void idDropDownSelectWithIndex(String id, int Value) throws Exception {
+		Select a = new Select(driver.findElement(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		a.selectByIndex(Value);
+	}
+
+	public void EnableIdElement(String id) {
+		// Find the disabled element
+		WebElement disabledElement = driver.findElement(By.id(id)); // Enable the element using JavaScript
+		DriverSetup.makeOrange("id", id);
+		JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+		jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", disabledElement);        
+	}
+
+	public String idGetSelectedDropdownValue(String id) {
+
+		DriverSetup.makeOrange("id", id);
+		WebElement dropdown= driver.findElement(By.id(id));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", dropdown);
+		try {
+			JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+			jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", dropdown);}
+		catch (Exception e) {
+			Select s= new Select(dropdown);
+			return s.getFirstSelectedOption().getText();
+		}
+		Select s= new Select(dropdown);
+		return s.getFirstSelectedOption().getText();
+
+
+	}
+
+	public void idSelectDate(String id, Date date ) throws Exception {
+		DriverSetup ds= new DriverSetup();
+		int day=ds.getDay(date);
+		int month=ds.getMonth(date);
+		int year=ds.getYear(date);
+
+		driver.findElement(By.id(id)).click();
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+
+		//Selecting Year
+		Select a = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-year']")));
+		try {
+			a.selectByVisibleText(Integer.toString(year));
+		} catch (Exception e) {
+			a.selectByValue(Integer.toString(year));
+		}
+		Thread.sleep(250);
+
+		// Selecting Month
+		Select aa = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-month']")));
+		try {aa.selectByIndex(month-1);}
+		catch (Exception e) {
+			aa.selectByVisibleText(Integer.toString(month));
+		}
+		Thread.sleep(250);
+
+		//Selecting day
+		driver.findElement(By.xpath("//td[@data-handler='selectDay']/a[normalize-space()='"+day+"']")).click();
+		Thread.sleep(250);
+
+	}
+
+	public void idSelectDate(String id, int day, String month, int year ) throws Exception {
+		Thread.sleep(500);
+
+		driver.findElement(By.id(id)).click();
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+
+		//Selecting Year
+		Select a = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-year']")));
+		try {
+			a.selectByVisibleText(Integer.toString(year));
+		} catch (Exception e) {
+			a.selectByValue(Integer.toString(year));
+		}
+		Thread.sleep(250);
+
+		// Selecting Month
+		Select aa = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-month']")));	
+		try {
+			aa.selectByVisibleText((month));
+		} catch (Exception e) {
+			month = month.substring(0, 3);
+			aa.selectByVisibleText((month));
+		}
+
+
+		Thread.sleep(250);
+
+		//Selecting day
+		driver.findElement(By.xpath("//td[@data-handler='selectDay']/a[normalize-space()='"+day+"']")).click();
+		Thread.sleep(250);
+
+	}
+
+
+
+
+	////////////////// X Path Locator Related
+
+
+	public void ScrollToXpathElement(String id) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));		
+	}
+
+	public boolean xDisplayed(String xpath) {
+		boolean result =false;
+
+		try {
+			driver.findElement(By.xpath(xpath)).isDisplayed();
+			result =true;
+		} catch (Exception e) {
+			result =false;
+		}
+		return result;
+
+	}
+
+	public boolean xSelected(String xpath) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		return driver.findElement(By.xpath(xpath)).isSelected();
+	}
+
+	public boolean xEnabled(String xpath) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		return driver.findElement(By.xpath(xpath)).isEnabled();
+	}
+
+	public boolean xpSelected(String xpath) {
+		DriverSetup.makeOrange("xpath", xpath);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		return driver.findElement(By.xpath(xpath)).isSelected();
+	}
+
+	public void xSendDate(String xpath,Date Date) throws Exception {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		DriverSetup.makeOrange("xpath", xpath);
+
+		driver.findElement(By.xpath(xpath)).sendKeys(Keys.ARROW_UP,DateToString(Date).replace("/", ""),Keys.TAB);
+
+	}
+
+	public WebElement xWebElement(String xpath) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		DriverSetup.makeOrange("x", xpath);
+		WebElement element =driver.findElement(By.xpath(xpath));
+		return element;
+	}
+
+	public int xTotalRecords(String xpath) {
+		int a=0;
+		a=driver.findElements(By.xpath(xpath)).size();
+		return 	a;
+
+	}
+
+	public void xClick(String xpath) throws Exception {
+		try {
+
+			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+			DriverSetup.makeOrange("xpath", xpath);
+			driver.findElement(By.xpath(xpath)).click();
+			Thread.sleep(500);
+		} catch (Exception e) {
+			DriverSetup.makeOrange("xpath", xpath);
+			driver.findElement(By.xpath(xpath)).click();
+			Thread.sleep(500);
+		}
+
+	}
+
 	public void xSendkeysTime(String xpath,LocalDateTime sendKeysTime) {				
 		WebElement timeInput = driver.findElement(By.xpath(xpath));
 		int Hour = (sendKeysTime.getHour());
@@ -549,20 +673,6 @@ public class DriverSetup {
 		}
 
 	}
-	public void idSendkeysDate(String id,String StringDate) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,StringDate,Keys.TAB);
-	}
-
-	public void idSendkeys(String id,int sendKeysData) {
-		DriverSetup ds = new DriverSetup();
-		ds.idWaitClickable(2, id);
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-		driver.findElement(By.id(id)).clear();
-		driver.findElement(By.id(id)).sendKeys(Keys.BACK_SPACE,String.valueOf(sendKeysData),Keys.TAB);
-	}
 
 	public void xSendkeys(String xpath,int sendKeysData) throws InterruptedException {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
@@ -571,7 +681,6 @@ public class DriverSetup {
 		Thread.sleep(500);
 		driver.findElement(By.xpath(xpath)).sendKeys(Keys.BACK_SPACE,String.valueOf(sendKeysData),Keys.TAB);
 	}
-
 
 	public void xSendkeys(String xPath,String sendKeysData) throws Exception {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xPath)));
@@ -583,8 +692,6 @@ public class DriverSetup {
 
 	}
 
-
-
 	public void xSendFile(String xpath,String FileLocationDetails) throws Exception {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 		DriverSetup.makeOrange("xpath", xpath);
@@ -593,25 +700,10 @@ public class DriverSetup {
 
 	}
 
-
-	public String idGetText(String id) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		DriverSetup.makeOrange("id", id);
-		return driver.findElement(By.id(id)).getText();
-	}
-
 	public String XpGetText(String xpath) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 		DriverSetup.makeOrange("xpath", xpath);
 		return driver.findElement(By.xpath(xpath)).getText();
-	}
-
-
-	
-	public String IDGetAttriVal(String idLocator, String AttributeName) {
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(idLocator)));
-		DriverSetup.makeOrange("id", idLocator);
-		return driver.findElement(By.id(idLocator)).getAttribute(AttributeName);
 	}
 
 	public String XpGetAttriVal(String xpath, String AttributeName) {
@@ -619,7 +711,6 @@ public class DriverSetup {
 		DriverSetup.makeOrange("xpath", xpath);
 		return driver.findElement(By.xpath(xpath)).getAttribute(AttributeName);
 	}
-
 
 	public void XpWaitVisible(int time, String xpath) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
@@ -633,20 +724,118 @@ public class DriverSetup {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 	}
 
-	public void idWaitVisible(int time, String id) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
-		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+	public void xDropDownSelect(String xpath, String VisibleTextName) throws Exception {
+
+		Select a = new Select(driver.findElement(By.xpath(xpath)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		try {
+			a.selectByVisibleText(VisibleTextName);
+		} catch (Exception e) {
+			a.selectByValue(VisibleTextName);
+		}
+
+		Thread.sleep(500);
+
 	}
 
-	public void idWaitClickable(int time, String id) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
-		wait.until(ExpectedConditions.elementToBeClickable(By.id(id)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+	public void xDropDownSelectByIndex(String xpath, int  indexValue) throws Exception {
+
+		Select a = new Select(driver.findElement(By.xpath(xpath)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		try {
+			a.selectByIndex(indexValue);
+		} catch (Exception e) {
+			a.selectByIndex(indexValue);
+		}
+
+		Thread.sleep(500);
+
+	}
+
+	public void xSelectDate(String xPath, Date date ) throws Exception {
+		DriverSetup ds= new DriverSetup();
+		int day=ds.getDay(date);
+		int month=ds.getMonth(date);
+		int year=ds.getYear(date);
+
+		driver.findElement(By.xpath(xPath)).click();
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xPath)));
+
+		//Selecting Year
+		Select a = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-year']")));
+		try {
+			a.selectByVisibleText(Integer.toString(year));
+		} catch (Exception e) {
+			a.selectByValue(Integer.toString(year));
+		}
+		Thread.sleep(200);
+
+		// Selecting Month
+		Select aa = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-month']")));
+		try {aa.selectByIndex(month-1);}
+		catch (Exception e) {aa.selectByVisibleText(Integer.toString(month));}
+		Thread.sleep(200);
+		//Selecting day
+		driver.findElement(By.xpath("//td[@data-handler='selectDay']/a[normalize-space()='"+day+"']")).click();
+
+		Thread.sleep(200);
+
 	}
 
 
+	////////////////// General 
 
+	//////////////////General
+	public String getCurrentURL() {
+		String url=driver.getCurrentUrl();
+		return url;
+	}
+
+	public void getURL(String URL) {
+		driver.get(URL);
+
+	}
+
+	public static void Login(String UserID, String Password) throws Exception {
+
+		driver.findElement(By.id("txtusename")).sendKeys(UserID);
+		driver.findElement(By.id("txtpassword")).sendKeys(Password);
+		driver.findElement(By.id("btnlogin")).click();
+
+
+		try {
+			Thread.sleep(3000);
+			driver.switchTo().alert().accept();
+			driver.switchTo().alert().accept();
+			driver.switchTo().alert().accept();
+			driver.switchTo().alert().accept();
+			driver.switchTo().alert().accept();
+			driver.switchTo().alert().accept();
+		}
+		catch (Exception e) {	Thread.sleep(1000);	}
+
+	}
+
+	public void PageRefresh() {
+		driver.navigate().refresh();
+	}
+
+	public static void DeclineAlert() {
+		driver.switchTo().alert().dismiss();
+	}
+
+	public void acceptAlert() {
+		driver.switchTo().alert().accept();
+	}
+
+	public String GetAlertText() {
+		String text =driver.switchTo().alert().getText();
+		return text;
+	}
+
+	public void rejectAlert() {
+		driver.switchTo().alert().dismiss();
+	}
 
 	public  void ImpWait(int waitTime) {
 
@@ -754,169 +943,166 @@ public class DriverSetup {
 
 	public void TakeScreenshotOnImage(String Issue_Name, String ExpectedData) throws IOException {
 
-	    SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
-	    Date date = new Date();
+		SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
+		Date date = new Date();
 
-	    String FileName = Issue_Name + formatter.format(date);
-	    // Creating instance of File
-	    File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-	    BufferedImage originalImage = ImageIO.read(screenshot);
+		String FileName = Issue_Name + formatter.format(date);
+		// Creating instance of File
+		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+		BufferedImage originalImage = ImageIO.read(screenshot);
 
-	    Font font = new Font("Arial", Font.BOLD, 17);
-	    int padding = 10; // Padding around the text
+		Font font = new Font("Arial", Font.BOLD, 17);
+		int padding = 10; // Padding around the text
 
-	    // Calculate space for the message
-	    BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-	    Graphics2D tempGraphics = tempImage.createGraphics();
-	    tempGraphics.setFont(font);
-	    FontMetrics metrics = tempGraphics.getFontMetrics();
-	    int messageHeight = metrics.getHeight() + 2 * padding;
-	    tempGraphics.dispose();
-	    int borderWidth = 2; // Thickness of the border
+		// Calculate space for the message
+		BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D tempGraphics = tempImage.createGraphics();
+		tempGraphics.setFont(font);
+		FontMetrics metrics = tempGraphics.getFontMetrics();
+		int messageHeight = metrics.getHeight() + 2 * padding;
+		tempGraphics.dispose();
+		int borderWidth = 2; // Thickness of the border
 
-	    // Split the ExpectedData into multiple lines, each having a maximum of 100 characters per line
-	    String[] expectedDataLines =ExpectedData.split("\n");
+		// Split the ExpectedData into multiple lines, each having a maximum of 100 characters per line
+		String[] expectedDataLines =ExpectedData.split("\n");
 
-	    // Calculate the total height of the image with all lines
-	    int totalMessageHeight = messageHeight * expectedDataLines.length;
+		// Calculate the total height of the image with all lines
+		int totalMessageHeight = messageHeight * expectedDataLines.length;
 
-	    // Create a new image with extra space for the text, keeping the width of the original image
-	    int newHeight = originalImage.getHeight() + totalMessageHeight;
-	    BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
+		// Create a new image with extra space for the text, keeping the width of the original image
+		int newHeight = originalImage.getHeight() + totalMessageHeight;
+		BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
 
-	    // Draw the new image
-	    Graphics2D graphics = newImage.createGraphics();
-	    graphics.setColor(Color.white); // Background for the message area
-	    graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
-	    graphics.drawImage(originalImage, 0, 0, null);
+		// Draw the new image
+		Graphics2D graphics = newImage.createGraphics();
+		graphics.setColor(Color.white); // Background for the message area
+		graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
+		graphics.drawImage(originalImage, 0, 0, null);
 
-	    // Add the border around the message area
-	    graphics.setColor(Color.gray); // Border color
-	    graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
-	    graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
+		// Add the border around the message area
+		graphics.setColor(Color.gray); // Border color
+		graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
+		graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
 
-	    // Add the message
-	    graphics.setFont(font);
-	    graphics.setColor(Color.RED); // Text color
+		// Add the message
+		graphics.setFont(font);
+		graphics.setColor(Color.RED); // Text color
 
-	    // Print the issue name and the lines of ExpectedData
-	    int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
-	    graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
-	    yPosition += messageHeight; // Move to the next line
+		// Print the issue name and the lines of ExpectedData
+		int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
+		graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
+		yPosition += messageHeight; // Move to the next line
 
-	    // Loop through the split lines and print them
-	    for (int i = 1; i < expectedDataLines.length; i++) {
-	        graphics.drawString(expectedDataLines[i], padding, yPosition);
-	        yPosition += messageHeight; // Move to the next line
-	    }
+		// Loop through the split lines and print them
+		for (int i = 1; i < expectedDataLines.length; i++) {
+			graphics.drawString(expectedDataLines[i], padding, yPosition);
+			yPosition += messageHeight; // Move to the next line
+		}
 
-	    graphics.dispose();
+		graphics.dispose();
 
-	    // Save the new image
-	    File output = new File(fileLocation + FileName + ".png");
-	    ImageIO.write(newImage, "png", output);
+		// Save the new image
+		File output = new File(fileLocation + FileName + ".png");
+		ImageIO.write(newImage, "png", output);
 
-	    // Sending the test result to Listeners
-	    ITestResult result = Reporter.getCurrentTestResult();
-	    if (result == null) {
-	        try {
-	            throw new IllegalStateException(Issue_Name);
-	        } catch (Exception e) {
-	        }
-	    }
+		// Sending the test result to Listeners
+		ITestResult result = Reporter.getCurrentTestResult();
+		if (result == null) {
+			try {
+				throw new IllegalStateException(Issue_Name);
+			} catch (Exception e) {
+			}
+		}
 
-	    Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
-	    Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " due to " + ExpectedData);
-	    result.setStatus(ITestResult.FAILURE);
-	    result.setThrowable(throwable);
-	    result.setTestName((FileName + ".png"));
+		Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
+		Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " due to " + ExpectedData);
+		result.setStatus(ITestResult.FAILURE);
+		result.setThrowable(throwable);
+		result.setTestName((FileName + ".png"));
 	}
 
-
-	
 	public void TakeScreenshotOnImage(String Issue_Name, String ExpectedData, String FolderName) throws IOException {
-		
-	    SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
-	    Date date = new Date();
-	    String FileLocation=Issues_Module_Name(FolderName);
 
-	    Issue_Name= Issue_Name.replace(":", "");
-	    
-	    String FileName = Issue_Name + formatter.format(date);
-	    // Creating instance of File
-	    File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-	    BufferedImage originalImage = ImageIO.read(screenshot);
+		SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
+		Date date = new Date();
+		String FileLocation=Issues_Module_Name(FolderName);
 
-	    Font font = new Font("Arial", Font.BOLD, 17);
-	    int padding = 10; // Padding around the text
+		Issue_Name= Issue_Name.replace(":", "");
 
-	    // Calculate space for the message
-	    BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-	    Graphics2D tempGraphics = tempImage.createGraphics();
-	    tempGraphics.setFont(font);
-	    FontMetrics metrics = tempGraphics.getFontMetrics();
-	    int messageHeight = metrics.getHeight() + 2 * padding;
-	    tempGraphics.dispose();
-	    int borderWidth = 2; // Thickness of the border
+		String FileName = Issue_Name + formatter.format(date);
+		// Creating instance of File
+		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+		BufferedImage originalImage = ImageIO.read(screenshot);
 
-	    // Split the ExpectedData into multiple lines
-	    String[] expectedDataLines = ExpectedData.split("\n");
+		Font font = new Font("Arial", Font.BOLD, 17);
+		int padding = 10; // Padding around the text
 
-	    // Calculate the total height of the image with all lines
-	    int totalMessageHeight = messageHeight * expectedDataLines.length;
+		// Calculate space for the message
+		BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D tempGraphics = tempImage.createGraphics();
+		tempGraphics.setFont(font);
+		FontMetrics metrics = tempGraphics.getFontMetrics();
+		int messageHeight = metrics.getHeight() + 2 * padding;
+		tempGraphics.dispose();
+		int borderWidth = 2; // Thickness of the border
 
-	    // Create a new image with extra space for the text, keeping the width of the original image
-	    int newHeight = originalImage.getHeight() + totalMessageHeight;
-	    BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
+		// Split the ExpectedData into multiple lines
+		String[] expectedDataLines = ExpectedData.split("\n");
 
-	    // Draw the new image
-	    Graphics2D graphics = newImage.createGraphics();
-	    graphics.setColor(Color.white); // Background for the message area
-	    graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
-	    graphics.drawImage(originalImage, 0, 0, null);
+		// Calculate the total height of the image with all lines
+		int totalMessageHeight = messageHeight * expectedDataLines.length;
 
-	    // Add the border around the message area
-	    graphics.setColor(Color.gray); // Border color
-	    graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
-	    graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
+		// Create a new image with extra space for the text, keeping the width of the original image
+		int newHeight = originalImage.getHeight() + totalMessageHeight;
+		BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
 
-	    // Add the message
-	    graphics.setFont(font);
-	    graphics.setColor(Color.RED); // Text color
+		// Draw the new image
+		Graphics2D graphics = newImage.createGraphics();
+		graphics.setColor(Color.white); // Background for the message area
+		graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
+		graphics.drawImage(originalImage, 0, 0, null);
 
-	    // Print the issue name and the lines of ExpectedData
-	    int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
-	    graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
-	    yPosition += messageHeight; // Move to the next line
+		// Add the border around the message area
+		graphics.setColor(Color.gray); // Border color
+		graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
+		graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
 
-	    // Loop through the split lines and print them
-	    for (int i = 1; i < expectedDataLines.length; i++) {
-	        graphics.drawString(expectedDataLines[i], padding, yPosition);
-	        yPosition += messageHeight; // Move to the next line
-	    }
+		// Add the message
+		graphics.setFont(font);
+		graphics.setColor(Color.RED); // Text color
 
-	    graphics.dispose();
+		// Print the issue name and the lines of ExpectedData
+		int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
+		graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
+		yPosition += messageHeight; // Move to the next line
 
-	    // Save the new image	    
-	    File output = new File(FileLocation + FileName + ".png");
-	    ImageIO.write(newImage, "png", output);
+		// Loop through the split lines and print them
+		for (int i = 1; i < expectedDataLines.length; i++) {
+			graphics.drawString(expectedDataLines[i], padding, yPosition);
+			yPosition += messageHeight; // Move to the next line
+		}
 
-	    // Sending the test result to Listeners
-	    ITestResult result = Reporter.getCurrentTestResult();
-	    if (result == null) {
-	        try {
-	            throw new IllegalStateException(Issue_Name);
-	        } catch (Exception e) {
-	        }
-	    }
+		graphics.dispose();
 
-	    //Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
-	   // Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " Because " + ExpectedData);
-	   // result.setStatus(ITestResult.FAILURE);
-	   // result.setThrowable(throwable);
-	    result.setTestName((FileName + ".png"));
+		// Save the new image	    
+		File output = new File(FileLocation + FileName + ".png");
+		ImageIO.write(newImage, "png", output);
+
+		// Sending the test result to Listeners
+		ITestResult result = Reporter.getCurrentTestResult();
+		if (result == null) {
+			try {
+				throw new IllegalStateException(Issue_Name);
+			} catch (Exception e) {
+			}
+		}
+
+		//Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
+		// Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " Because " + ExpectedData);
+		// result.setStatus(ITestResult.FAILURE);
+		// result.setThrowable(throwable);
+		result.setTestName((FileName + ".png"));
 	}
-
 
 	public void makeRed(String locatorType,String locator) {
 
@@ -943,6 +1129,7 @@ public class DriverSetup {
 		}
 
 	}
+
 	public static void makeOrange(String locatorType,String locator) {
 
 		int i = 1;
@@ -966,7 +1153,7 @@ public class DriverSetup {
 			jsExecutor2.executeScript("arguments[0].setAttribute('style', 'border:2px solid orange')", ele2);
 			break;
 		}
-		
+
 
 	}
 
@@ -996,7 +1183,6 @@ public class DriverSetup {
 
 	}
 
-
 	public void makeGreen(String locatorType,String locator) {
 
 		int i = 1;
@@ -1022,162 +1208,6 @@ public class DriverSetup {
 		}
 
 	}
-
-
-	public void idDropDownSelect(String id, String VisibleTextName) throws Exception {
-		DriverSetup ds = new DriverSetup();
-		ds.idWaitClickable(3, id);
-		Select a = new Select(driver.findElement(By.id(id)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		a.selectByVisibleText(VisibleTextName);
-	}
-
-	public void idDropDownSelect(String id, int VisibleTextName) throws Exception {
-		Select a = new Select(driver.findElement(By.id(id)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		a.selectByVisibleText(String.valueOf(VisibleTextName));
-	}
-
-
-	public void idDropDownSelectWithValue(String id, String Value) throws Exception {
-		Select a = new Select(driver.findElement(By.id(id)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		a.selectByValue(Value);
-	}
-
-	public void idDropDownSelectWithIndex(String id, int Value) throws Exception {
-		Select a = new Select(driver.findElement(By.id(id)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-		a.selectByIndex(Value);
-	}
-
-
-	public void xDropDownSelect(String xpath, String VisibleTextName) throws Exception {
-
-		Select a = new Select(driver.findElement(By.xpath(xpath)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		try {
-			a.selectByVisibleText(VisibleTextName);
-		} catch (Exception e) {
-			a.selectByValue(VisibleTextName);
-		}
-
-		Thread.sleep(500);
-
-	}
-
-	public void xDropDownSelectByIndex(String xpath, int  indexValue) throws Exception {
-
-		Select a = new Select(driver.findElement(By.xpath(xpath)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
-		try {
-			a.selectByIndex(indexValue);
-		} catch (Exception e) {
-			a.selectByIndex(indexValue);
-		}
-
-		Thread.sleep(500);
-
-	}
-
-	public void idSelectDate(String id, Date date ) throws Exception {
-		DriverSetup ds= new DriverSetup();
-		int day=ds.getDay(date);
-		int month=ds.getMonth(date);
-		int year=ds.getYear(date);
-
-		driver.findElement(By.id(id)).click();
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-
-		//Selecting Year
-		Select a = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-year']")));
-		try {
-			a.selectByVisibleText(Integer.toString(year));
-		} catch (Exception e) {
-			a.selectByValue(Integer.toString(year));
-		}
-		Thread.sleep(250);
-
-		// Selecting Month
-		Select aa = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-month']")));
-		try {aa.selectByIndex(month-1);}
-		catch (Exception e) {
-			aa.selectByVisibleText(Integer.toString(month));
-		}
-		Thread.sleep(250);
-
-		//Selecting day
-		driver.findElement(By.xpath("//td[@data-handler='selectDay']/a[normalize-space()='"+day+"']")).click();
-		Thread.sleep(250);
-
-	}
-
-	public void idSelectDate(String id, int day, String month, int year ) throws Exception {
-		Thread.sleep(500);
-		
-		driver.findElement(By.id(id)).click();
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-
-		//Selecting Year
-		Select a = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-year']")));
-		try {
-			a.selectByVisibleText(Integer.toString(year));
-		} catch (Exception e) {
-			a.selectByValue(Integer.toString(year));
-		}
-		Thread.sleep(250);
-
-		// Selecting Month
-		Select aa = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-month']")));	
-		try {
-			aa.selectByVisibleText((month));
-		} catch (Exception e) {
-			month = month.substring(0, 3);
-			aa.selectByVisibleText((month));
-		}
-		
-		
-		Thread.sleep(250);
-
-		//Selecting day
-		driver.findElement(By.xpath("//td[@data-handler='selectDay']/a[normalize-space()='"+day+"']")).click();
-		Thread.sleep(250);
-
-	}
-
-	
-	
-	
-	public void xSelectDate(String xPath, Date date ) throws Exception {
-		DriverSetup ds= new DriverSetup();
-		int day=ds.getDay(date);
-		int month=ds.getMonth(date);
-		int year=ds.getYear(date);
-
-		driver.findElement(By.xpath(xPath)).click();
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xPath)));
-
-		//Selecting Year
-		Select a = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-year']")));
-		try {
-			a.selectByVisibleText(Integer.toString(year));
-		} catch (Exception e) {
-			a.selectByValue(Integer.toString(year));
-		}
-		Thread.sleep(200);
-
-		// Selecting Month
-		Select aa = new Select(driver.findElement(By.xpath("//select[@class='ui-datepicker-month']")));
-		try {aa.selectByIndex(month-1);}
-		catch (Exception e) {aa.selectByVisibleText(Integer.toString(month));}
-		Thread.sleep(200);
-		//Selecting day
-		driver.findElement(By.xpath("//td[@data-handler='selectDay']/a[normalize-space()='"+day+"']")).click();
-
-		Thread.sleep(200);
-
-	}
-
 
 	public  String DateToString(Date date) {
 		DriverSetup ds= new DriverSetup();
@@ -1205,7 +1235,7 @@ public class DriverSetup {
 		return dateData;
 
 	}
-	
+
 	public  String DateToString(LocalDate date) {
 		int day=date.getDayOfMonth();
 		int month=date.getMonthValue();
@@ -1249,7 +1279,6 @@ public class DriverSetup {
 
 	}
 
-
 	public String TimeToString(LocalDateTime time) {
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
@@ -1258,40 +1287,40 @@ public class DriverSetup {
 		return timeDate;
 
 	}
-	
+
 	public String TimeToString12HrFormat(LocalDateTime time) {
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
-		
+
 		if(Hour>12) {
 			Hour = Hour-12;
 		}
 
 		String hour = null;
 		String minute = null;
-		
+
 		if(Hour<10) {
 			hour= "0"+Hour;
 		}else {
 			hour=String.valueOf(Hour);
 		}
-		
+
 		if(Minutes<10) {
 			minute= "0"+Minutes;
 		}else {
 			minute=String.valueOf(Minutes);
 		}
-		
+
 		String timeDate= hour+":"+minute;
 		return timeDate;
 
 	}
-	
+
 	public String TimeToString12HrFormatWithAmPm(LocalDateTime time) {
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
 		String AmPm ="AM";
-		
+
 		if(Hour>12) {
 			Hour = Hour-12;
 			AmPm ="PM";
@@ -1299,74 +1328,43 @@ public class DriverSetup {
 
 		String hour = null;
 		String minute = null;
-		
+
 		if(Hour<10) {
 			hour= "0"+Hour;
 		}else {
 			hour=String.valueOf(Hour);
 		}
-		
+
 		if(Minutes<10) {
 			minute= "0"+Minutes;
 		}else {
 			minute=String.valueOf(Minutes);
 		}
-		
+
 		String timeDate= hour+":"+minute+" "+AmPm;
 		return timeDate;
 
 	}
-	
+
 	public double TimeToDecimalValue(LocalDateTime time) {
-		
+
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
 
 		String hour = String.valueOf(Hour);;
 		String minute =null;
-		
+
 		if(Minutes<10) {
 			minute= "0"+Minutes;
 		}else {
 			minute=String.valueOf(Minutes);
 		}
-		
+
 		double duration=Double.valueOf(hour+"."+minute);
-		
+
 		return duration;
-		
-	}
-	
- 	public void EnableIdElement(String id) {
-		  // Find the disabled element
-        WebElement disabledElement = driver.findElement(By.id(id)); // Enable the element using JavaScript
-        DriverSetup.makeOrange("id", id);
-        JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
-        jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", disabledElement);        
-	}
-	
-
-
-	public String idGetSelectedDropdownValue(String id) {
-
-		DriverSetup.makeOrange("id", id);
-		WebElement dropdown= driver.findElement(By.id(id));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", dropdown);
-		try {
-			JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
-			jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", dropdown);}
-		catch (Exception e) {
-			Select s= new Select(dropdown);
-			return s.getFirstSelectedOption().getText();
-		}
-		Select s= new Select(dropdown);
-		return s.getFirstSelectedOption().getText();
-
 
 	}
-
-
-
 
 	public String xGetDrpSelectedOption(String xpath) {
 
@@ -1386,7 +1384,6 @@ public class DriverSetup {
 
 	}
 
-
 	public void ESSLogOut() {
 
 		driver.findElement(By.xpath("//img[@id='ctl00_user_image']")).click();
@@ -1399,11 +1396,11 @@ public class DriverSetup {
 
 	public void AdminLogOut() {
 		String id= "ctl00_lnklogout";
-		
+
 		DriverSetup.makeOrange("id", id);
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-	
-		
+
+
 		try {
 			driver.findElement(By.id(id)).click();
 		} catch (Exception e) {
@@ -1411,7 +1408,6 @@ public class DriverSetup {
 			driver.findElement(By.id(id)).click();
 		}
 	}
-
 
 	public static String splitFromChar(String name,char value) {
 
@@ -1431,7 +1427,6 @@ public class DriverSetup {
 		return c;
 	}
 
-
 	public int getNumsFromStartingString(String name) {
 
 		char[] name1 = name.toCharArray();
@@ -1447,28 +1442,21 @@ public class DriverSetup {
 		//	System.out.println("The Number from Text is: "+c);
 		return Integer.valueOf(c);
 	}
-
-
-
 	public int getDay(Date date) {
 		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 		int day=Date.getDayOfMonth();
 		return day;
 	}
-
 	public int getMonth(Date date) {
 		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 		int month=Date.getMonthValue();
 		return month;
 	}
-
 	public int getYear(Date date) {
 		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 		int year=Date.getYear();
 		return year;
 	}
-
-
 	public int GetNumBeforeSpecialChar(String data) {
 
 		String numericData = data.replaceAll("[^0-9]+.*", "").replaceAll("[^0-9]", "");
@@ -1476,16 +1464,12 @@ public class DriverSetup {
 
 		return output;
 	}
-
-
-
-
-
 	@AfterClass
 	public static void tearDown() {
 
 		driver.quit();
 
 	}
+
 
 }

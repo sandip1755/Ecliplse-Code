@@ -10,6 +10,9 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="Employee_Name"/>
+			<item value="View"/>
+			<item value="Production Module"/>
 			<item value="&quot;++&quot;"/>
 			<item value="Name"/>
 			<item value="\n"/>
@@ -22,11 +25,12 @@
 			<item value="Status"/>
 			<item value="Manager"/>
 			<item value="==true){}"/>
-			<item value="if("/>
-			<item value="boolean "/>
-			<item value="false"/>
 		</list>
 		<list key="findhistory">
+			<item value="Employee_Code"/>
+			<item value="Employee Code"/>
+			<item value="Status"/>
+			<item value="Travel"/>
 			<item value="Production_Module_Files\\Production_Issues_Pictures"/>
 			<item value="Travel_"/>
 			<item value="main"/>
@@ -38,10 +42,6 @@
 			<item value="Sanction Application ID Not Found In the Table"/>
 			<item value="Expected_"/>
 			<item value="Expected"/>
-			<item value="ok"/>
-			<item value="Admin_Sanction"/>
-			<item value="Manager"/>
-			<item value="Applied_By"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
