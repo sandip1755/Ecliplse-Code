@@ -27,6 +27,9 @@
 			<item value="==true){}"/>
 		</list>
 		<list key="findhistory">
+			<item value="ESS_Sanction_Application_And_ApprovalSuite"/>
+			<item value="ESS_Sanction_Application_Admin_Side_Approval"/>
+			<item value="Admin_Sanction_Application_And_ESS_Side_Approval"/>
 			<item value="Employee_Code"/>
 			<item value="Employee Code"/>
 			<item value="Status"/>
@@ -39,9 +42,6 @@
 			<item value="\n"/>
 			<item value="Application_User_Details"/>
 			<item value="zzzz"/>
-			<item value="Sanction Application ID Not Found In the Table"/>
-			<item value="Expected_"/>
-			<item value="Expected"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

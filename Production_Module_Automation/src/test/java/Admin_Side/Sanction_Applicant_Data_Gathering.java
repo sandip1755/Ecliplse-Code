@@ -17,6 +17,7 @@ public class Sanction_Applicant_Data_Gathering {
 	public static void FilesOpenBeforeClass() throws Exception {
 		ex.ProductionAdminFileOpen();
 		ex.SanctionApplicationFileOpen();
+		//ds.startRecording("Sanction_Applicant_Data_Gathering");
 	}	
 
 	@AfterClass
@@ -24,6 +25,7 @@ public class Sanction_Applicant_Data_Gathering {
 		
 		ex.ProductionAdminFileClose();
 		ex.SanctionApplicationFileClose();
+		//ds.stopRecording();
 	}
 
 	@Test(priority = 1)

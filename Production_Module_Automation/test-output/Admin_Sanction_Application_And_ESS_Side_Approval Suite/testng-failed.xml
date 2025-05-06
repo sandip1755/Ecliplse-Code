@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Admin_Sanction_Application_And_ESS_Side_Approval Suite]" guice-stage="DEVELOPMENT">
+  <listeners>
+    <listener class-name="CommonClasses.Listeners"/>
+  </listeners>
+  <test thread-count="5" name="Admin Side Sanction Application And Approval Testing(failed)">
+    <classes>
+      <class name="ESS_Side.Sanction_Approval_Flow_Multi_Level">
+        <methods>
+          <include name="ESS_Multilevel_Approvals"/>
+        </methods>
+      </class> <!-- ESS_Side.Sanction_Approval_Flow_Multi_Level -->
+    </classes>
+  </test> <!-- Admin Side Sanction Application And Approval Testing(failed) -->
+</suite> <!-- Failed suite [Admin_Sanction_Application_And_ESS_Side_Approval Suite] -->

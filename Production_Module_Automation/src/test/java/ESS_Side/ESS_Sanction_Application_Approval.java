@@ -4,6 +4,8 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
 import org.testng.TestNG;
 import org.testng.annotations.Test;
+
+import Admin_Side.Admin_Sanction_Application_Creation;
 import BaseSetup.DriverSetup;
 import CommonClasses.ProductionExcelFIleHandler;
 import CommonClasses.Sanction_Applicant_Details;
@@ -11,53 +13,55 @@ import CommonClasses.Sanction_Applicant_Details;
 public class ESS_Sanction_Application_Approval {
 
 	public static DriverSetup ds = new DriverSetup();
-    public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
-    static String FolderName = "ESS_Sanction_Application_Approval";
- 
-    public static int Level;
+	public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
+	static String FolderName = "ESS_Sanction_Application_Approval";
 
-    @Test(priority = 1)
-    public void ESS_Sanction_Application_Approver_Login() throws Exception {
-        ds.ImpWait(5);
-        String URL = Sanction_Applicant_Details.get_URL();
-        
-        ds.getURL(URL);
-        
-        Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-        String Applicant_Login_ID = Sanction_Application_Creation.getRow(12+Level).getCell(1).getStringCellValue();
-	   
-        System.out.println("Logging in as: " + Applicant_Login_ID + " at level: " + Level);
-        ds.idSendkeys("txtusename", Applicant_Login_ID);
-        ds.idSendkeys("txtpassword", "ultimatixh4m5#");
-        ds.idClick("btnlogin");
-        ds.ImpWait(2);
-        
-        try {
-            ds.idClick("ctl00_lbtnEss");
-        } catch (Exception e) {}
+	public static int Level;
 
-        // Close change password pop-up if exists
-        try {
-            ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
-            ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
-        } catch (Exception e) {}
 
-        ds.xClick("//a[@role='button']");
-        ds.xClick("//span[normalize-space()='Claim']");
-        ds.xClick("//span[normalize-space()='Production']");
-        ds.xClick("//span[normalize-space()='Sanction Strength Approval']");
-        ds.xClick("//label[normalize-space()='Pending']");
 
-        Thread.sleep(3000);
-    }
+	@Test(priority = 1)
+	public void ESS_Sanction_Application_Approver_Login() throws Exception {
+		ds.ImpWait(5);
+		String URL = Sanction_Applicant_Details.get_URL();
+
+		ds.getURL(URL);
+
+		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
+		String Applicant_Login_ID = Sanction_Application_Creation.getRow(12+Level).getCell(1).getStringCellValue();
+
+		System.out.println("Logging in as: " + Applicant_Login_ID + " at level: " + Level);
+		ds.idSendkeys("txtusename", Applicant_Login_ID);
+		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
+		ds.idClick("btnlogin");
+		ds.ImpWait(2);
+
+		try {
+			ds.idClick("ctl00_lbtnEss");
+		} catch (Exception e) {}
+
+		// Close change password pop-up if exists
+		try {
+			ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
+			ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
+		} catch (Exception e) {}
+
+		ds.xClick("//a[@role='button']");
+		ds.xClick("//span[normalize-space()='Claim']");
+		ds.xClick("//span[normalize-space()='Production']");
+		ds.xClick("//span[normalize-space()='Sanction Strength Approval']");
+		ds.xClick("//label[normalize-space()='Pending']");
+
+		Thread.sleep(3000);
+	}
 
 	@Test(priority = 2,dependsOnMethods = "ESS_Sanction_Application_Approver_Login")
 	public static void ESS_Sanction_Approver_Side_Application_Finding() throws Exception {
 		String Sanction_Application_ID = Sanction_Applicant_Details.get_Applicant_Sanction_Application_ID();
 		ds.ImpWait(5);
-		
-		 ds.xClick("//label[normalize-space()='Pending']");
-		 ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Sanc");
+
+		ds.xClick("//label[normalize-space()='Pending']");
+		ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Sanc");
 
 		try {
 			ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
@@ -956,6 +960,7 @@ public class ESS_Sanction_Application_Approval {
 				}
 
 				ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");
+				
 				Thread.sleep(2000);
 				boolean ApplicationOpened = ds.idDisplayed("ctl00_ContentPlaceHolder2_ddlmonth");
 				if(ApplicationOpened==false) {
@@ -963,24 +968,28 @@ public class ESS_Sanction_Application_Approval {
 					//Assert.assertTrue(false);
 				}
 				//Assert.assertTrue(ApplicationOpened);
+				
 				break;
 			}
 		}
 
 	}
 
-	@Test(priority = 5,dependsOnMethods = "ESS_Sanction_Approver_Sid_Application_Finding_After_Approval")
+	@Test(dependsOnMethods = "ESS_Sanction_Approver_Sid_Application_Finding_After_Approval")
 	public static void ESS_Sanction_Approver_Side_Application_Data_Validation_After_Approval() throws Exception {		
 		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-
-		//Element ID Values
+		ds.ImpWait(5);
+		
+		
+		
+	//Element ID Values   ctl00_ContentPlaceHolder2_ddlmonth
+		String EmployeeID = "ctl00_ContentPlaceHolder2_lblemp";
+		String reportingManagerID = "ctl00_ContentPlaceHolder2_lblEmployeeSupervisor";		
 		String monthID = "ctl00_ContentPlaceHolder2_ddlmonth";
 		String yearID = "ctl00_ContentPlaceHolder2_ddlYear_WhosOff";
 		String branchID = "ctl00_ContentPlaceHolder2_ddl_branch";
 		String segmentID = "ctl00_ContentPlaceHolder2_ddlUnit";
 		String departmentID = "ctl00_ContentPlaceHolder2_ddlDepartment";
-		String EmployeeID = "ctl00_ContentPlaceHolder2_lblemp";
-		String reportingManagerID = "ctl00_ContentPlaceHolder2_lblEmployeeSupervisor";
 		String shiftID = "ctl00_ContentPlaceHolder2_ddlShift";
 		String ssId = "ctl00_ContentPlaceHolder2_txtSSId";
 		String fromDateID = "ctl00_ContentPlaceHolder2_txtFrom_Date";
@@ -988,15 +997,16 @@ public class ESS_Sanction_Application_Approval {
 		String ssPresentID = "ctl00_ContentPlaceHolder2_txtSSPresent";
 		String ssNewID = "ctl00_ContentPlaceHolder2_txtSSNew";
 
-
-		// After Submission Data Validation Start		
+		
+		
+		// After Submission Data Validation Start	
+		String Actual_Employee = ds.idGetText(EmployeeID);
+		String Actual_reportingManager = ds.idGetText(reportingManagerID);
 		String Actual_Month = ds.idGetSelectedDropdownValue(monthID);        
 		String Actual_Year = ds.idGetSelectedDropdownValue(yearID);        
 		String Actual_Branch = ds.idGetSelectedDropdownValue(branchID);        
 		String Actual_Business_Segment = ds.idGetSelectedDropdownValue(segmentID);        
-		String Actual_Department = ds.idGetSelectedDropdownValue(departmentID);        
-		String Actual_Employee = ds.idGetText(EmployeeID);
-		String Actual_reportingManager = ds.idGetText(reportingManagerID);
+		String Actual_Department = ds.idGetSelectedDropdownValue(departmentID);		
 		String Actual_Shift = ds.idGetSelectedDropdownValue(shiftID);
 		String Actual_SS_ID = ds.IDGetAttriVal(ssId, "value");        
 		String Actual_SS_Change_Dated_From = ds.IDGetAttriVal(fromDateID, "value");
@@ -1235,43 +1245,160 @@ public class ESS_Sanction_Application_Approval {
 	}
 
 	
-	@Test(priority = 6,dependsOnMethods = "ESS_Sanction_Approver_Sid_Application_Finding_After_Approval")
-	
+	@Test(dependsOnMethods = "ESS_Sanction_Approver_Side_Application_Data_Validation_After_Approval")
 	public static void Sanction_Approver_LogOut() throws Exception {
 		ds.ESSLogOut();
 	}
 
 	@Test(dependsOnMethods = "Sanction_Approver_LogOut")
+	public static void Sanction_Delete_Validation_In_ESS_Side() throws Exception {
+		String Exp_Application_ID = Sanction_Applicant_Details.get_Applicant_Sanction_Application_ID();
+		
+		if(Level==2) {
+			////ESS Applicant side Delete Reference Validation
+			{
+				ds.ImpWait(1);
+				
+				String URL = Sanction_Applicant_Details.get_URL();
+				String Application_Applied_By =Sanction_Applicant_Details.get_Applicant_Login_ID();
+				boolean data_Gathering = Sanction_Applicant_Details.get_User_Masters_Data_Gathering();
+				ds.getURL(URL);
+				ds.idSendkeys("txtusename",Application_Applied_By);
+				ds.idSendkeys("txtpassword","ultimatixh4m5#");
+				ds.idClick("btnlogin");
+
+				try {
+					ds.idClick("ctl00_lbtnEss");
+				} catch (Exception e) {		}
+
+				// Closing the Change password pop up
+				try {
+					ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
+					ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
+				} catch (Exception e) {	}
+				ESS_Sanction_Application_Creation.ESS_Sanction_Application_Navigation();
+
+				ds.ImpWait(5);
+
+				ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_month", Sanction_Applicant_Details.get_Sanction_Month());
+				ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_year", Sanction_Applicant_Details.get_Sanction_Year());
+				ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Sanc");
+				Thread.sleep(2000);
+				try {
+					ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
+					Thread.sleep(2000);
+				} catch (Exception e) {
+
+				}
+				
+
+				int total_Records = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
+				for(int a =1; a<=total_Records;a++) {
+					String ID = ds.XpGetText("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");
+					if(ID.equalsIgnoreCase(Exp_Application_ID)) {
+
+						ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[1]/input");
+						ds.idClick("ctl00_ContentPlaceHolder2_btn_delete");
+						ds.acceptAlert();
+
+						String Message = ds.XpGetText("//h2[@id='swal2-title']");
+						if(Message.contains("Reference Exists")) {
+							ds.xClick("//button[normalize-space()='OK']");
+						}else {
+							ds.makeRed("x", "//h2[@id='swal2-title']");
+
+							ds.TakeScreenshotOnImage("After 1 level Approval, applicant side able to delete the sanction applciation and not showing the Reference Exist Message ","After 1 level Approval, applicant side able to delete the sanction applciation and not showing the Reference Exist Message ",FolderName);
+
+							ds.xClick("//button[normalize-space()='OK']");
+						}						
+						
+						break;
+					}
+				}
+				ds.ESSLogOut();
+			}
+		////Admin side Applicant sanction application Delete Reference Validation
+
+			{
+				Admin_Sanction_Application_Creation.Sanction_Admin_Login();
+				Admin_Sanction_Application_Creation.Admin_Sanction_Application_Navigation();
+				
+				ds.ImpWait(5);
+				
+				ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_month", Sanction_Applicant_Details.get_Sanction_Month());
+				ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_year", Sanction_Applicant_Details.get_Sanction_Year());
+				ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Sanc");
+				Thread.sleep(2000);
+				try {
+					ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
+					Thread.sleep(2000);
+				} catch (Exception e) {
+
+				}
+				int total_Records = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
+				for(int a =1; a<=total_Records;a++) {
+					String ID = ds.XpGetText("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");
+					if(ID.equalsIgnoreCase(Exp_Application_ID)) {
+
+						ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[1]/input");
+						ds.idClick("ctl00_ContentPlaceHolder2_btn_delete");
+						ds.acceptAlert();
+
+						String Message = ds.XpGetText("//h2[@id='swal2-title']");
+						if(Message.contains("Reference Exists")) {
+							ds.xClick("//button[normalize-space()='OK']");
+						}else {
+							ds.makeRed("x", "//h2[@id='swal2-title']");
+
+							ds.TakeScreenshotOnImage("After 1 level Approval, Admin side able to delete the sanction applciation and not showing the Reference Exist Message ","After 1 level Approval, Admin side able to delete the sanction applciation and not showing the Reference Exist Message ",FolderName);
+
+							ds.xClick("//button[normalize-space()='OK']");
+						}						
+						
+						break;
+					}
+				}			
+				
+				ds.AdminLogOut();				
+				
+			}		
+			
+		}
+	}
+
+	@Test(dependsOnMethods = "Sanction_Delete_Validation_In_ESS_Side")
 	public static void Sanction_Approved_Validation_In_ESS_Side() throws Exception {
-		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();
+		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();	
+
 		
 		if(Level==totalApprovalLevels) {
 			TestNG testng = new TestNG();
-			
+
 			// Add the test class you want to run
 			testng.setTestClasses(new Class[] { CommonClasses.Sanction_ESS_Applicant_Side_Application_Validation_After_Approval.class });
 			CommonClasses. Sanction_ESS_Applicant_Side_Application_Validation_After_Approval.FolderName =FolderName;
-			testng.run();
-			
+			testng.run();			
 		}		
-		
+
 	}
 
 
-	@Test(dependsOnMethods = "Sanction_Approver_LogOut")
+	@Test(dependsOnMethods = "Sanction_Approved_Validation_In_ESS_Side")
 	public static void Sanction_Approved_Validation_In_Admin_Side() throws Exception {
 		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();
-		
+
 		if(Level==totalApprovalLevels) {
 			TestNG testng = new TestNG();
-		
+
 			// Add the test class you want to run
 			testng.setTestClasses(new Class[] { CommonClasses.Sanction_Admin_Side_Application_Validation_After_Approval.class });
 			CommonClasses. Sanction_Admin_Side_Application_Validation_After_Approval.FolderName =FolderName;
 			// Run the tests (dependencies will be handled by TestNG automatically)
 			testng.run();
 		}		
-		
+
 	}
+
+
 
 }

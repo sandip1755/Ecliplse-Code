@@ -2,12 +2,11 @@ package Admin_Side;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
@@ -21,14 +20,16 @@ public class Admin_Sanction_Application_Creation {
 	static String FolderName = "Admin_Sanction_Application_Creation";
 	public static String Application_Applied_By = "";
 
-
+	@BeforeClass
 	public static void All_Files_Open() throws Exception {
 		ex.ProductionAdminFileOpen();
+		//ds.startRecording(FolderName);
 	}
 
 	@AfterClass
 	public static void All_Files_close() throws Exception {
 		ex.ProductionAdminFileClose();
+		//ds.stopRecording();
 	}
 
 
@@ -44,7 +45,7 @@ public class Admin_Sanction_Application_Creation {
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
 		
-		Sanction_Applicant_Data_Gathering.Sanction_Applicant_User_Details_Gathering();
+		//Sanction_Applicant_Data_Gathering.Sanction_Applicant_User_Details_Gathering();
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 		

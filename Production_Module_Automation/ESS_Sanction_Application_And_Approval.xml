@@ -5,9 +5,13 @@
 <listeners>
 		<listener class-name="CommonClasses.Listeners" />
 </listeners>
-  <test thread-count="5" name="ESS Side Sanction Application And Approval Testing">
+  <test name="ESS Side Sanction Application And Approval Testing">
     <classes>
-    
+    	<class name="CommonClasses.SreenRecordings">
+    		<methods>
+          		<include name="ESS_Sanction_Application_And_ApprovalSuite"/>
+        	</methods>    	
+    	</class>
 	 <class name="ESS_Side.ESS_Sanction_Application_Creation"/>
 	 <class name="ESS_Side.Sanction_Approval_Flow_Multi_Level"/>
     </classes>

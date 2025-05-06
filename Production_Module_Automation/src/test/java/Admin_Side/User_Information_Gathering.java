@@ -20,6 +20,7 @@ public class User_Information_Gathering {
 	public static void FilesOpenBeforeClass() throws Exception {
 		ex.ProductionAdminFileOpen();
 		ex.SanctionApplicationFileOpen();
+		//ds.startRecording("User_Information_Gathering");
 	}	
 
 	@AfterClass
@@ -27,6 +28,7 @@ public class User_Information_Gathering {
 
 		ex.ProductionAdminFileClose();
 		ex.SanctionApplicationFileClose();
+		//ds.stopRecording();
 	}
 
 	@Test(priority = 1)

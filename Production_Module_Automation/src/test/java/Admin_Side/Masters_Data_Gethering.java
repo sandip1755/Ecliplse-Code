@@ -20,12 +20,15 @@ public class Masters_Data_Gethering {
 	public static void All_Files_Open() throws Exception {
 		ex.ProductionAdminFileOpen();
 		ex.SanctionApplicationFileOpen();
+		//ds.startRecording("Masters_Data_Gethering");
 	}
 	
 	@AfterClass
 	public static void All_Files_close() throws Exception {
 		ex.ProductionAdminFileClose();
 		ex.SanctionApplicationFileClose();
+		
+		//ds.stopRecording();
 	}
 
 	@Test(priority = 1)

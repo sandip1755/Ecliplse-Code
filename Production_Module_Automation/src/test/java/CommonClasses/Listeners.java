@@ -56,8 +56,8 @@ public class Listeners implements ITestListener {
 
 	@Override
 	public void onTestFailure(ITestResult result)  {
-
-		System.out.println("Test Failed Due to "+result.getThrowable());
+		System.out.println("Test Case: "+result.getMethod().getMethodName()+" is Failed");
+		System.out.println(" Due to "+result.getThrowable());
 
 		try {
 			ds.TakeScreenshotOnImage(result.getInstanceName(),"Due To :"+result.getThrowable(),result.getInstance().getClass().getSimpleName());

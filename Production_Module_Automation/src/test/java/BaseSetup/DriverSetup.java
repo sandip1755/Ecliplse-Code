@@ -44,13 +44,12 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class DriverSetup {
 
-	private static String fileLocation=ScreecnShotFollder()+("\\");
-
+	private static String fileLocation=ScreecnShotFollder()+("\\");	
 	public static WebDriver driver=ChromeDriver();
-	
+
 	//public static WebDriver driver=FireFoxDriver();
 
-	
+
 	////////////////// Drivers
 
 	// 
@@ -69,34 +68,43 @@ public class DriverSetup {
 		WebDriverManager.chromedriver().setup();
 		WebDriver driver = new ChromeDriver(options);
 		driver.manage().window().maximize();
+		
+//		try {
+//            if (driver != null) {
+//                driver.quit();
+//            }
+//            stopRecording();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
 
 		return driver;
 		//	options.addArguments("--incognito");
 
 	}
-	
-	
+
+
 	public static WebDriver FireFoxDriver() {
 
 		//profile.setPreference("browser.privatebrowsing.autostart", true);
-	 
-	    File extensionFile = new File(System.getProperty("user.dir") + File.separator + "Firefox_Extensions" + File.separator + "Selector_Hub_Extension.xpi");
 
-	    if (!extensionFile.exists()) {
-	        throw new RuntimeException("Extension file not found: " + extensionFile.getAbsolutePath());
-	    }
+		File extensionFile = new File(System.getProperty("user.dir") + File.separator + "Firefox_Extensions" + File.separator + "Selector_Hub_Extension.xpi");
 
-	    FirefoxProfile profile = new FirefoxProfile();
-	    profile.addExtension(extensionFile);
+		if (!extensionFile.exists()) {
+			throw new RuntimeException("Extension file not found: " + extensionFile.getAbsolutePath());
+		}
 
-	    FirefoxOptions options = new FirefoxOptions();
-	    options.setProfile(profile);
+		FirefoxProfile profile = new FirefoxProfile();
+		profile.addExtension(extensionFile);
 
-	    WebDriverManager.firefoxdriver().setup();
-	    WebDriver driver = new FirefoxDriver(options);
-	    driver.manage().window().maximize();
+		FirefoxOptions options = new FirefoxOptions();
+		options.setProfile(profile);
 
-	    return driver;
+		WebDriverManager.firefoxdriver().setup();
+		WebDriver driver = new FirefoxDriver(options);
+		driver.manage().window().maximize();
+
+		return driver;
 	}
 
 
@@ -1464,6 +1472,7 @@ public class DriverSetup {
 
 		return output;
 	}
+
 	@AfterClass
 	public static void tearDown() {
 
@@ -1471,5 +1480,5 @@ public class DriverSetup {
 
 	}
 
-
+	
 }

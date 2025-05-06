@@ -2,6 +2,8 @@ package CommonClasses;
 
 import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
@@ -13,7 +15,22 @@ public class Sanction_Admin_Side_Application_Validation_After_Approval {
     public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
     public static String FolderName ;
  
-	
+    @BeforeClass
+	public static void All_Files_Open() throws Exception {
+		ex.ProductionAdminFileOpen();
+		ex.SanctionApplicationFileOpen();
+		//ds.startRecording(FolderName);
+	}
+
+	@AfterClass
+	public static void All_Files_close() throws Exception {
+		ex.ProductionAdminFileClose();
+		ex.SanctionApplicationFileClose();
+		//ds.stopRecording();
+	}
+    
+    
+    
     @Test(priority = 1)
 	public static void Sanction_Admin_Approval_Login() throws Exception {
 		ds.ImpWait(5);

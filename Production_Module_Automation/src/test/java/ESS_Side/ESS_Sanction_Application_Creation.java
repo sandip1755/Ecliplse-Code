@@ -6,6 +6,7 @@ import java.util.List;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import Admin_Side.*;
@@ -23,16 +24,20 @@ public class ESS_Sanction_Application_Creation {
 	public static String Application_Applied_By = "";
 
 
+	 @BeforeClass
 	public static void All_Files_Open() throws Exception {
 		ex.ProductionAdminFileOpen();
+		ex.SanctionApplicationFileOpen();
+		//ds.startRecording(FolderName);
 	}
 
 	@AfterClass
 	public static void All_Files_close() throws Exception {
 		ex.ProductionAdminFileClose();
+		ex.SanctionApplicationFileClose();
+		//ds.stopRecording();
 	}
-
-
+    
 
 	@Test(priority = 1)
 	public static void Sanction_Applicant_Login() throws Exception {

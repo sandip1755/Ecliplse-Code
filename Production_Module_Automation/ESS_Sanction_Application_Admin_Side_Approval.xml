@@ -7,7 +7,11 @@
 </listeners>
   <test thread-count="5" name="ESS Side Sanction Application Andn Admin Side Approval Testing">
     <classes>
-    
+    <class name="CommonClasses.SreenRecordings">
+    		<methods>
+         		 <include name="ESS_Sanction_Application_Admin_Side_ApprovalSuit"/>
+       		</methods>    	
+    	</class>
 	 <class name="ESS_Side.ESS_Sanction_Application_Creation"/>
 	 <class name="Admin_Side.Admin_Sanction_Application_Approval"/>
      

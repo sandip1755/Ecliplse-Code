@@ -3,6 +3,8 @@ package Admin_Side;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
 import org.testng.TestNG;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import org.testng.reporters.jq.Main;
 
@@ -15,6 +17,20 @@ public class Admin_Sanction_Application_Approval {
 	public static DriverSetup ds = new DriverSetup();
 	public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
 	static String FolderName = "Admin_Sanction_Application_Approval";
+	
+	@BeforeClass
+	public static void All_Files_Open() throws Exception {
+		ex.ProductionAdminFileOpen();
+		//ds.startRecording(FolderName);
+	}
+
+	@AfterClass
+	public static void All_Files_close() throws Exception {
+		ex.ProductionAdminFileClose();
+		//ds.stopRecording();
+	}
+
+
 	
 	@Test(priority = 1)
 	public static void Sanction_Admin_Approval_Login() throws Exception {

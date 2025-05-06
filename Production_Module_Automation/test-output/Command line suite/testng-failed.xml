@@ -3,15 +3,17 @@
 <suite name="Failed suite [Command line suite]">
   <test thread-count="5" name="Command line test(failed)">
     <classes>
-      <class name="ESS_Side.ESS_Sanction_Application_Approval">
+      <class name="CommonClasses.Sanction_Admin_Side_Application_Validation_After_Approval">
         <methods>
-          <include name="Sanction_Approver_LogOut"/>
-          <include name="ESS_Sanction_Approver_Side_Application_Finding"/>
-          <include name="ESS_Sanction_Application_Approver_Login"/>
-          <include name="ESS_Sanction_Approver_Sid_Application_Finding_After_Approval"/>
-          <include name="ESS_Sanction_Approver_Side_Application_Data_Validation_And_Approval"/>
+          <include name="Admin_Sanction_Approval_Navigation"/>
+          <include name="All_Files_Open"/>
+          <include name="Admin_Sanction_Pending_Side_Application_Finding_After_Approval"/>
+          <include name="All_Files_close"/>
+          <include name="Admin_Sanction_Approved_Sanction_Application_Validation_After_Approval"/>
+          <include name="Sanction_Admin_Approval_Login"/>
+          <include name="Admin_Sanction_Approval_Side_Application_Finding"/>
         </methods>
-      </class> <!-- ESS_Side.ESS_Sanction_Application_Approval -->
+      </class> <!-- CommonClasses.Sanction_Admin_Side_Application_Validation_After_Approval -->
     </classes>
   </test> <!-- Command line test(failed) -->
 </suite> <!-- Failed suite [Command line suite] -->

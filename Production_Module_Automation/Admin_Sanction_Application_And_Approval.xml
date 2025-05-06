@@ -4,13 +4,17 @@
 <listeners>
 		<listener class-name="CommonClasses.Listeners" />
 </listeners>
-  <test thread-count="5" name="Admin Side Sanction Application And Approval Testing">
+  <test name="Admin Side Sanction Application And Approval Testing">
+   
     <classes>
-    
-	  <class name="Admin_Side.Admin_Sanction_Application_Creation"/>
-	  <class name="Admin_Side.Admin_Sanction_Application_Approval"/>
-	  
-	  
+    	<class name="CommonClasses.SreenRecordings">
+    	<methods>
+          <include name="Admin_Sanction_Application_And_ApprovalSuit"/>
+        </methods>
+    	
+    	</class>
+      <class name="Admin_Side.Admin_Sanction_Application_Creation"/>
+      <class name="Admin_Side.Admin_Sanction_Application_Approval"/>
     </classes>
   </test> <!-- Admin Side Sanction Application And Approval Testing -->
 </suite> <!-- Admin_Sanction_Application_And_Approval Suite -->

@@ -40,12 +40,12 @@ public class ProductionExcelFIleHandler {
 
 	public void ProductionAdminFileWrite() throws Exception {
 		try {
-			if((adminWorkBook==null)) {
-				ProductionAdminFileOpen();
+			if(!(adminWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(AdminFile);
+				adminWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
-		FileOutputStream fos= new FileOutputStream(AdminFile);
-		adminWorkBook.write(fos);
+		
 	}
 
 	@AfterMethod
@@ -82,12 +82,12 @@ public class ProductionExcelFIleHandler {
 
 	public void SanctionApplicationFileWrite() throws Exception {
 		try {
-			if((SanctionApplicationWorkBook==null)) {
-				SanctionApplicationFileOpen();
+			if(!(SanctionApplicationWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(SanctionApplicationFile);
+				SanctionApplicationWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
-		FileOutputStream fos= new FileOutputStream(SanctionApplicationFile);
-		SanctionApplicationWorkBook.write(fos);
+		
 	}
 
 	@AfterMethod
