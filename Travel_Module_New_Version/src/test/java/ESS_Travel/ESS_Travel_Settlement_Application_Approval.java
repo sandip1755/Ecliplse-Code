@@ -12,12 +12,12 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 
 public class ESS_Travel_Settlement_Application_Approval {
 
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 	static DriverSetup ds = new DriverSetup();
 	
 	static double Self_Paid_Amount = 0;

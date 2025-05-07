@@ -48,7 +48,34 @@ public class Masters_Data_Gethering {
 	}
 
 	@Test(priority = 1, dependsOnMethods = "Admin_Login")
-	public static void Admin_Department_Data_Gathering() throws Exception {
+	public static void Delete_Exsting_Master_Data() throws Exception {
+		Sheet Department_Shift_Buss_Segments = ex.ProductionAdminGetSheet("Department_Shift_Buss_Segments");
+		Sheet Sanc_Depart_Shift_Buss_Segments = ex.SanctionApplicationGetSheet("Sanc_Depart_Shift_Buss_Segments");
+
+		int totalrecords=Department_Shift_Buss_Segments.getLastRowNum();
+		for(int FromRow=2;FromRow<=totalrecords;FromRow++) {
+			Row rowToDelete = Department_Shift_Buss_Segments.getRow(FromRow);
+			if(!(rowToDelete==null)) {
+				Department_Shift_Buss_Segments.removeRow(rowToDelete);
+			}
+		}
+
+		int totalrecordss=Sanc_Depart_Shift_Buss_Segments.getLastRowNum();
+		for(int FromRow=2;FromRow<=totalrecordss;FromRow++) {
+			Row rowToDelete = Sanc_Depart_Shift_Buss_Segments.getRow(FromRow);
+			if(!(rowToDelete==null)) {
+				Sanc_Depart_Shift_Buss_Segments.removeRow(rowToDelete);
+			}
+		}		
+		
+		
+		ex.ProductionAdminFileWrite();
+		ex.SanctionApplicationFileWrite();
+	}
+
+	
+	@Test(priority = 1, dependsOnMethods = "Delete_Exsting_Master_Data")
+	public static void Admin_Department_Data_Shift_Data_Business_Segment_Data_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Department_Shift_Buss_Segments = ex.ProductionAdminGetSheet("Department_Shift_Buss_Segments");
 		Sheet Sanc_Depart_Shift_Buss_Segments = ex.SanctionApplicationGetSheet("Sanc_Depart_Shift_Buss_Segments");
@@ -89,7 +116,10 @@ public class Masters_Data_Gethering {
 			Sanc_Depart_Shift_Buss_Segments.getRow(row).createCell(0).setCellValue(Department_Name);
 			Sanc_Depart_Shift_Buss_Segments.getRow(row).createCell(1).setCellValue(Department_Status);			
 			Sanc_Depart_Shift_Buss_Segments.getRow(0).createCell(1).setCellValue(total_Departments);	
-		}		
+		}
+		
+		Admin_Shift_Data_Gathering();
+		Admin_Business_Segment_Data_Gathering();
 		
 		ex.ProductionAdminFileWrite();
 		ex.SanctionApplicationFileWrite();
@@ -97,7 +127,7 @@ public class Masters_Data_Gethering {
 	}
 
 	@Test(priority = 2, dependsOnMethods = "Admin_Login")
-	public static void Admin_Shift_Data_Gathering() throws Exception {
+	private static void Admin_Shift_Data_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Department_Shift_Buss_Segments = ex.ProductionAdminGetSheet("Department_Shift_Buss_Segments");
 		Sheet Sanc_Depart_Shift_Buss_Segments = ex.SanctionApplicationGetSheet("Sanc_Depart_Shift_Buss_Segments");
@@ -163,8 +193,8 @@ public class Masters_Data_Gethering {
 		
 	}
 
-	@Test(priority = 3, dependsOnMethods = "Admin_Login")
-	public static void Admin_Business_Segment_Data_Gathering() throws Exception {
+	@Test(priority = 3, dependsOnMethods = "Delete_Exsting_Master_Data")
+	private static void Admin_Business_Segment_Data_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Department_Shift_Buss_Segments = ex.ProductionAdminGetSheet("Department_Shift_Buss_Segments");
 		Sheet Sanc_Depart_Shift_Buss_Segments = ex.SanctionApplicationGetSheet("Sanc_Depart_Shift_Buss_Segments");
@@ -210,7 +240,7 @@ public class Masters_Data_Gethering {
 		ex.SanctionApplicationFileWrite();
 	}
 
-	@Test(priority = 4, dependsOnMethods = "Admin_Login", enabled = false)
+	@Test(priority = 4, dependsOnMethods = "Delete_Exsting_Master_Data", enabled = false)
 	public static void Users_Attendance_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Side_Allowance_Application = ex.ProductionAdminGetSheet("Side_Allowance_Application");

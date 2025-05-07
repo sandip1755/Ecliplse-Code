@@ -39,15 +39,26 @@ public class Admin_Sanction_Application_Creation {
 		String URL = Sanction_Applicant_Details.get_URL();
 		String Admin_Login_ID = Sanction_Applicant_Details.get_Admin_Login_ID();
 		Application_Applied_By = Admin_Login_ID;
+		
+		boolean data_Gathering = Sanction_Applicant_Details.get_User_Masters_Data_Gathering();
+		
+		
 
 		ds.getURL(URL);
 		ds.idSendkeys("txtusename", Application_Applied_By);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
 		
+		
 		//Sanction_Applicant_Data_Gathering.Sanction_Applicant_User_Details_Gathering();
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+		
+		if(data_Gathering==true) {
+			Masters_Data_Gethering.Admin_Department_Data_Shift_Data_Business_Segment_Data_Gathering();
+			Sanction_Applicant_Data_Gathering.Sanction_Applicant_User_Details_Gathering();
+		}
+		
 		
 		
 		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");

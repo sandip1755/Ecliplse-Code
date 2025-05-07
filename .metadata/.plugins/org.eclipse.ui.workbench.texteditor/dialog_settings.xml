@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="else if"/>
+			<item value="(i);"/>
+			<item value=".get_"/>
+			<item value="BaseXpath + "/>
+			<item value="Travel_Application_Data.get_"/>
+			<item value="Travel_Application_Data."/>
+			<item value="(15 + row)"/>
+			<item value="createCell"/>
+			<item value="(5 + row)"/>
+			<item value="Actual"/>
+			<item value="_"/>
+			<item value="Travel_Application_Details.getRow(15 +"/>
+			<item value="Travel_User_Details"/>
+			<item value="BaseXpath"/>
 			<item value="Employee_Name"/>
-			<item value="View"/>
-			<item value="Production Module"/>
-			<item value="&quot;++&quot;"/>
-			<item value="Name"/>
-			<item value="\n"/>
-			<item value="/n"/>
-			<item value="Sanction_Application_User_Data"/>
-			<item value="Sanction_Application_Creation"/>
-			<item value="zzzz"/>
-			<item value="Sanction"/>
-			<item value="ESS_Sanction"/>
-			<item value="Status"/>
-			<item value="Manager"/>
-			<item value="==true){}"/>
 		</list>
 		<list key="findhistory">
-			<item value="ESS_Sanction_Application_And_ApprovalSuite"/>
-			<item value="ESS_Sanction_Application_Admin_Side_Approval"/>
-			<item value="Admin_Sanction_Application_And_ESS_Side_Approval"/>
-			<item value="Employee_Code"/>
-			<item value="Employee Code"/>
-			<item value="Status"/>
-			<item value="Travel"/>
-			<item value="Production_Module_Files\\Production_Issues_Pictures"/>
-			<item value="Travel_"/>
-			<item value="main"/>
-			<item value="Code"/>
-			<item value="/n"/>
-			<item value="\n"/>
-			<item value="Application_User_Details"/>
-			<item value="zzzz"/>
+			<item value="if"/>
+			<item value="StringCellValue();"/>
+			<item value="DateCellValue();"/>
+			<item value="StringCellValue();;"/>
+			<item value="NumericCellValue();"/>
+			<item value="Cell).get"/>
+			<item value=".get_("/>
+			<item value="&quot;(//tr[@id=&apos;ctl00_ContentPlaceHolder3_tr2&apos;]//table)[1]/tbody/tr[&quot;"/>
+			<item value="_Cell).getStringCellValue"/>
+			<item value="Travel_Application.getRow(row).getCell"/>
+			<item value="Travel_Application.getRow(2+i).getCell("/>
+			<item value="(2 + row)"/>
+			<item value="getCell"/>
+			<item value="Overseas_"/>
+			<item value="time"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

@@ -7,7 +7,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 
 import BaseSetup.DriverSetup;
 
-public class Travel_Applicant_Details {
+public class Travel_User_Details {
 
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
 	static Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");

@@ -12,14 +12,14 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 import ESS_Travel.ESS_Travel_Settlement_Application_Creation;
 import ESS_Travel.Get_User_Expense_Limits_for_Travel_Settlemetns;
 
 public class Admin_Travel_Settlement_Application_Approval {
 
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 	static DriverSetup ds = new DriverSetup();	
 
 	static String FolderName ="Admin_Settlement_Appli_Approval";

@@ -49,9 +49,7 @@ public class ESS_Sanction_Application_Creation {
 		
 		if(data_Gathering==true) {
 			Masters_Data_Gethering.Admin_Login();
-			Masters_Data_Gethering.Admin_Business_Segment_Data_Gathering();
-			Masters_Data_Gethering.Admin_Department_Data_Gathering();
-			Masters_Data_Gethering.Admin_Shift_Data_Gathering();
+			Masters_Data_Gethering.Admin_Department_Data_Shift_Data_Business_Segment_Data_Gathering();
 			Sanction_Applicant_Data_Gathering.Sanction_Applicant_User_Details_Gathering();
 			Sanction_Applicant_Data_Gathering.Production_Admin_LogOut();
 		}

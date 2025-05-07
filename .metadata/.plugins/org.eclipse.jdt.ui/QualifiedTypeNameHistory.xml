@@ -2,7 +2,6 @@
 <qualifiedTypeNameHistroy>
     <fullyQualifiedTypeName name="Admin_Side_Pre_Configurations.Applicant_Data_Gathering"/>
     <fullyQualifiedTypeName name="ESS_Travel.ESS_Travel_Application_Creation"/>
-    <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
     <fullyQualifiedTypeName name="java.util.List"/>
     <fullyQualifiedTypeName name="org.openqa.selenium.Keys"/>
     <fullyQualifiedTypeName name="java.lang.Integer"/>
@@ -28,4 +27,6 @@
     <fullyQualifiedTypeName name="org.testng.annotations.BeforeClass"/>
     <fullyQualifiedTypeName name="CommonClasses.Sanction_Applicant_Details"/>
     <fullyQualifiedTypeName name="Admin_Side.Admin_Sanction_Application_Creation"/>
+    <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data"/>
 </qualifiedTypeNameHistroy>

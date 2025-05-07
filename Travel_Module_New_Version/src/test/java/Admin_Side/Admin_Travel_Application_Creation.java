@@ -19,7 +19,7 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 
 public class Admin_Travel_Application_Creation {
 
@@ -30,7 +30,7 @@ public class Admin_Travel_Application_Creation {
 	public static List<String> totalExistingTravelRecordsID= new ArrayList<>();
 	static DriverSetup ds = new DriverSetup();
 	static TravelExcelFIleHandler ex= new TravelExcelFIleHandler();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 
 	@BeforeClass
 	public static void FilesOpenBeforeClass() throws Exception {

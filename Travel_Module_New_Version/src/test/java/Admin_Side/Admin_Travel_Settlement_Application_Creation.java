@@ -12,7 +12,7 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 import ESS_Travel.Get_User_Expense_Limits_for_Travel_Settlemetns;
 
 public class Admin_Travel_Settlement_Application_Creation {
@@ -24,7 +24,7 @@ public class Admin_Travel_Settlement_Application_Creation {
 
 	static DriverSetup ds = new DriverSetup();
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 
 	static String TrcVocherNo = "";
 	static double Self_Paid_Amount = 0;

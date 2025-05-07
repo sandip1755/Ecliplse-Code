@@ -8,13 +8,13 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 
 public class Travel_Advance_Allocation {
 
 	static String FolderName = "Travel_Advance";
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 	static DriverSetup ds = new DriverSetup();
 
 

@@ -18,7 +18,7 @@ import org.testng.reporters.jq.Main;
 import Admin_Side.Applicant_Data_Gathering;
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 
 public class ESS_Travel_Settlement_Application_Creation {
 
@@ -135,20 +135,20 @@ public class ESS_Travel_Settlement_Application_Creation {
 		String TravelApprovalDate = ds.idGetText("ctl00_ContentPlaceHolder3_txtdate");
 
 		// Expected User Profile Data		
-		String Exp_EmployeeName = Travel_Applicant_Details.get_Applicant_User_Name();
-		//String Exp_ReportingMangerName = Travel_Applicant_Details.get_Applicant_Reporting_Manager();
-		String Exp_BranchName = Travel_Applicant_Details.get_Applicant_Branch_Name_();
-		String Exp_Designation = Travel_Applicant_Details.get_Applicant_Designation();
-		String Exp_Department = Travel_Applicant_Details.get_Applicant_Department();
-		String Exp_Grade = Travel_Applicant_Details.get_Applicant_Grade();
-		String Exp_EmpType = Travel_Applicant_Details.get_Applicant_Employment_Type();
-		String Exp_SubBranch = Travel_Applicant_Details.get_Applicant_Sub_Branch();
-		/*String Exp_Category = Travel_Applicant_Details.get_Applicant_Category();
-		String Exp_Band = Travel_Applicant_Details.get_Applicant_Band();		
-		String Exp_BussSegment = Travel_Applicant_Details.get_Applicant_Bussiness_Segment();
-		String Exp_VerticalName = Travel_Applicant_Details.get_Applicant_Vertical_Name();
-		String Exp_SubVerticalName = Travel_Applicant_Details.get_Applicant_Sub_Vertical_Name(); */
-		String Exp_ApprovalDate = Travel_Applicant_Details.get_Applicant_Today_Date();
+		String Exp_EmployeeName = Travel_User_Details.get_Applicant_User_Name();
+		//String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager();
+		String Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_();
+		String Exp_Designation = Travel_User_Details.get_Applicant_Designation();
+		String Exp_Department = Travel_User_Details.get_Applicant_Department();
+		String Exp_Grade = Travel_User_Details.get_Applicant_Grade();
+		String Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type();
+		String Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch();
+		/*String Exp_Category = Travel_User_Details.get_Applicant_Category();
+		String Exp_Band = Travel_User_Details.get_Applicant_Band();		
+		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
+		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
+		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name(); */
+		String Exp_ApprovalDate = Travel_User_Details.get_Applicant_Today_Date();
 
 		//////// User Data Comparison
 

@@ -8,13 +8,13 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 
 public class Travel_Help_Desk_Approval {
 
 	static  DriverSetup ds = new DriverSetup();
 	static TravelExcelFIleHandler ex= new TravelExcelFIleHandler();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 
 
 	@BeforeClass
@@ -166,11 +166,11 @@ public class Travel_Help_Desk_Approval {
 					double Actual_Count =Double.valueOf(ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Count_Column+"]").split("/")[1].trim());
 					String Actual_Status = ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Status_Column+"]");
 
-					String Expected_Approval_Date = Travel_Applicant_Details.get_Applicant_Today_Date();
-					String Expected_Employee_Code = Travel_Applicant_Details.get_Applicant_User_ID();
-					String Expected_Employee_Name = Travel_Applicant_Details.get_Applicant_User_Name();
-					String Expected_Branch = Travel_Applicant_Details.get_Applicant_Branch_Name_();
-					String Expected_Manager = Travel_Applicant_Details.get_Applicant_Reporting_Manager();
+					String Expected_Approval_Date = Travel_User_Details.get_Applicant_Today_Date();
+					String Expected_Employee_Code = Travel_User_Details.get_Applicant_User_ID();
+					String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
+					String Expected_Branch = Travel_User_Details.get_Applicant_Branch_Name_();
+					String Expected_Manager = Travel_User_Details.get_Applicant_Reporting_Manager();
 					double Expected_Count = total_Travel_Booking_records;
 					String Expected_Status = "Pending";
 
@@ -248,7 +248,7 @@ public class Travel_Help_Desk_Approval {
 
 	@Test(priority = 1, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Applicant_Profile_Validation() throws Exception {
-		Travel_Applicant_Details tad = new Travel_Applicant_Details();
+		Travel_User_Details tad = new Travel_User_Details();
 
 		// User Profile Data at ApproverSide
 		String EmployeeName = ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_txtEmpName","value");
@@ -263,15 +263,15 @@ public class Travel_Help_Desk_Approval {
 
 
 		// Expected :: User Profile Data	 	
-		String Exp_EmployeeName = Travel_Applicant_Details.get_Applicant_User_Name();
-		String Exp_ReportingMangerName = Travel_Applicant_Details.get_Applicant_Reporting_Manager();
-		String Exp_BranchName = Travel_Applicant_Details.get_Applicant_Branch_Name_();
-		String Exp_Designation = Travel_Applicant_Details.get_Applicant_Designation();
-		String Exp_AadharCardNo = Travel_Applicant_Details.get_Applicant_Aadhar_Card_No();
-		String Exp_Mobile_no = Travel_Applicant_Details.get_Applicant_Mobile_Number();
-		String Exp_PAN_No = Travel_Applicant_Details.get_Applicant_Pan_Card_No();
+		String Exp_EmployeeName = Travel_User_Details.get_Applicant_User_Name();
+		String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager();
+		String Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_();
+		String Exp_Designation = Travel_User_Details.get_Applicant_Designation();
+		String Exp_AadharCardNo = Travel_User_Details.get_Applicant_Aadhar_Card_No();
+		String Exp_Mobile_no = Travel_User_Details.get_Applicant_Mobile_Number();
+		String Exp_PAN_No = Travel_User_Details.get_Applicant_Pan_Card_No();
 
-		String Exp_ApplicationDate =Travel_Applicant_Details.get_Applicant_Today_Date();
+		String Exp_ApplicationDate =Travel_User_Details.get_Applicant_Today_Date();
 		Exp_ApplicationDate=Exp_ApplicationDate.replace("/0", "/");
 
 		////////User Data Comparison
@@ -707,7 +707,7 @@ public class Travel_Help_Desk_Approval {
 		Sheet Applicant_Travel_Details= ex.TravelHelpDeskGetSheet("Applicant_Travel_Details");
 		Sheet Travel_Help_Desk= ex.TravelHelpDeskGetSheet("Travel_Help_Desk");
 
-		String Current_Date =Travel_Applicant_Details.get_Applicant_Today_Date();
+		String Current_Date =Travel_User_Details.get_Applicant_Today_Date();
 
 		// Applicant side Booking details Column Starts From
 		int ApplicantBookingDetailsRow=15;
@@ -2528,7 +2528,7 @@ public class Travel_Help_Desk_Approval {
 		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
 		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
 		Sheet Travel_Help_Desk= ex.TravelHelpDeskGetSheet("Travel_Help_Desk");
-		Travel_Applicant_Details tad = new Travel_Applicant_Details();
+		Travel_User_Details tad = new Travel_User_Details();
 
 
 		double total_Travel_Booking_records = Travel_Application.getRow(14).getCell(1).getNumericCellValue();	
@@ -2611,12 +2611,12 @@ public class Travel_Help_Desk_Approval {
 				double Actual_Count2 =Double.valueOf(ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Count_Column+"]").split("/")[1].trim());
 				String Actual_Status = ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Status_Column+"]");
 
-				String Expected_Approval_Date = Travel_Applicant_Details.get_Applicant_Today_Date();
+				String Expected_Approval_Date = Travel_User_Details.get_Applicant_Today_Date();
 				Expected_Approval_Date=Expected_Approval_Date.replace("/0", "/");
-				String Expected_Employee_Code = Travel_Applicant_Details.get_Applicant_User_ID();
-				String Expected_Employee_Name = Travel_Applicant_Details.get_Applicant_User_Name();
-				String Expected_Branch = Travel_Applicant_Details.get_Applicant_Branch_Name_();
-				String Expected_Manager = Travel_Applicant_Details.get_Applicant_Reporting_Manager();
+				String Expected_Employee_Code = Travel_User_Details.get_Applicant_User_ID();
+				String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
+				String Expected_Branch = Travel_User_Details.get_Applicant_Branch_Name_();
+				String Expected_Manager = Travel_User_Details.get_Applicant_Reporting_Manager();
 				double Expected_Count = total_Travel_Booking_records;
 				String Expected_Status = "Approve";
 

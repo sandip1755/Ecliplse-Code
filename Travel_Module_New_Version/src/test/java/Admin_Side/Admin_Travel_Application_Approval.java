@@ -12,13 +12,13 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
-import CommonClasses.Travel_Applicant_Details;
+import CommonClasses.Travel_User_Details;
 
 public class Admin_Travel_Application_Approval {
 
 	static String FolderName = "Admin_Travel_Appli_Approval";
 	static DriverSetup ds = new DriverSetup();
-	static Travel_Applicant_Details tad = new Travel_Applicant_Details();
+	static Travel_User_Details tad = new Travel_User_Details();
 	static TravelExcelFIleHandler ex= new TravelExcelFIleHandler();
 
 
@@ -149,21 +149,21 @@ public class Admin_Travel_Application_Approval {
 		String ApplicationDate = ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_txt_AppDate","value");
 
 		// Expected User Profile Data		
-		String Exp_EmployeeName = Travel_Applicant_Details.get_Applicant_User_Name();
-		String Exp_EmployeeCode = Travel_Applicant_Details.get_Applicant_User_ID();
-		String Exp_ReportingMangerName = Travel_Applicant_Details.get_Applicant_Reporting_Manager();
-		String Exp_Band = Travel_Applicant_Details.get_Applicant_Band();
-		String Exp_BranchName = Travel_Applicant_Details.get_Applicant_Branch_Name_();
-		String Exp_Designation = Travel_Applicant_Details.get_Applicant_Designation();
-		String Exp_Department = Travel_Applicant_Details.get_Applicant_Department();
-		String Exp_Grade = Travel_Applicant_Details.get_Applicant_Grade();
-		String Exp_EmpType = Travel_Applicant_Details.get_Applicant_Employment_Type();
-		String Exp_Category = Travel_Applicant_Details.get_Applicant_Category();
-		String Exp_SubBranch = Travel_Applicant_Details.get_Applicant_Sub_Branch();
-		String Exp_BussSegment = Travel_Applicant_Details.get_Applicant_Bussiness_Segment();
-		String Exp_VerticalName = Travel_Applicant_Details.get_Applicant_Vertical_Name();
-		String Exp_SubVerticalName = Travel_Applicant_Details.get_Applicant_Sub_Vertical_Name();
-		String Exp_ApplicationDate =Travel_Applicant_Details.get_Applicant_Today_Date();
+		String Exp_EmployeeName = Travel_User_Details.get_Applicant_User_Name();
+		String Exp_EmployeeCode = Travel_User_Details.get_Applicant_User_ID();
+		String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager();
+		String Exp_Band = Travel_User_Details.get_Applicant_Band();
+		String Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_();
+		String Exp_Designation = Travel_User_Details.get_Applicant_Designation();
+		String Exp_Department = Travel_User_Details.get_Applicant_Department();
+		String Exp_Grade = Travel_User_Details.get_Applicant_Grade();
+		String Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type();
+		String Exp_Category = Travel_User_Details.get_Applicant_Category();
+		String Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch();
+		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
+		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
+		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name();
+		String Exp_ApplicationDate =Travel_User_Details.get_Applicant_Today_Date();
 
 
 		////////User Data Comparison
@@ -2646,7 +2646,7 @@ public class Admin_Travel_Application_Approval {
 				}
 
 				if (Employee_Code_Column_Visibile == true) {
-					String Expected_Employee_Code = Travel_Applicant_Details.get_Applicant_User_ID();
+					String Expected_Employee_Code = Travel_User_Details.get_Applicant_User_ID();
 					String Actual_Employee_Code = ds.XpGetText("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Employee_Code_Column_no+"]/a");
 					if(Expected_Employee_Code.equalsIgnoreCase(Actual_Employee_Code)) {
 						ds.makeGreen("x", ("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Employee_Code_Column_no+"]/a"));
@@ -2657,7 +2657,7 @@ public class Admin_Travel_Application_Approval {
 					}
 				}
 				if (Employee_Name_Column_Visibile == true) {
-					String Expected_Employee_Name = Travel_Applicant_Details.get_Applicant_User_Name();
+					String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
 					String Actual_Employee_Name = ds.XpGetText("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Employee_Name_Column_no+"]/a");
 					if(Expected_Employee_Name.equalsIgnoreCase(Actual_Employee_Name)) {
 						ds.makeGreen("x", ("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Employee_Name_Column_no+"]/a"));
@@ -2668,7 +2668,7 @@ public class Admin_Travel_Application_Approval {
 					}
 				}
 				if (Branch_Column_Visibile == true) {
-					String Expected_Branch = Travel_Applicant_Details.get_Applicant_Branch_Name_();
+					String Expected_Branch = Travel_User_Details.get_Applicant_Branch_Name_();
 					String Actual_Branch = ds.XpGetText("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Branch_Column_no+"]");
 					if(Expected_Branch.equalsIgnoreCase(Actual_Branch)) {
 						ds.makeGreen("x", ("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Branch_Column_no+"]"));
@@ -2679,7 +2679,7 @@ public class Admin_Travel_Application_Approval {
 					}
 				}
 				if (Manager_Column_Visibile == true) {
-					String Expected_Manager = Travel_Applicant_Details.get_Applicant_Reporting_Manager();
+					String Expected_Manager = Travel_User_Details.get_Applicant_Reporting_Manager();
 					String Actual_Manager = ds.XpGetText("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Manager_Column_no+"]").split(". ")[1];
 					if(Expected_Manager.contains(Actual_Manager)||(Actual_Manager.contains(Expected_Manager))) {
 						ds.makeGreen("x", ("//table[@id='tblrp']/tbody//tr["+aa+"]/td["+Manager_Column_no+"]"));

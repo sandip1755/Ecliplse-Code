@@ -370,7 +370,7 @@ public class ESS_Sanction_Application_Approval {
 		}
 
 		if(ApplicationFound == false) {
-			ds.TakeScreenshotOnImage("Application ID "+Sanction_Application_ID+" Was Not found in the table "+Level+" ","Application ID "+Sanction_Application_ID+" Was Not found in the table "+Level+" ",FolderName);
+			ds.TakeScreenshotOnImage("Application ID "+Sanction_Application_ID+" Was Not found in the table at approver "+Level+" ","Application ID "+Sanction_Application_ID+" Was Not found in the table at approver "+Level+" ",FolderName);
 			Assert.assertTrue(false);
 		}
 
@@ -800,6 +800,40 @@ public class ESS_Sanction_Application_Approval {
 			String ID = ds.XpGetText(BaseXpath+"["+a+"]/td["+Application_ID_Column_No+"]/a");
 
 			if(ID.equalsIgnoreCase(Sanction_Application_ID)) {
+				
+				// Delete and Validate the Approved Application is showing in the Pending Side
+				if(Level>=1) {
+					
+					ds.xClick(BaseXpath+"["+a+"]/td[1]/input");
+					ds.idClick("ctl00_ContentPlaceHolder2_btn_delete");
+					ds.xClick("//button[normalize-space()='OK']");
+				
+					
+					FolderName = "Delete and Approve again in Approver Level "+Level;
+					
+					ESS_Sanction_Approver_Side_Application_Finding();
+					ESS_Sanction_Approver_Side_Application_Data_Validation_And_Approval();
+					
+					FolderName = "ESS_Sanction_Application_Approval";
+					
+					ds.xClick("//label[normalize-space()='Approved/Rejected']");
+
+					try {
+						ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
+						Thread.sleep(2000);
+					} catch (Exception e) {
+					}
+					
+					int total_Records1 = ds.xTotalRecords(BaseXpath)-1;
+					for(int b =1; b<=total_Records1;b++) {
+						String ID1 = ds.XpGetText(BaseXpath+"["+b+"]/td["+Application_ID_Column_No+"]/a");
+
+						if(ID1.equalsIgnoreCase(Sanction_Application_ID)) {
+							a=b;
+							break;
+						}
+					}					
+				}
 
 				ds.makeGreen("x", (BaseXpath+"["+a+"]/td["+Application_ID_Column_No+"]/a"));
 
@@ -1239,29 +1273,29 @@ public class ESS_Sanction_Application_Approval {
 			ds.TakeScreenshotOnImage("Dates Issue in ESS Sanction Application after Approving the Application in ESS Side "+Level+" ",Issues, FolderName);
 		}
 
-		//ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
-
-
+		ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
+		
 	}
 
-	
 	@Test(dependsOnMethods = "ESS_Sanction_Approver_Side_Application_Data_Validation_After_Approval")
 	public static void Sanction_Approver_LogOut() throws Exception {
 		ds.ESSLogOut();
 	}
 
 	@Test(dependsOnMethods = "Sanction_Approver_LogOut")
-	public static void Sanction_Delete_Validation_In_ESS_Side() throws Exception {
+	public static void Sanction_Delete_Validation_In_ESS_Side_and_Admin_Side() throws Exception {
 		String Exp_Application_ID = Sanction_Applicant_Details.get_Applicant_Sanction_Application_ID();
+		ds.ImpWait(5);
+		
+		String BaseXpath = "//table[@id='tblrp']/tbody/tr";
 		
 		if(Level==2) {
 			////ESS Applicant side Delete Reference Validation
 			{
-				ds.ImpWait(1);
+				
 				
 				String URL = Sanction_Applicant_Details.get_URL();
 				String Application_Applied_By =Sanction_Applicant_Details.get_Applicant_Login_ID();
-				boolean data_Gathering = Sanction_Applicant_Details.get_User_Masters_Data_Gathering();
 				ds.getURL(URL);
 				ds.idSendkeys("txtusename",Application_Applied_By);
 				ds.idSendkeys("txtpassword","ultimatixh4m5#");
@@ -1292,12 +1326,12 @@ public class ESS_Sanction_Application_Approval {
 				}
 				
 
-				int total_Records = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
+				int total_Records = ds.xTotalRecords(BaseXpath)-1;
 				for(int a =1; a<=total_Records;a++) {
-					String ID = ds.XpGetText("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");
+					String ID = ds.XpGetText(BaseXpath+"["+a+"]/td[2]/a");
 					if(ID.equalsIgnoreCase(Exp_Application_ID)) {
 
-						ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[1]/input");
+						ds.xClick(BaseXpath+"["+a+"]/td[1]/input");
 						ds.idClick("ctl00_ContentPlaceHolder2_btn_delete");
 						ds.acceptAlert();
 
@@ -1320,10 +1354,15 @@ public class ESS_Sanction_Application_Approval {
 		////Admin side Applicant sanction application Delete Reference Validation
 
 			{
-				Admin_Sanction_Application_Creation.Sanction_Admin_Login();
-				Admin_Sanction_Application_Creation.Admin_Sanction_Application_Navigation();
-				
 				ds.ImpWait(5);
+				String URL = Sanction_Applicant_Details.get_URL();
+				String Admin_Login_ID = Sanction_Applicant_Details.get_Admin_Login_ID();
+			
+				ds.getURL(URL);
+				ds.idSendkeys("txtusename", Admin_Login_ID);
+				ds.idSendkeys("txtpassword", "ultimatixh4m5#");
+				ds.idClick("btnlogin");
+				Admin_Sanction_Application_Creation.Admin_Sanction_Application_Navigation();
 				
 				ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_month", Sanction_Applicant_Details.get_Sanction_Month());
 				ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_year", Sanction_Applicant_Details.get_Sanction_Year());
@@ -1335,12 +1374,12 @@ public class ESS_Sanction_Application_Approval {
 				} catch (Exception e) {
 
 				}
-				int total_Records = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
+				int total_Records = ds.xTotalRecords(BaseXpath)-1;
 				for(int a =1; a<=total_Records;a++) {
-					String ID = ds.XpGetText("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");
+					String ID = ds.XpGetText(BaseXpath+"["+a+"]/td[2]/a");
 					if(ID.equalsIgnoreCase(Exp_Application_ID)) {
 
-						ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[1]/input");
+						ds.xClick(BaseXpath+"["+a+"]/td[1]/input");
 						ds.idClick("ctl00_ContentPlaceHolder2_btn_delete");
 						ds.acceptAlert();
 
@@ -1366,8 +1405,8 @@ public class ESS_Sanction_Application_Approval {
 		}
 	}
 
-	@Test(dependsOnMethods = "Sanction_Delete_Validation_In_ESS_Side")
-	public static void Sanction_Approved_Validation_In_ESS_Side() throws Exception {
+	@Test(dependsOnMethods = "Sanction_Delete_Validation_In_ESS_Side_and_Admin_Side")
+	public static void Sanction_Approved_Validation_In_ESS_Side_and_Admin_Side() throws Exception {
 		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();	
 
 		
@@ -1380,10 +1419,21 @@ public class ESS_Sanction_Application_Approval {
 			testng.run();			
 		}		
 
+		if(Level==totalApprovalLevels) {
+			TestNG testng = new TestNG();
+
+			// Add the test class you want to run
+			testng.setTestClasses(new Class[] { CommonClasses.Sanction_Admin_Side_Application_Validation_After_Approval.class });
+			CommonClasses. Sanction_Admin_Side_Application_Validation_After_Approval.FolderName =FolderName;
+			// Run the tests (dependencies will be handled by TestNG automatically)
+			testng.run();
+		}	
+		
 	}
 
 
-	@Test(dependsOnMethods = "Sanction_Approved_Validation_In_ESS_Side")
+	/*
+	@Test(dependsOnMethods = "Sanction_Delete_Validation_In_ESS_Side_and_Admin_Side")
 	public static void Sanction_Approved_Validation_In_Admin_Side() throws Exception {
 		int totalApprovalLevels = Sanction_Applicant_Details.get_Sanction_Total_Approval_Levels();
 
@@ -1395,10 +1445,8 @@ public class ESS_Sanction_Application_Approval {
 			CommonClasses. Sanction_Admin_Side_Application_Validation_After_Approval.FolderName =FolderName;
 			// Run the tests (dependencies will be handled by TestNG automatically)
 			testng.run();
-		}		
-
-	}
-
-
+		}
+	}	
+	*/
 
 }
