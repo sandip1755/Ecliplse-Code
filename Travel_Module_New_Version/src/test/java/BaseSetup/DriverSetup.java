@@ -403,7 +403,10 @@ public class DriverSetup {
 	public void idSendkeys(String id,String sendKeysData) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		DriverSetup.makeOrange("id", id);
-		driver.findElement(By.id(id)).clear();
+		try {
+			driver.findElement(By.id(id)).clear();
+		} catch (Exception e) {		}
+		
 		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,sendKeysData);
 	}
 	

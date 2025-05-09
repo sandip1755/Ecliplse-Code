@@ -1,25 +1,18 @@
 package ESS_Travel;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import Admin_Side.Applicant_Data_Gathering;
 import BaseSetup.DriverSetup;
-import CommonClasses.TravelExcelFIleHandler;
+import CommonClasses.Dates_City_Details_adding_in_Settlement_Application;
 import CommonClasses.Travel_Application_Data;
+import CommonClasses.Travel_Settlement_Application_Data;
 import CommonClasses.Travel_User_Details;
 
 public class ESS_Travel_Application_Creation {
@@ -29,56 +22,25 @@ public class ESS_Travel_Application_Creation {
 
 	static String FolderName="ESS_Travel_Application_Creation";
 	static DriverSetup ds = new DriverSetup();
-	static TravelExcelFIleHandler ex= new TravelExcelFIleHandler();
-	static Travel_User_Details tad= new Travel_User_Details();
-
-
-	@BeforeClass
-	public static void FilesOpenBeforeClass() throws Exception {
-		ex.TravelAdminFileOpen();
-		ex.TravelAdvanceFileOpen();
-		ex.TravelApplicationFileOpen();
-		ex.TravelHelpDeskFileOpen();
-		ex.TravelSettlementFileOpen();
-	}	
-
-	@AfterClass
-	public static void FilesClosingAfterClass() throws Exception {
-		ex.TravelAdminFileWrite();
-		ex.TravelAdvanceFileWrite();
-		ex.TravelApplicationFileWrite();
-		ex.TravelHelpDeskFileWrite();
-		ex.TravelSettlementFileWrite();
-
-
-		ex.TravelAdminFileClose();
-		ex.TravelAdvanceFileClose();
-		ex.TravelApplicationFileClose();
-		ex.TravelHelpDeskFileClose();
-		ex.TravelSettlementFileClose();
-	}
-
-
-
-
+	
 	public static List<String> totalExistingTravelRecordsID= new ArrayList<>();
 
 	@Test(priority = 1)
 	public static void ESS_Applicant_Login() throws Exception {
-		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
 		ds.ImpWait(4);
 
-		Applicant_Data_Gathering.Travel_Admin_Login();
-		Applicant_Data_Gathering.travelModeMasterDataCollection();
-		Applicant_Data_Gathering.travelModesDesignationWise();
-		Applicant_Data_Gathering.Travel_Applicant_User_Details_Gathering();
+		if(Travel_Application_Data.get_Masters_Data_Applicant_Data()==true) {
+			Applicant_Data_Gathering.Travel_Admin_Login();
+			Applicant_Data_Gathering.travelModeMasterDataCollection();
+			Applicant_Data_Gathering.travelModesDesignationWise();
+			Applicant_Data_Gathering.Travel_Applicant_User_Details_Gathering();
 
-		Applicant_Data_Gathering.User_Applicable_Travel_Modes();
-		ds.AdminLogOut();				
+			Applicant_Data_Gathering.User_Applicable_Travel_Modes();
+			ds.AdminLogOut();				
+		}
 
-
-		String URL = Application_User_Details.getRow(0).getCell(1).getStringCellValue();
-		String Applicant_LoginID = Application_User_Details.getRow(1).getCell(1).getStringCellValue();
+		String URL = Travel_Application_Data.get_Travel_Application_URL();
+		String Applicant_LoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
 
 		ds.getURL(URL);
 		ds.idSendkeys("txtusename",Applicant_LoginID);
@@ -136,20 +98,36 @@ public class ESS_Travel_Application_Creation {
 		} catch (Exception e) {}
 
 		// User Profile Data
-		String EmployeeName = ds.idGetText("ctl00_ContentPlaceHolder3_lblemp");
-		String ReportingMangerName = ds.idGetText("ctl00_ContentPlaceHolder3_lblEmpSupervisor");
-		String Band = ds.idGetText("ctl00_ContentPlaceHolder3_lblBandName");
-		String BranchName = ds.idGetText("ctl00_ContentPlaceHolder3_lblBranchName");
-		String Designation = ds.idGetText("ctl00_ContentPlaceHolder3_lblDesigName");
-		String Department = ds.idGetText("ctl00_ContentPlaceHolder3_lblDeptName");
-		String Grade = ds.idGetText("ctl00_ContentPlaceHolder3_lblGradeName");
-		String EmpType = ds.idGetText("ctl00_ContentPlaceHolder3_lblTypeName");
-		String BussSegment = ds.idGetText("ctl00_ContentPlaceHolder3_lblSegmentName");
-		String VerticalName = ds.idGetText("ctl00_ContentPlaceHolder3_lblVerticalName");
-		String SubVerticalName = ds.idGetText("ctl00_ContentPlaceHolder3_lblSubVerticalName");
-		String Category = ds.idGetText("ctl00_ContentPlaceHolder3_lblCatName");
-		String SubBranch = ds.idGetText("ctl00_ContentPlaceHolder3_lblSubBranchName");
-		String ApplicationDate = ds.idGetText("ctl00_ContentPlaceHolder3_lblApplicationDate");
+		String EmployeeNameID = "ctl00_ContentPlaceHolder3_lblemp";
+		String ReportingMangerNameID = "ctl00_ContentPlaceHolder3_lblEmpSupervisor";
+		String BandID = "ctl00_ContentPlaceHolder3_lblBandName";
+		String BranchNameID = "ctl00_ContentPlaceHolder3_lblBranchName";
+		String DesignationID = "ctl00_ContentPlaceHolder3_lblDesigName";
+		String DepartmentID = "ctl00_ContentPlaceHolder3_lblDeptName";
+		String GradeID = "ctl00_ContentPlaceHolder3_lblGradeName";
+		String EmpTypeID = "ctl00_ContentPlaceHolder3_lblTypeName";
+		String BussSegmentID = "ctl00_ContentPlaceHolder3_lblSegmentName";
+		String VerticalNameID = "ctl00_ContentPlaceHolder3_lblVerticalName";
+		String SubVerticalNameID = "ctl00_ContentPlaceHolder3_lblSubVerticalName";
+		String CategoryID = "ctl00_ContentPlaceHolder3_lblCatName";
+		String SubBranchID = "ctl00_ContentPlaceHolder3_lblSubBranchName";
+		String ApplicationDateID = "ctl00_ContentPlaceHolder3_lblApplicationDate";
+
+		
+		String EmployeeName = ds.idGetText(EmployeeNameID);
+		String ReportingMangerName = ds.idGetText(ReportingMangerNameID);
+		String Band = ds.idGetText(BandID);
+		String BranchName = ds.idGetText(BranchNameID);
+		String Designation = ds.idGetText(DesignationID);
+		String Department = ds.idGetText(DepartmentID);
+		String Grade = ds.idGetText(GradeID);
+		String EmpType = ds.idGetText(EmpTypeID);
+		String BussSegment = ds.idGetText(BussSegmentID);
+		String VerticalName = ds.idGetText(VerticalNameID);
+		String SubVerticalName = ds.idGetText(SubVerticalNameID);
+		String Category = ds.idGetText(CategoryID);
+		String SubBranch = ds.idGetText(SubBranchID);
+		String ApplicationDate = ds.idGetText(ApplicationDateID);
 
 		// Expected User Profile Data		
 		String Exp_EmployeeName = Travel_User_Details.get_Applicant_User_Name();
@@ -177,127 +155,127 @@ public class ESS_Travel_Application_Creation {
 
 		// EmployeeName Validation
 		if( (EmployeeName.equalsIgnoreCase(Exp_EmployeeName) && !EmployeeName.isEmpty()) || ( Exp_EmployeeName.startsWith("--") && EmployeeName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblemp");
+			ds.makeGreen("id", EmployeeNameID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblemp");
+			ds.makeRed("id", EmployeeNameID);
 			Issues=Issues+"\n "+("Expected: "+Exp_EmployeeName+" Actual: "+EmployeeName);
 		}
 
 		// ReportingMangerName Validation
 		if( (ReportingMangerName.contains(Exp_ReportingMangerName) && ! ReportingMangerName.isEmpty()) || ( Exp_ReportingMangerName.startsWith("--") && ReportingMangerName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblEmpSupervisor");
+			ds.makeGreen("id", ReportingMangerNameID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblEmpSupervisor");
+			ds.makeRed("id", ReportingMangerNameID);
 			Issues=Issues+"\n "+("Expected: "+Exp_ReportingMangerName+" Actual: "+ReportingMangerName);
 		}
 
 		// Band Validation
 		if( (Band.equalsIgnoreCase(Exp_Band)&& !Band .isEmpty()) || ( Exp_Band.startsWith("--") && Band .isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblBandName");
+			ds.makeGreen("id", BandID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblBandName");
+			ds.makeRed("id", BandID);
 			Issues=Issues+"\n "+("Expected: "+Exp_Band+" Actual: "+Band);
 		}
 
 		// BranchName Validation
 		if( (BranchName.equalsIgnoreCase(Exp_BranchName)&& !BranchName .isEmpty()) || ( Exp_BranchName.startsWith("--") && BranchName .isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblBranchName");
+			ds.makeGreen("id", BranchNameID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblBranchName");
+			ds.makeRed("id", BranchNameID);
 			Issues=Issues+"\n "+("Expected: "+Exp_BranchName+" Actual: "+BranchName);
 		}
 
 		// Designation Validation
 		if( (Designation.equalsIgnoreCase(Exp_Designation)&& ! Designation.isEmpty()) || ( Exp_Designation.startsWith("--") && Designation.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblDesigName");
+			ds.makeGreen("id", DesignationID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblDesigName");
+			ds.makeRed("id", DesignationID);
 			Issues=Issues+"\n "+("Expected: "+Exp_Designation+" Actual: "+Designation);
 		}
 
 		// Department Validation
 		if( (Department.equalsIgnoreCase(Exp_Department)&& ! Department.isEmpty()) || ( Exp_Department.startsWith("--") && Department.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblDeptName");
+			ds.makeGreen("id", DepartmentID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblDeptName");
+			ds.makeRed("id", DepartmentID);
 			Issues=Issues+"\n "+("Expected: "+Exp_Department+" Actual: "+Department);
 		}
 
 		// Grade Validation
 		if( (Grade.equalsIgnoreCase(Exp_Grade)&& ! Grade.isEmpty()) || ( Exp_Grade.startsWith("--") && Grade.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblGradeName");
+			ds.makeGreen("id", GradeID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblGradeName");
+			ds.makeRed("id", GradeID);
 			Issues=Issues+"\n "+("Expected: "+Exp_Grade+" Actual: "+Grade);
 		}
 
 		// EmpType Validation
 		if( (EmpType.equalsIgnoreCase(Exp_EmpType)&& ! EmpType.isEmpty()) || ( Exp_EmpType.startsWith("--") && EmpType.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblTypeName");
+			ds.makeGreen("id", EmpTypeID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblTypeName");
+			ds.makeRed("id", EmpTypeID);
 			Issues=Issues+"\n "+("Expected: "+Exp_EmpType+" Actual: "+EmpType);
 		}
 
 		// BussSegment Validation
 		if( (BussSegment.equalsIgnoreCase(Exp_BussSegment)&& ! BussSegment.isEmpty()) || ( Exp_BussSegment.startsWith("--") && BussSegment.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblSegmentName");
+			ds.makeGreen("id", BussSegmentID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblSegmentName");
+			ds.makeRed("id", BussSegmentID);
 			Issues=Issues+"\n "+("Expected: "+Exp_BussSegment+" Actual: "+BussSegment);
 		}
 
 		// VerticalName Validation
 		if( (VerticalName.equalsIgnoreCase(Exp_VerticalName)&& ! VerticalName.isEmpty()) || ( Exp_VerticalName.startsWith("--") && VerticalName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblVerticalName");
+			ds.makeGreen("id", VerticalNameID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblVerticalName");
+			ds.makeRed("id", VerticalNameID);
 			Issues=Issues+"\n "+("Expected: "+Exp_VerticalName+" Actual: "+VerticalName);
 		}
 
 		// SubVerticalName Validation
 		if( (SubVerticalName.equalsIgnoreCase(Exp_SubVerticalName)&& ! SubVerticalName.isEmpty()) || ( Exp_SubVerticalName.startsWith("--") && SubVerticalName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblSubVerticalName");
+			ds.makeGreen("id", SubVerticalNameID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblSubVerticalName");
+			ds.makeRed("id", SubVerticalNameID);
 			Issues=Issues+"\n "+("Expected: "+Exp_SubVerticalName+" Actual: "+SubVerticalName);
 		}
 
 		// Category Validation
 		if( (Category.equalsIgnoreCase(Exp_Category)&& ! Category.isEmpty()) || ( Exp_Category.startsWith("--") && Category.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblCatName");
+			ds.makeGreen("id", CategoryID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblCatName");
+			ds.makeRed("id", CategoryID);
 			Issues=Issues+"\n "+("Expected: "+Exp_Category+" Actual: "+Category);
 		}
 
 		// SubBranch Validation
 		if( (SubBranch.equalsIgnoreCase(Exp_SubBranch)&& ! SubBranch.isEmpty()) ||(Exp_SubBranch.startsWith("--") && SubBranch.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblSubBranchName");
+			ds.makeGreen("id", SubBranchID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblSubBranchName");
+			ds.makeRed("id", SubBranchID);
 			Issues=Issues+"\n "+("Expected: "+Exp_SubBranch+" Actual: "+SubBranch);
 		}
 
 		// ApplicationDate Validation
 		if( ApplicationDate.equalsIgnoreCase(Exp_ApplicationDate)) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblApplicationDate");
+			ds.makeGreen("id", ApplicationDateID);
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblApplicationDate");
+			ds.makeRed("id", ApplicationDateID);
 			Issues=Issues+"\n "+("Expected: "+Exp_ApplicationDate+" Actual: "+ApplicationDate);
 		}
 
@@ -310,7 +288,6 @@ public class ESS_Travel_Application_Creation {
 
 	@Test(priority = 3,dependsOnMethods = "ESS_Applicant_Login")
 	public static void ESS_Travel_Details_Creation() throws Exception {
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
 		ds.ImpWait(4);
 
 		try {
@@ -449,9 +426,9 @@ public class ESS_Travel_Application_Creation {
 
 
 
-		int Total_Travel_Records=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
-		
-		
+		int Total_Travel_Records=Travel_Application_Data.get_Total_Travel_Application_Records();
+
+
 		String BaseXpath = "(//div[@id='ctl00_ContentPlaceHolder3_trTravelDetail']//table)[3]/tbody/tr";
 
 		for(int i=1;i<=Total_Travel_Records;i++) {
@@ -459,36 +436,28 @@ public class ESS_Travel_Application_Creation {
 			if(Country_Visible == true) {
 				String Country = Travel_Application_Data.get_Travel_Application_Country(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+Country_Column+"]", Country);
-
 			}
-
 
 			if(From_To_Place_Visible == true) {
 				String From_To_Place = Travel_Application_Data.get_Travel_Application_SO_No__FromToPlace(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+From_To_Place_Column+"]", From_To_Place);
 			}
 
-
 			if(From_State_Visible == true) {
 				String From_State = Travel_Application_Data.get_Travel_Application_From_State(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+From_State_Column+"]/select", From_State);
 
-
 			}
-
 
 			if(From_City_Visible == true) {
 				String From_City = Travel_Application_Data.get_Travel_Application_From_City(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+From_City_Column+"]/select", From_City);
 
-
 			}
-
 
 			if(To_State_Visible == true) {
 				String To_State = Travel_Application_Data.get_Travel_Application_To_State(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+To_State_Column+"]/select",To_State );
-
 
 			}
 
@@ -496,12 +465,10 @@ public class ESS_Travel_Application_Creation {
 				String To_City = Travel_Application_Data.get_Travel_Application_To_City(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+To_City_Column+"]/select", To_City);
 
-
 			}
 			if(Reason_Visible == true) {
 				String Reason = Travel_Application_Data.get_Travel_Application_Reason(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+Reason_Column+"]/select", Reason);
-
 
 			}
 
@@ -509,13 +476,11 @@ public class ESS_Travel_Application_Creation {
 				String Project = Travel_Application_Data.get_Travel_Application_Project(i);	
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Project_Column+"]",Project );
 
-
 			}
 
 			if(Purpose_Visible == true) {
-				String Purpose = Travel_Application_Data.get_Travel_Application_Purpose(i);
+				String Purpose = Travel_Application_Data.get_Travel_Application_Purpose_Company(i);
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Purpose_Column+"]/textarea",Purpose );
-
 
 			}
 
@@ -523,13 +488,11 @@ public class ESS_Travel_Application_Creation {
 				String Instruct_By=Travel_Application_Data.get_Travel_Application_Instruct_By(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+Instruct_By_Column+"]/select",Instruct_By );
 
-
 			}
 
 			if(From_Date_Visible == true) {
 				Date From_Date =Travel_Application_Data.get_Travel_Application_From_Departure_Date(i);
 				ds.xSelectDate(BaseXpath+"["+(i+1)+"]/td["+From_Date_Column+"]/input", From_Date);
-
 
 			}
 
@@ -537,18 +500,15 @@ public class ESS_Travel_Application_Creation {
 				double Period = Travel_Application_Data.get_Travel_Application_Period(i);
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Period_Column+"]/input", String.valueOf(Period));
 
-
 			}
 
 			if(Remarks_Visible == true) {
 				String Remarks = Travel_Application_Data.get_Travel_Application_Remarks(i);
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Remarks_Column+"]/textarea",Remarks );
-
 			}
 
 
 			ds.xClick(BaseXpath+"["+(i+1)+"]/td["+Add_Column+"]" );
-
 
 			{
 				//// TODO Add the Created application data Validation
@@ -654,7 +614,7 @@ public class ESS_Travel_Application_Creation {
 				}
 
 				if(Purpose_Visible == true) {
-					String Purpose = Travel_Application_Data.get_Travel_Application_Purpose(i);
+					String Purpose = Travel_Application_Data.get_Travel_Application_Purpose_Company(i);
 					String Actual_Purpose=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Purpose_Column+"]//span[1]");
 					if(Purpose.equalsIgnoreCase(Actual_Purpose)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Purpose_Column+"]//span[1]"));
@@ -738,19 +698,13 @@ public class ESS_Travel_Application_Creation {
 
 	@Test(priority = 4,dependsOnMethods = "ESS_Travel_Details_Creation")
 	public static void ESS_Booking_Details_Creation() throws Exception {
-
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
-		Sheet Travel_Mode_Name = ex.TravelAdminGetSheet("Travel_Mode_Name");
 		ds.ImpWait(4);
 
 		int Booking_Details_Column = 0;
 		//boolean Booking_Details_Visible= false;
-
-
 		int totalTableHeaders=ds.xTotalRecords("(//div[@id='ctl00_ContentPlaceHolder3_trTravelDetail']//table)[3]/tbody/tr/th");
 
 		for(int i=1; i<=totalTableHeaders; i++) {
-
 			String tableHeader=ds.XpGetText("(//div[@id='ctl00_ContentPlaceHolder3_trTravelDetail']//table)[3]/tbody/tr/th["+i+"]");
 			if(tableHeader.contains("Booking Details")) {
 				//Booking_Details_Visible=true;
@@ -760,7 +714,7 @@ public class ESS_Travel_Application_Creation {
 
 		int[] RecordsWiseBookingDetailsAdded= {0,0,0,0,0,0,0,0,0,0};
 
-		int Total_Booking_Details=(int)Travel_Application.getRow(14).getCell(1).getNumericCellValue();
+		int Total_Booking_Details= Travel_Application_Data.get_Total_Travel_Booking_Records();
 
 		int Mode_Column=0;
 		int Description_Column=0;
@@ -770,13 +724,11 @@ public class ESS_Travel_Application_Creation {
 
 		for(int i=1; i<=Total_Booking_Details;i++) {
 
-			int row=i+15;
 			activeRow=activeRow+1;
-
-			int TravelRecordFor=(int)Travel_Application.getRow(15+i).getCell(0).getNumericCellValue();
+			int TravelRecordFor=Travel_Application_Data.get_Current_Travel_Booking_Record(i);
 			RecordsWiseBookingDetailsAdded[TravelRecordFor-1] = RecordsWiseBookingDetailsAdded[TravelRecordFor-1]+1;
-			
-			
+
+
 			ds.xClick("(//div[@id='ctl00_ContentPlaceHolder3_trTravelDetail']//table)[3]/tbody/tr["+(1+TravelRecordFor)+"]/td["+Booking_Details_Column+"]/div");
 
 			if(i==1) {
@@ -804,7 +756,7 @@ public class ESS_Travel_Application_Creation {
 
 			String BaseXpath = "(//tr[@id='ctl00_ContentPlaceHolder3_tr2']//table)[1]/tbody/tr";
 
-			ds.xDropDownSelect(+activeRow+"]/td["+Mode_Column+"]//td[1]/select", Mode);
+			ds.xDropDownSelect(BaseXpath+"["+activeRow+"]/td["+Mode_Column+"]//td[1]/select", Mode);
 
 			if(BookingAdd==true) {
 				ds.xSendkeys(BaseXpath+"[" +activeRow+"]/td["+Description_Column+"]/textarea",
@@ -815,28 +767,24 @@ public class ESS_Travel_Application_Creation {
 						Outer_Description+" Booking details Not Added");
 			}
 
-			Travel_Application.getRow(row).createCell(18).setCellValue(BaseXpath+"[" +activeRow+"]");
-
-
 			String ModeType="";
 
 			if(BookingAdd==true) {
 
 				ds.xClick(BaseXpath+"[" +activeRow+"]/td["+Mode_Column+"]//td[2]/div");
 
-				Travel_Application.getRow(row).createCell(19).setCellValue(BaseXpath+"[" +(activeRow+1)+"]");
 				// Getting Travel Mode Type
 				{
-					int totalTravelModes=Travel_Mode_Name.getLastRowNum();
+					int totalTravelModes=Travel_Application_Data.get_totalTravelModes();
 
 					for(int aa=1;aa<=totalTravelModes;aa++) {
-						String travelMode=Travel_Mode_Name.getRow(aa).getCell(0).getStringCellValue();						
+						String travelMode=Travel_Application_Data.get_TravelMode(aa);					
 
 						//System.out.println("Expected Travel Mode: "+Mode);
 						//System.out.println("Actual Travel Mode: "+travelMode+ " At row "+aa);
 
 						if(travelMode.equalsIgnoreCase(Mode)) {
-							ModeType=Travel_Mode_Name.getRow(aa).getCell(2).getStringCellValue();
+							ModeType=Travel_Application_Data.get_TravelModeType(aa);
 							break;
 						}
 					}
@@ -844,30 +792,82 @@ public class ESS_Travel_Application_Creation {
 
 				String FromPlace_HotelCity = "";
 				String ToPlace_HotelName = "";
-				Date BookingDate_DepartureDate_HotelCheckInDate ;
-				Date HotelCheckOutDate ;
+				Date BookingDate_DepartureDate_HotelCheckInDate = null ;
+				Date HotelCheckOutDate = null ;
 				String PickUpAddress_BusName_TrainName_AirlineName_BillNo = "";
 				String DropAddress_BusNo_TrainNo_Description = "";
 				int NoOfperson = 0;
 				String Remarks = "";
 				boolean HotelEarlyCheckIn = false;
 				boolean HotelEarlyCheckOut = false;
-				LocalDateTime HotelEarlyCheckInTime ;
-				LocalDateTime HotelEarlyCheckOutTime ;
+				LocalDateTime HotelEarlyCheckInTime = null ;
+				LocalDateTime HotelEarlyCheckOutTime = null ;
+
+
+				try {
+					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					PickUpAddress_BusName_TrainName_AirlineName_BillNo = Travel_Application_Data.get_Travel_Booking_PickUpAddress_BusName_TrainName_AirlineName_BillNo(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					HotelCheckOutDate = Travel_Application_Data.get_Travel_Booking_Hotel_Checkout_Date(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					DropAddress_BusNo_TrainNo_Description = Travel_Application_Data.get_Travel_Booking_DropAddress_BusNo_TrainNo_Description(i);
+				} catch (Exception e) { }
+
+				try {
+					NoOfperson = (int) Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);
+				} catch (Exception e) {
+
+				}
+
+				try {
+					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					HotelEarlyCheckIn = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckIn(i);
+				} catch (Exception e) {
+
+				}
+
+				try {
+					HotelEarlyCheckOut = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckOut(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					HotelEarlyCheckInTime = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckIn_Time(i);
+				} catch (Exception e) {
+				}
+
+				try {
+					HotelEarlyCheckOutTime = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckOut_Time(i);
+				} catch (Exception e) {}
 
 
 				switch (ModeType) {
 
 				case ("Train"):{
-
-					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
-					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
-					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
-					PickUpAddress_BusName_TrainName_AirlineName_BillNo = Travel_Application_Data.get_Travel_Booking_PickUpAddress_BusName_TrainName_AirlineName_BillNo(i);
-					DropAddress_BusNo_TrainNo_Description = Travel_Application_Data.get_Travel_Booking_DropAddress_BusNo_TrainNo_Description(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
-
 
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace",FromPlace_HotelCity );
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherToPlace", ToPlace_HotelName);
@@ -883,12 +883,6 @@ public class ESS_Travel_Application_Creation {
 				}
 				case ("OTHER"):
 				case ("Other"):{
-
-					PickUpAddress_BusName_TrainName_AirlineName_BillNo = Travel_Application_Data.get_Travel_Booking_PickUpAddress_BusName_TrainName_AirlineName_BillNo(i);
-					DropAddress_BusNo_TrainNo_Description = Travel_Application_Data.get_Travel_Booking_DropAddress_BusNo_TrainNo_Description(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
-
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtBillNo", PickUpAddress_BusName_TrainName_AirlineName_BillNo);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtDescription", DropAddress_BusNo_TrainNo_Description);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtAdultsCommanForAllMode",NoOfperson );
@@ -897,30 +891,15 @@ public class ESS_Travel_Application_Creation {
 					break;
 				}
 				case ("Hotel"):{
-					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
-					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
-					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
-					HotelCheckOutDate = Travel_Application_Data.get_Travel_Booking_Hotel_Checkout_Date(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
-
-					HotelEarlyCheckIn = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckIn(i);			
-					HotelEarlyCheckOut = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckOut(i);
-
 					if(HotelEarlyCheckIn==true) {
-						ds.idClick("ctl00_ContentPlaceHolder3_rblEarlyCheckInLateCheckOut_0");
-						HotelEarlyCheckInTime = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckIn_Time(i);
+						ds.idClick("ctl00_ContentPlaceHolder3_rblEarlyCheckInLateCheckOut_0");						
 						ds.idSendkeysTime("ctl00_ContentPlaceHolder3_txtcheckinTime", HotelEarlyCheckInTime);
-
 					}
 
 					if(HotelEarlyCheckOut==true) {
-						ds.idClick("ctl00_ContentPlaceHolder3_rblEarlyCheckInLateCheckOut_1");
-						HotelEarlyCheckOutTime = Travel_Application_Data.get_Travel_Booking_HotelEarly_CheckOut_Time(i);
+						ds.idClick("ctl00_ContentPlaceHolder3_rblEarlyCheckInLateCheckOut_1");						
 						ds.idSendkeysTime("ctl00_ContentPlaceHolder3_txtCheckouttime", HotelEarlyCheckOutTime);
 					}
-
-
 
 					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtHotelChkInDate", BookingDate_DepartureDate_HotelCheckInDate);
 					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtChkOutDate", HotelCheckOutDate);
@@ -933,12 +912,7 @@ public class ESS_Travel_Application_Creation {
 					break;
 				}
 				case ("Flight"):{
-					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
-					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
-					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
-					PickUpAddress_BusName_TrainName_AirlineName_BillNo = Travel_Application_Data.get_Travel_Booking_PickUpAddress_BusName_TrainName_AirlineName_BillNo(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);;
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
+
 
 					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtHotelChkInDate", BookingDate_DepartureDate_HotelCheckInDate);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace",FromPlace_HotelCity );
@@ -951,13 +925,7 @@ public class ESS_Travel_Application_Creation {
 					break;
 				}
 				case ("Bus"):{
-					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
-					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
-					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
-					PickUpAddress_BusName_TrainName_AirlineName_BillNo = Travel_Application_Data.get_Travel_Booking_PickUpAddress_BusName_TrainName_AirlineName_BillNo(i);
-					DropAddress_BusNo_TrainNo_Description = Travel_Application_Data.get_Travel_Booking_DropAddress_BusNo_TrainNo_Description(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);;
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
+
 
 					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtHotelChkInDate", BookingDate_DepartureDate_HotelCheckInDate);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace",FromPlace_HotelCity );
@@ -971,12 +939,7 @@ public class ESS_Travel_Application_Creation {
 				}
 				case ("Auto"):{
 
-					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
-					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
-					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
-					DropAddress_BusNo_TrainNo_Description = Travel_Application_Data.get_Travel_Booking_DropAddress_BusNo_TrainNo_Description(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);;
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
+
 
 					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtHotelChkInDate", BookingDate_DepartureDate_HotelCheckInDate);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace",FromPlace_HotelCity );
@@ -991,13 +954,6 @@ public class ESS_Travel_Application_Creation {
 				}
 				// Filling the Cab Details
 				case ("Car/Cab"):{
-					FromPlace_HotelCity = Travel_Application_Data.get_Travel_Booking_From_Place_Hotel_City(i);
-					ToPlace_HotelName = Travel_Application_Data.get_Travel_Booking_To_Place_Hotel_Name(i);
-					BookingDate_DepartureDate_HotelCheckInDate = Travel_Application_Data.get_Travel_Booking_BookingDate_DepartureDate_HotelCheckInDate(i);
-					DropAddress_BusNo_TrainNo_Description = Travel_Application_Data.get_Travel_Booking_DropAddress_BusNo_TrainNo_Description(i);
-					NoOfperson = (int)Travel_Application_Data.get_Travel_Booking_No_Of_Person(i);;
-					Remarks = Travel_Application_Data.get_Travel_Booking_Remarks(i);
-
 					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtHotelChkInDate", BookingDate_DepartureDate_HotelCheckInDate);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace", FromPlace_HotelCity);
 					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherToPlace", ToPlace_HotelName);									
@@ -1010,6 +966,71 @@ public class ESS_Travel_Application_Creation {
 					break;
 				}
 				}
+				
+				
+				/*switch (ModeType) {
+
+				case "Train":
+				case "Bus":
+				case "Flight":{
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace", FromPlace_HotelCity);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherToPlace", ToPlace_HotelName);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherAirLineName", PickUpAddress_BusName_TrainName_AirlineName_BillNo);
+					if (!ModeType.equals("Flight")) {
+						ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFlightNo", DropAddress_BusNo_TrainNo_Description);
+					}
+					
+					break;
+				}
+				
+				case "OTHER":
+				case "Other": {
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtBillNo", PickUpAddress_BusName_TrainName_AirlineName_BillNo);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtDescription", DropAddress_BusNo_TrainNo_Description);
+					break;
+				}
+
+				case "Hotel": {
+					if (HotelEarlyCheckIn) {
+						ds.idClick("ctl00_ContentPlaceHolder3_rblEarlyCheckInLateCheckOut_0");
+						ds.idSendkeysTime("ctl00_ContentPlaceHolder3_txtcheckinTime", HotelEarlyCheckInTime);
+					}
+					if (HotelEarlyCheckOut) {
+						ds.idClick("ctl00_ContentPlaceHolder3_rblEarlyCheckInLateCheckOut_1");
+						ds.idSendkeysTime("ctl00_ContentPlaceHolder3_txtCheckouttime", HotelEarlyCheckOutTime);
+					}
+					ds.idSelectDate("ctl00_ContentPlaceHolder3_txtChkOutDate", HotelCheckOutDate);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtHotelCity", FromPlace_HotelCity);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherAirLineName", ToPlace_HotelName);
+					break;
+				}
+
+				case "Car/Cab": {
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace", FromPlace_HotelCity);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherToPlace", ToPlace_HotelName);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtCabPickAddress", PickUpAddress_BusName_TrainName_AirlineName_BillNo);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtCabDropAddress", DropAddress_BusNo_TrainNo_Description);
+					break;
+				}
+				
+				case ("Auto"):{
+
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFromPlace",FromPlace_HotelCity );
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherToPlace", ToPlace_HotelName);
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtOtherFlightNo", DropAddress_BusNo_TrainNo_Description);					
+					ds.idSendkeys("ctl00_ContentPlaceHolder3_txtDescription", DropAddress_BusNo_TrainNo_Description+" Description");
+
+					ds.idClick("ctl00_ContentPlaceHolder3_lbtn_save");
+					break;
+				}
+			
+				// Common setup
+				ds.idSelectDate("ctl00_ContentPlaceHolder3_txtHotelChkInDate", BookingDate_DepartureDate_HotelCheckInDate);
+				ds.idSendkeys("ctl00_ContentPlaceHolder3_txtAdultsCommanForAllMode", NoOfperson);
+				ds.idSendkeys("ctl00_ContentPlaceHolder3_txtRemarksCommanForAllMode", Remarks);
+
+				ds.idClick("ctl00_ContentPlaceHolder3_lbtn_save");
+				}*/
 
 			}
 
@@ -1019,19 +1040,18 @@ public class ESS_Travel_Application_Creation {
 				activeRow=activeRow+1;
 			}
 		}
-		ex.TravelApplicationFileWrite();
 
 	}
 
 	@Test(priority = 5,dependsOnMethods = "ESS_Booking_Details_Creation")
 	public static void ESS_Advance_Agenda_Details_Creation() throws Exception {
 
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
 		ds.ImpWait(4);
 
 		ds.xClick("//b[normalize-space()='Advance Details (If Needed)']");
 
-		int total_advance_details = (int)Travel_Application.getRow(1).getCell(18).getNumericCellValue();
+		int total_advance_details = Travel_Application_Data.get_Total_Travel_Advance_Records();
+		
 
 		int Expenses_Type_Column = 0;
 		int Amount_Column = 0;
@@ -1060,39 +1080,40 @@ public class ESS_Travel_Application_Creation {
 
 
 		for(int a =1; a<=total_advance_details;a++) {
-			String Expenses_Type =  Travel_Application.getRow(a+2).getCell(17).getStringCellValue();
-			int Amount = (int)Travel_Application.getRow(a+2).getCell(18).getNumericCellValue();
-			String Description =Travel_Application.getRow(a+2).getCell(19).getStringCellValue();
+			String Expenses_Type =  Travel_Application_Data.get_Travel_Advance_Type(a);
+			double Amount = Travel_Application_Data.get_Travel_Advance_Amount(a);
+			String Description =Travel_Application_Data.get_Travel_Advance_Description(a);
 
-			ds.xDropDownSelect("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr["+(a+1)+"]/td["+Expenses_Type_Column+"]/select", Expenses_Type);
-			ds.xSendkeys("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr["+(a+1)+"]/td["+Amount_Column+"]/input", String.valueOf(Amount));
-			ds.xSendkeys("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr["+(a+1)+"]/td["+Description_Column+"]/input", Description);
-			ds.xClick("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr["+(a+1)+"]/td["+Add_Column+"]/a");
+			String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr";
+			
+			ds.xDropDownSelect(BaseXpath +"["+(a+1)+"]/td["+Expenses_Type_Column+"]/select", Expenses_Type);
+			ds.xSendkeys(BaseXpath +"["+(a+1)+"]/td["+Amount_Column+"]/input", String.valueOf(Amount));
+			ds.xSendkeys(BaseXpath +"["+(a+1)+"]/td["+Description_Column+"]/input", Description);
+			ds.xClick(BaseXpath +"["+(a+1)+"]/td["+Add_Column+"]/a");
 
 
 		}
 
-		//Adding Agenda Details 
+		//Adding Agenda Details
+		if(Travel_Application_Data.get_Agenda_Details_Add()==true) {
 
-		ds.xClick("//b[normalize-space()='Agenda Details']");
+			ds.xClick("//b[normalize-space()='Agenda Details']");
 
-		String Tour_Agenda_Planned=Travel_Application.getRow(9).getCell(17).getStringCellValue();
-		String Business_Appointment_Planned=Travel_Application.getRow(9).getCell(18).getStringCellValue();
-		String Tour_Appointment_Planned=Travel_Application.getRow(9).getCell(19).getStringCellValue();
+			String Tour_Agenda_Planned=Travel_Application_Data.get_Tour_Agenda_Planned();
+			String Business_Appointment_Planned=Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
+			String Tour_Appointment_Planned=Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
 
-		ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Tour_Agenda", Tour_Agenda_Planned);
-		ds.idSendkeys("ctl00_ContentPlaceHolder3_Txt_bus_app", Business_Appointment_Planned);
-		ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_KRA", Tour_Appointment_Planned);
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Tour_Agenda", Tour_Agenda_Planned);
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_Txt_bus_app", Business_Appointment_Planned);
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_KRA", Tour_Appointment_Planned);
 
-		ds.idSendFile("ctl00_ContentPlaceHolder3_file_upload", test_File);
+			ds.idSendFile("ctl00_ContentPlaceHolder3_file_upload", test_File);
+		}
 
 	}
 
 	@Test(priority = 6, dependsOnMethods = "ESS_Advance_Agenda_Details_Creation")
 	public static void ESS_Saving_Travel_Application() throws Exception {
-		Sheet Travel_Settlement_Application = ex.TravelSettlementGetSheet("Travel_Settlement_Application");
-		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
-
 		ds.ImpWait(4);
 
 		ds.idClick("ctl00_ContentPlaceHolder3_btn_Add");
@@ -1122,9 +1143,9 @@ public class ESS_Travel_Application_Creation {
 		NewtotalExistingTravelRecordsID.removeAll(totalExistingTravelRecordsID);
 		String TravelApplicationID=NewtotalExistingTravelRecordsID.get(0);
 
-		Application_User_Details.getRow(6).createCell(1).setCellValue(TravelApplicationID);
-		Travel_Settlement_Application.getRow(3).createCell(1).setCellValue(TravelApplicationID);
-		String domain = Application_User_Details.getRow(1).getCell(1).getStringCellValue().split("@")[1];
+		Travel_Application_Data.put_Travel_Application_ID(TravelApplicationID);
+		Travel_Settlement_Application_Data.put_Travel_Application_ID(TravelApplicationID);
+		String domain = Travel_User_Details.get_Applicant_Login_ID().split("@")[1];
 
 		// Getting the Travel Application Approvers Details
 
@@ -1139,9 +1160,9 @@ public class ESS_Travel_Application_Creation {
 					if(!(ApproverID.isBlank()||ApproverID.isEmpty())) {
 						ApproverID=ApproverID.split("Manager")[1].split(":")[1].split("-")[0].replace(" ", "");
 						System.out.println("Approver ID="+ApproverID);
-						Application_User_Details.getRow(8).createCell(2).setCellValue(aa);
-						Application_User_Details.getRow(aa+8).createCell(1).setCellValue(ApproverID);
-						Application_User_Details.getRow(aa+8).createCell(2).setCellValue(domain);
+						Travel_Application_Data.put_Total_Approvers_Count(a);
+						Travel_Application_Data.put_Approver_ID(aa, ApproverID+"@"+domain);
+
 					}else {
 						break;
 					}
@@ -1150,103 +1171,8 @@ public class ESS_Travel_Application_Creation {
 				break;
 			}	
 		}
+		Dates_City_Details_adding_in_Settlement_Application.Dates_City_Details_adding_in_Settlement_Application_File();
 
-
-		ex.TravelApplicationFileWrite();
-		ex.TravelSettlementFileWrite();
-
-	}
-
-	@Test(priority = 7, dependsOnMethods = "ESS_Saving_Travel_Application")
-	public static void Dates_City_Details_adding_in_Settlement_Application_File() throws Exception {
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
-		Sheet SettlementApplication_User_Data = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");		
-
-		int total_applications=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
-
-		List<String> Citys= new ArrayList<String>();
-		List<String> Dates= new ArrayList<String>();
-
-		// City and dates extracting from the travel application excel file		
-		for(int a =1; a<=total_applications;a++) {
-			String city=Travel_Application.getRow(2+a).getCell(4).getStringCellValue();
-			Citys.add(city);
-			city=Travel_Application.getRow(2+a).getCell(6).getStringCellValue();
-			Citys.add(city);
-
-			Date date=Travel_Application.getRow(2+a).getCell(11).getDateCellValue();
-			int period=(int) Travel_Application.getRow(2+a).getCell(12).getNumericCellValue();
-
-			for(int b=0;b<=period;b++) {
-				LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-				Date = Date.plusDays(b);
-
-				int day=Date.getDayOfMonth();
-				int month=Date.getMonthValue();
-				int year=Date.getYear();
-
-
-				String Day="";
-				String Month="";
-
-				if(day<10) {
-					Day="0"+String.valueOf(day);
-				}else {
-					Day=String.valueOf(day);
-				}
-
-				if(month<10) {
-					Month="0"+String.valueOf(month);
-				}else {
-					Month=String.valueOf(month);
-				}
-
-				String StringDate= Day+"/"+Month+"/"+year;
-				Dates.add(StringDate);
-			}
-
-		}
-
-		Citys = Citys.stream().distinct().collect(Collectors.toList());
-		Dates = Dates.stream().distinct().collect(Collectors.toList());
-
-		int CityRow=9;
-		int DateRow=9;
-
-		for(int a=CityRow;a<=100;a++){	
-			Row row=SettlementApplication_User_Data.getRow(a);
-			if (row != null) {
-				Cell cell = row.getCell(2);
-
-				if (cell != null) {
-					row.removeCell(cell); // This effectively removes the cell
-				}			
-			}
-		}
-
-		for(int a=DateRow;a<=100;a++){
-			Row row=SettlementApplication_User_Data.getRow(a);
-			if (row != null) {
-				Cell cell = row.getCell(3);
-
-				if (cell != null) {
-					row.removeCell(cell); // This effectively removes the cell
-				}			
-			}
-		}
-
-
-
-		for(int a =0; a<Citys.size();a++) {
-			SettlementApplication_User_Data.getRow(a+9).createCell(2).setCellValue(Citys.get(a).toString());		
-		}
-
-		// Adding the dates in the SettlementApplication_User_Data excel sheet in settlement application file
-		for(int a =0; a<Dates.size();a++) {
-			SettlementApplication_User_Data.getRow(a+9).createCell(3).setCellValue(Dates.get(a).toString());		
-		}
-		ex.TravelApplicationFileWrite();
-		ex.TravelSettlementFileWrite();		
 	}
 
 	@Test(dependsOnMethods ="ESS_Saving_Travel_Application" )

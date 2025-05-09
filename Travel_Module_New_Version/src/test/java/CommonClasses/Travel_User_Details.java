@@ -14,6 +14,12 @@ public class Travel_User_Details {
 	static DriverSetup ds = new DriverSetup();
 
 	// get_Applicantter methods for each variable
+	public static String get_Applicant_Login_ID() throws Exception {
+		String Login_ID = null;
+		Login_ID = Application_User_Details.getRow(1).getCell(1).getStringCellValue(); 
+		return Login_ID;
+	}
+
 	public static String get_Applicant_User_ID() throws Exception {
 		String User_ID = null;
 		User_ID = (Application_User_Details.getRow(1).getCell(1).getStringCellValue()).split("@")[0]; 

@@ -19,6 +19,7 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
+import CommonClasses.Travel_Application_Data;
 import CommonClasses.Travel_User_Details;
 
 public class Admin_Travel_Application_Creation {
@@ -29,43 +30,15 @@ public class Admin_Travel_Application_Creation {
 	static String FolderName ="Admin_Travel_Application_Creation";	
 	public static List<String> totalExistingTravelRecordsID= new ArrayList<>();
 	static DriverSetup ds = new DriverSetup();
-	static TravelExcelFIleHandler ex= new TravelExcelFIleHandler();
-	static Travel_User_Details tad = new Travel_User_Details();
 
-	@BeforeClass
-	public static void FilesOpenBeforeClass() throws Exception {
-		ex.TravelAdminFileOpen();
-		ex.TravelAdvanceFileOpen();
-		ex.TravelApplicationFileOpen();
-		ex.TravelHelpDeskFileOpen();
-		ex.TravelSettlementFileOpen();
-	}	
-
-	@AfterClass
-	public static void FilesClosingAfterClass() throws Exception {
-		ex.TravelAdminFileWrite();
-		ex.TravelAdvanceFileWrite();
-		ex.TravelApplicationFileWrite();
-		ex.TravelHelpDeskFileWrite();
-		ex.TravelSettlementFileWrite();
-
-
-		ex.TravelAdminFileClose();
-		ex.TravelAdvanceFileClose();
-		ex.TravelApplicationFileClose();
-		ex.TravelHelpDeskFileClose();
-		ex.TravelSettlementFileClose();
-	}
-
+	
 
 	@Test(priority = 1)
 	public static void Admin_Applicant_Login() throws Exception {
-
-		Sheet Admin_Settings_Data = ex.TravelAdminGetSheet("Admin_Settings_Data");
 		ds.ImpWait(4);
 
-		String URL = Admin_Settings_Data.getRow(0).getCell(1).getStringCellValue();
-		String AdminLoginID = Admin_Settings_Data.getRow(1).getCell(1).getStringCellValue();
+		String URL = Travel_Application_Data.get_Travel_Application_URL();
+		String AdminLoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
 
 		ds.getURL(URL);
 		ds.idSendkeys("txtusename", AdminLoginID);
@@ -132,7 +105,7 @@ public class Admin_Travel_Application_Creation {
 		} catch (Exception e) {}
 
 		// User Profile Data
-		ds.idDropDownSelect("ctl00_ContentPlaceHolder3_ddlEmp",tad.get_Applicant_User_ID());
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder3_ddlEmp",Travel_User_Details.get_Applicant_User_ID());
 		Assert.assertTrue(true);
 		Thread.sleep(15000);
 
@@ -154,21 +127,21 @@ public class Admin_Travel_Application_Creation {
 
 
 		// Expected User Profile Data	
-		String Exp_ReportingMangerName = tad.get_Applicant_Reporting_Manager();
-		String Exp_Band = tad.get_Applicant_Band();
-		String Exp_BranchName = tad.get_Applicant_Branch_Name_();
-		String Exp_Designation = tad.get_Applicant_Designation();
-		String Exp_Department = tad.get_Applicant_Department();
-		String Exp_Grade = tad.get_Applicant_Grade();
-		String Exp_EmpType = tad.get_Applicant_Employment_Type();
-		String Exp_Category = tad.get_Applicant_Category();
-		String Exp_SubBranch = tad.get_Applicant_Sub_Branch();
-		String Exp_BussSegment = tad.get_Applicant_Bussiness_Segment();
-		String Exp_VerticalName = tad.get_Applicant_Vertical_Name();
-		String Exp_SubVerticalName = tad.get_Applicant_Sub_Vertical_Name();
-		String Exp_Phone = tad.get_Applicant_Work_Phone_No();
-		String Exp_Mobile = tad.get_Applicant_Mobile_Number();
-		String Exp_Email = tad.get_Applicant_Email();
+		String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager();
+		String Exp_Band = Travel_User_Details.get_Applicant_Band();
+		String Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_();
+		String Exp_Designation = Travel_User_Details.get_Applicant_Designation();
+		String Exp_Department = Travel_User_Details.get_Applicant_Department();
+		String Exp_Grade = Travel_User_Details.get_Applicant_Grade();
+		String Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type();
+		String Exp_Category = Travel_User_Details.get_Applicant_Category();
+		String Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch();
+		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
+		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
+		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name();
+		String Exp_Phone = Travel_User_Details.get_Applicant_Work_Phone_No();
+		String Exp_Mobile = Travel_User_Details.get_Applicant_Mobile_Number();
+		String Exp_Email = Travel_User_Details.get_Applicant_Email();
 
 		////////User Data Comparison
 		String Issues ="";
@@ -336,54 +309,51 @@ public class Admin_Travel_Application_Creation {
 	@Test(priority = 3,dependsOnMethods = "Admin_Applicant_Login")
 	public static void Admin_Travel_Details_Creation_and_Validation() throws Exception {
 
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
 		ds.ImpWait(4);
 
 		try {
 			boolean addVisible=ds.idDisplayed("ctl00_ContentPlaceHolder3_btn_head_add");
 			boolean empVisible=ds.idDisplayed("ctl00_ContentPlaceHolder3_ddlEmp");
 			if(addVisible==false && empVisible==true) {
-				ds.idDropDownSelect("ctl00_ContentPlaceHolder3_ddlEmp",tad.get_Applicant_User_ID());
+				ds.idDropDownSelect("ctl00_ContentPlaceHolder3_ddlEmp",Travel_User_Details.get_Applicant_User_ID());
 			}
 		} catch (Exception e) {}
 
 		//int Sr_No_Column = 0;
-		int From_State_Column = 0;
-		int From_City_Column = 0;
-		int To_State_Column = 0;
-		int To_City_Column = 0;
-		int Purpose_Column = 0;
-		int From_Date_Column = 0;
-		int Period_Column = 0;
-		int Remarks_Column = 0;
-
-		int Add_Column = 0;
-		int Country_Column = 0;
-		int From_To_Place_Column = 0;
-		int Reason_Column = 0;
-		int Instruct_By_Column = 0;
-		int Project_Column = 0;
-		int To_Date_Column = 0;	
+		int From_State_Column = 0,
+				From_City_Column = 0,
+				To_State_Column = 0,
+				To_City_Column = 0,
+				Purpose_Column = 0,
+				From_Date_Column = 0,
+				Period_Column = 0,
+				Remarks_Column = 0,
+				Add_Column = 0,
+				Country_Column = 0,
+				From_To_Place_Column = 0,
+				Reason_Column = 0,
+				Instruct_By_Column = 0,
+				Project_Column = 0,
+				To_Date_Column = 0;	
 
 
 
 		//boolean Sr_No_Visible= false;
-		boolean From_State_Visible= false;
-		boolean From_City_Visible= false;
-		boolean To_State_Visible= false;
-		boolean To_City_Visible= false;
-		boolean Purpose_Visible= false;
-		boolean From_Date_Visible= false;
-		boolean Period_Visible= false;
-		boolean Remarks_Visible= false;
-		boolean To_Date_Visible= false;
-
-		//boolean Add_Visible= false;
-		boolean Country_Visible= false;
-		boolean From_To_Place_Visible= false;
-		boolean Reason_Visible= false;
-		boolean Project_Visible= false;
-		boolean Instruct_By_Visible= false;
+		boolean From_State_Visible= false,
+				From_City_Visible= false,
+				To_State_Visible= false,
+				To_City_Visible= false,
+				Purpose_Visible= false,
+				From_Date_Visible= false,
+				Period_Visible= false,
+				Remarks_Visible= false,
+				To_Date_Visible= false,		
+				Country_Visible= false,
+				From_To_Place_Visible= false,
+				Reason_Visible= false,
+				Project_Visible= false,
+				Instruct_By_Visible= false;
+		//Add_Visible= false;
 
 
 
@@ -400,117 +370,47 @@ public class Admin_Travel_Application_Creation {
 			}
 			 */
 
-			if(tableHeader.contains("From State")) {
-				From_State_Visible	=true;
-				From_State_Column=i;
-			}
-			if(tableHeader.contains("From City")) {
-				From_City_Visible=true;
-				From_City_Column=i;
-			}
-			if(tableHeader.contains("To State")) {
-				To_State_Visible=true;
-				To_State_Column=i;
-			}
-			if(tableHeader.contains("To City")) {
-				To_City_Visible=true;
-				To_City_Column=i;
-			}
-			if(tableHeader.contains("Purpose")) {
-				Purpose_Visible=true;
-				Purpose_Column=i;
-			}
-			if(tableHeader.contains("From Date")) {
-				From_Date_Visible=true;
-				From_Date_Column=i;
-			}
-			if(tableHeader.contains("Period")) {
-				Period_Visible=true;
-				Period_Column=i;
-			}
-			if(tableHeader.contains("Remarks")) {
-				Remarks_Visible=true;
-				Remarks_Column=i;
-			}			
-
-			if(tableHeader.contains("Add")) {
-				//Add_Visible=true;
-				Add_Column=i;
-			}
-
-			if(tableHeader.contains("Country")) {
-				Country_Visible=true;
-				Country_Column=i;
-			}
-			if(tableHeader.contains("From & To Place")) {
-				From_To_Place_Visible=true;
-				From_To_Place_Column=i;
-			}
-
-			if(tableHeader.contains("Reason")) {
-				Reason_Visible=true;
-				Reason_Column=i;
-			}
-
-
-			if(tableHeader.contains("Project")) {
-				Project_Visible=true;
-				Project_Column=i;
-			}
-
-			if(tableHeader.contains("Instruct")) {
-				Instruct_By_Visible=true;
-				Instruct_By_Column=i;
-			}
-			if(tableHeader.contains("To Date")) {
-				To_Date_Visible= true;
-				To_Date_Column=i;
-			}
-
+			if (tableHeader.contains("From State")) { From_State_Visible = true; From_State_Column = i; }
+			if (tableHeader.contains("From City")) { From_City_Visible = true; From_City_Column = i; }
+			if (tableHeader.contains("To State")) { To_State_Visible = true; To_State_Column = i; }
+			if (tableHeader.contains("To City")) { To_City_Visible = true; To_City_Column = i; }
+			if (tableHeader.contains("Purpose")) { Purpose_Visible = true; Purpose_Column = i; }
+			if (tableHeader.contains("From Date")) { From_Date_Visible = true; From_Date_Column = i; }
+			if (tableHeader.contains("Period")) { Period_Visible = true; Period_Column = i; }
+			if (tableHeader.contains("Remarks")) { Remarks_Visible = true; Remarks_Column = i; }
+			if (tableHeader.contains("Add")) { Add_Column = i; } // Add_Visible is commented
+			if (tableHeader.contains("Country")) { Country_Visible = true; Country_Column = i; }
+			if (tableHeader.contains("From & To Place")) { From_To_Place_Visible = true; From_To_Place_Column = i; }
+			if (tableHeader.contains("Reason")) { Reason_Visible = true; Reason_Column = i; }
+			if (tableHeader.contains("Project")) { Project_Visible = true; Project_Column = i; }
+			if (tableHeader.contains("Instruct")) { Instruct_By_Visible = true; Instruct_By_Column = i; }
+			if (tableHeader.contains("To Date")) { To_Date_Visible = true; To_Date_Column = i; }
 		}
 
 
 
-		int Total_Travel_Records=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
-
-		// In excel sheet header details
-		int Country_Cell = 1;
-		int From_To_Place_Cell = 2;
-		int From_State_Cell = 3;
-		int From_City_Cell = 4;
-		int To_State_Cell = 5;
-		int To_City_Cell = 6;
-		int Reason_Cell = 7;
-		int Project_Cell = 8;		
-		int Purpose_Cell = 9;
-		int Instruct_By_Cell=10;
-		int From_Date_Cell = 11;
-		int Period_Cell = 12;
-		int Remarks_Cell = 13;
-		int To_Date_Cell = 14;
+		int Total_Travel_Records=Travel_Application_Data.get_Total_Travel_Application_Records();
+		
 
 		String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//tr";
 
 		for(int i=1;i<=Total_Travel_Records;i++) {
 
-			int row=i+2;
-
-
 			if(Country_Visible == true) {
-				String Country = Travel_Application.getRow(row).getCell(Country_Cell).getStringCellValue();
+				String Country = Travel_Application_Data.get_Travel_Application_Country(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+Country_Column+"]", Country);
 
 			}
 
 
 			if(From_To_Place_Visible == true) {
-				String From_To_Place = Travel_Application.getRow(row).getCell(From_To_Place_Cell).getStringCellValue();
+				String From_To_Place = Travel_Application_Data.get_Travel_Application_SO_No__FromToPlace(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+From_To_Place_Column+"]", From_To_Place);
 			}
 
 
 			if(From_State_Visible == true) {
-				String From_State = Travel_Application.getRow(row).getCell(From_State_Cell).getStringCellValue();
+				String From_State = Travel_Application_Data.get_Travel_Application_From_State(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+From_State_Column+"]/select", From_State);
 
 
@@ -518,7 +418,7 @@ public class Admin_Travel_Application_Creation {
 
 
 			if(From_City_Visible == true) {
-				String From_City = Travel_Application.getRow(row).getCell(From_City_Cell).getStringCellValue();
+				String From_City = Travel_Application_Data.get_Travel_Application_From_City(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+From_City_Column+"]/select", From_City);
 
 
@@ -526,62 +426,62 @@ public class Admin_Travel_Application_Creation {
 
 
 			if(To_State_Visible == true) {
-				String To_State = Travel_Application.getRow(row).getCell(To_State_Cell).getStringCellValue();
+				String To_State = Travel_Application_Data.get_Travel_Application_To_State(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+To_State_Column+"]/select",To_State );
 
 
 			}
 
 			if(To_City_Visible == true) {
-				String To_City = Travel_Application.getRow(row).getCell(To_City_Cell).getStringCellValue();
+				String To_City = Travel_Application_Data.get_Travel_Application_To_City(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+To_City_Column+"]/select", To_City);
 
 
 			}
 			if(Reason_Visible == true) {
-				String Reason = Travel_Application.getRow(row).getCell(Reason_Cell).getStringCellValue();
+				String Reason = Travel_Application_Data.get_Travel_Application_Reason(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+Reason_Column+"]/select", Reason);
 
 
 			}
 
 			if(Project_Visible == true) {
-				String Project = Travel_Application.getRow(row).getCell(Project_Cell).getStringCellValue();	
+				String Project = Travel_Application_Data.get_Travel_Application_Project(i);	
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Project_Column+"]",Project );
 
 
 			}
 
 			if(Purpose_Visible == true) {
-				String Purpose = Travel_Application.getRow(row).getCell(Purpose_Cell).getStringCellValue();
+				String Purpose = Travel_Application_Data.get_Travel_Application_Purpose_Company(i);
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Purpose_Column+"]/textarea",Purpose );
 
 
 			}
 
 			if(Instruct_By_Visible == true) {
-				String Instruct_By=Travel_Application.getRow(row).getCell(Instruct_By_Cell).getStringCellValue();
+				String Instruct_By=Travel_Application_Data.get_Travel_Application_Instruct_By(i);
 				ds.xDropDownSelect(BaseXpath+"["+(i+1)+"]/td["+Instruct_By_Column+"]/select",Instruct_By );
 
 
 			}
 
 			if(From_Date_Visible == true) {
-				Date From_Date =Travel_Application.getRow(row).getCell(From_Date_Cell).getDateCellValue();
+				Date From_Date =Travel_Application_Data.get_Travel_Application_From_Departure_Date(i);
 				ds.xSelectDate(BaseXpath+"["+(i+1)+"]/td["+From_Date_Column+"]/input", From_Date);
 
 
 			}
 
 			if(Period_Visible == true) {
-				double Period = Travel_Application.getRow(row).getCell(Period_Cell).getNumericCellValue();
+				double Period = Travel_Application_Data.get_Travel_Application_Period(i);
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Period_Column+"]/input", String.valueOf(Period));
 
 
 			}
 
 			if(Remarks_Visible == true) {
-				String Remarks = Travel_Application.getRow(row).getCell(Remarks_Cell).getStringCellValue();
+				String Remarks = Travel_Application_Data.get_Travel_Application_Remarks(i);
 				ds.xSendkeys(BaseXpath+"["+(i+1)+"]/td["+Remarks_Column+"]/textarea",Remarks );
 
 			}
@@ -596,7 +496,7 @@ public class Admin_Travel_Application_Creation {
 				String Issue="";
 
 				if(Country_Visible == true) {
-					String Country = Travel_Application.getRow(row).getCell(Country_Cell).getStringCellValue();
+					String Country = Travel_Application_Data.get_Travel_Application_Country(i);
 					String Actual_Country=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Country_Column+"]//span[1]");
 					if(Country.equalsIgnoreCase(Actual_Country)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Country_Column+"]//span[1]"));
@@ -610,7 +510,7 @@ public class Admin_Travel_Application_Creation {
 
 
 				if(From_To_Place_Visible == true) {
-					String From_To_Place = Travel_Application.getRow(row).getCell(From_To_Place_Cell).getStringCellValue();
+					String From_To_Place = Travel_Application_Data.get_Travel_Application_SO_No__FromToPlace(i);
 					String Actual_From_To_Place=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+From_To_Place_Column+"]//span[1]");
 					if(From_To_Place.equalsIgnoreCase(Actual_From_To_Place)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+From_To_Place_Column+"]//span[1]"));
@@ -623,7 +523,7 @@ public class Admin_Travel_Application_Creation {
 
 
 				if(From_State_Visible == true) {
-					String From_State = Travel_Application.getRow(row).getCell(From_State_Cell).getStringCellValue();
+					String From_State = Travel_Application_Data.get_Travel_Application_From_State(i);
 					String Actual_From_State=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+From_State_Column+"]//span[1]");
 					if(From_State.equalsIgnoreCase(Actual_From_State)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+From_State_Column+"]//span[1]"));
@@ -636,7 +536,7 @@ public class Admin_Travel_Application_Creation {
 
 
 				if(From_City_Visible == true) {
-					String From_City = Travel_Application.getRow(row).getCell(From_City_Cell).getStringCellValue();
+					String From_City = Travel_Application_Data.get_Travel_Application_From_City(i);
 					String Actual_From_City=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+From_City_Column+"]//span[1]");
 					if(From_City.equalsIgnoreCase(Actual_From_City)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+From_City_Column+"]//span[1]"));
@@ -649,7 +549,7 @@ public class Admin_Travel_Application_Creation {
 
 
 				if(To_State_Visible == true) {
-					String To_State = Travel_Application.getRow(row).getCell(To_State_Cell).getStringCellValue();
+					String To_State = Travel_Application_Data.get_Travel_Application_To_State(i);
 					String Actual_To_State=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+To_State_Column+"]//span[1]");
 					if(To_State.equalsIgnoreCase(Actual_To_State)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+To_State_Column+"]//span[1]"));
@@ -661,7 +561,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(To_City_Visible == true) {
-					String To_City = Travel_Application.getRow(row).getCell(To_City_Cell).getStringCellValue();
+					String To_City = Travel_Application_Data.get_Travel_Application_To_City(i);
 					String Actual_To_City=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+To_City_Column+"]//span[1]");
 					if(To_City.equalsIgnoreCase(Actual_To_City)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+To_City_Column+"]//span[1]"));
@@ -672,7 +572,7 @@ public class Admin_Travel_Application_Creation {
 					}
 				}
 				if(Reason_Visible == true) {
-					String Reason = Travel_Application.getRow(row).getCell(Reason_Cell).getStringCellValue();
+					String Reason = Travel_Application_Data.get_Travel_Application_Reason(i);
 					String Actual_Reason=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Reason_Column+"]//span[1]");
 					if(Reason.equalsIgnoreCase(Actual_Reason)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Reason_Column+"]//span[1]"));
@@ -684,7 +584,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(Project_Visible == true) {
-					String Project = Travel_Application.getRow(row).getCell(Project_Cell).getStringCellValue();	
+					String Project = Travel_Application_Data.get_Travel_Application_Project(i);	
 					String Actual_Project=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Project_Column+"]//span[1]");
 					if(Project.equalsIgnoreCase(Actual_Project)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Project_Column+"]//span[1]"));
@@ -696,7 +596,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(Purpose_Visible == true) {
-					String Purpose = Travel_Application.getRow(row).getCell(Purpose_Cell).getStringCellValue();
+					String Purpose = Travel_Application_Data.get_Travel_Application_Purpose_Company(i);
 					String Actual_Purpose=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Purpose_Column+"]//span[1]");
 					if(Purpose.equalsIgnoreCase(Actual_Purpose)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Purpose_Column+"]//span[1]"));
@@ -708,7 +608,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(Instruct_By_Visible == true) {
-					String Instruct_By=Travel_Application.getRow(row).getCell(Instruct_By_Cell).getStringCellValue();
+					String Instruct_By=Travel_Application_Data.get_Travel_Application_Instruct_By(i);
 					String Actual_Instruct_By=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Instruct_By_Column+"]//span[1]");
 					if(Instruct_By.equalsIgnoreCase(Actual_Instruct_By)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Instruct_By_Column+"]//span[1]"));
@@ -720,8 +620,8 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(From_Date_Visible == true) {
-					String From_Date =ds.DateToString(Travel_Application.getRow(row).getCell(From_Date_Cell).getDateCellValue());
 					String Actual_From_Date=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+From_Date_Column+"]//span[1]");
+					String From_Date =ds.DateToString(Travel_Application_Data.get_Travel_Application_From_Departure_Date(i));
 					if(From_Date.equalsIgnoreCase(Actual_From_Date)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+From_Date_Column+"]//span[1]"));
 					}else {
@@ -732,7 +632,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(Period_Visible == true) {
-					double Period = Travel_Application.getRow(row).getCell(Period_Cell).getNumericCellValue();
+					double Period = Travel_Application_Data.get_Travel_Application_Period(i);
 					double Actual_Period=Double.valueOf(ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Period_Column+"]//span[1]"));
 					if(Period==(Actual_Period)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Period_Column+"]//span[1]"));
@@ -744,7 +644,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(To_Date_Visible == true) {
-					String To_Date =ds.DateToString(Travel_Application.getRow(row).getCell(To_Date_Cell).getDateCellValue());
+					String To_Date =ds.DateToString(Travel_Application_Data.get_Travel_Application_To_Date(i));
 					String Actual_To_Date=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+To_Date_Column+"]//span[1]");
 					if(To_Date.equalsIgnoreCase(Actual_To_Date)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+To_Date_Column+"]//span[1]"));
@@ -756,7 +656,7 @@ public class Admin_Travel_Application_Creation {
 				}
 
 				if(Remarks_Visible == true) {
-					String Remarks = Travel_Application.getRow(row).getCell(Remarks_Cell).getStringCellValue();
+					String Remarks = Travel_Application_Data.get_Travel_Application_Remarks(i);
 					String Actual_Remarks=ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+Remarks_Column+"]//span[1]");
 					if(Remarks.equalsIgnoreCase(Actual_Remarks)) {
 						ds.makeGreen("x", (BaseXpath+"["+(i+1)+"]/td["+Remarks_Column+"]//span[1]"));
@@ -780,9 +680,7 @@ public class Admin_Travel_Application_Creation {
 
 	@Test(priority = 4,dependsOnMethods = "Admin_Travel_Details_Creation_and_Validation")
 	public static void Admin_Booking_Details_Creation() throws Exception {
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
-		Sheet Travel_Mode_Name = ex.TravelAdminGetSheet("Travel_Mode_Name");
-		ds.ImpWait(4);
+			ds.ImpWait(4);
 
 		int Booking_Details_Column = 0;
 		//boolean Booking_Details_Visible= false;
@@ -802,7 +700,7 @@ public class Admin_Travel_Application_Creation {
 
 		int[] RecordsWiseBookingDetailsAdded= {0,0,0,0,0,0,0,0,0,0};
 
-		int Total_Booking_Details=(int)Travel_Application.getRow(14).getCell(1).getNumericCellValue();
+		int Total_Booking_Details=Travel_Application_Data.get_Total_Travel_Booking_Records();
 
 		String BaseXpathForTravelDetails= "//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']";
 
@@ -820,10 +718,9 @@ public class Admin_Travel_Application_Creation {
 
 		for(int i=1; i<=Total_Booking_Details;i++) {
 
-			int row=i+15;
 			activeRow=activeRow+1;
-
-			int TravelRecordFor=(int)Travel_Application.getRow(15+i).getCell(0).getNumericCellValue();
+ 
+			int TravelRecordFor=Travel_Application_Data.get_Travel_Booking_SNo_Map(i);
 			RecordsWiseBookingDetailsAdded[TravelRecordFor-1] = RecordsWiseBookingDetailsAdded[TravelRecordFor-1]+1;
 
 			int Current_Booking_record=RecordsWiseBookingDetailsAdded[TravelRecordFor-1];

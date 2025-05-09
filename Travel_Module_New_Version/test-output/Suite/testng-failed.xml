@@ -21,6 +21,36 @@
           <include name="ESS_Travel_Settlement_App_Approval_Expense_Details_Validation"/>
         </methods>
       </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Approval -->
+      <class name="Admin_Side.Admin_Travel_Application_Approval">
+        <methods>
+          <include name="Admin_Travel_App_Approval_Agenda_Details_Validation"/>
+          <include name="FilesClosingAfterClass"/>
+          <include name="Admin_Travel_App_Approval_Login"/>
+          <include name="Admin_Travel_App_Approval"/>
+          <include name="FilesOpenBeforeClass"/>
+          <include name="Admin_Travel_App_Approval_Booking_Details_Validation"/>
+          <include name="Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection"/>
+          <include name="Admin_Travel_App_Approval_Approved_Travel_Application_Validation"/>
+          <include name="Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation"/>
+          <include name="Admin_Travel_App_Approval_Records_Validation"/>
+          <include name="Admin_Travel_App_Approval_Advance_Details_Validation"/>
+        </methods>
+      </class> <!-- Admin_Side.Admin_Travel_Application_Approval -->
+      <class name="ESS_Travel.ESS_Travel_Settlement_Application_Creation">
+        <methods>
+          <include name="ESS_Travel_Settlement_Expense_Details_Adding"/>
+          <include name="ESS_Travel_Settlement_Travel_Details_Validation"/>
+          <include name="ESS_Travel_Settlement_Travel_Booking_Details_Validation"/>
+          <include name="ESS_Travel_Settlement_Application_Submittion"/>
+          <include name="FilesOpenBeforeClass"/>
+          <include name="ESS_Travel_Settlement_Agenda_Details_Validation"/>
+          <include name="ESS_Travel_Settlement_User_Profile_Data_Validation"/>
+          <include name="ESS_Travel_Settlement_ApplicantLogout"/>
+          <include name="FilesClosingAfterClass"/>
+          <include name="ESS_Travel_Settlement_Pending_Side_Validation"/>
+          <include name="ESS_Travel_Settlement_Applicant_Login"/>
+        </methods>
+      </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Creation -->
       <class name="Admin_Side.Admin_Travel_Settlement_Application_Approval">
         <methods>
           <include name="Admin_Travel_Settlement_App_Approval_Agenda_Details_Validation"/>
@@ -35,38 +65,47 @@
           <include name="Admin_Travel_Settlement_App_Approval_Booking_Details_Validation"/>
         </methods>
       </class> <!-- Admin_Side.Admin_Travel_Settlement_Application_Approval -->
+      <class name="ESS_Travel.ESS_Travel_Application_Creation">
+        <methods>
+          <include name="ESS_Advance_Agenda_Details_Creation"/>
+          <include name="FilesClosingAfterClass"/>
+          <include name="ESS_Saving_Travel_Application"/>
+          <include name="ESS_Booking_Details_Creation"/>
+          <include name="Dates_City_Details_adding_in_Settlement_Application_File"/>
+          <include name="FilesOpenBeforeClass"/>
+          <include name="ESS_Travel_Details_Creation"/>
+          <include name="ESS_Applicant_LogOut"/>
+          <include name="ESS_Applicant_Login"/>
+        </methods>
+      </class> <!-- ESS_Travel.ESS_Travel_Application_Creation -->
+      <class name="Admin_Side.Travel_Advance_Allocation">
+        <methods>
+          <include name="Admin_Travel_Advance_Details_Validation_And_Approval"/>
+          <include name="FilesClosingAfterClass"/>
+          <include name="Admin_Travel_Advance_Navigate"/>
+          <include name="Admin_Travel_Advance_Applicant_Profile_Validation"/>
+          <include name="Admin_Travel_Advance_Logout"/>
+          <include name="FilesOpenBeforeClass"/>
+          <include name="Admin_Travel_Advance_Details_Validation"/>
+          <include name="Admin_Travel_Advance_Application_Id_Finding"/>
+          <include name="Admin_Travel_Advance_Booking_Details_Validation"/>
+          <include name="Travel_Advance_User_Login"/>
+        </methods>
+      </class> <!-- Admin_Side.Travel_Advance_Allocation -->
       <class name="Admin_Side.Travel_Help_Desk_Approval">
         <methods>
           <include name="FilesOpenBeforeClass"/>
           <include name="Admin_Travel_HelpDesk_Navigate"/>
+          <include name="Admin_Travel_HelpDesk_Logout"/>
           <include name="FilesClosingAfterClass"/>
+          <include name="Admin_Travel_HelpDesk_Details_Validation"/>
+          <include name="Admin_Travel_HelpDesk_Booking_Details_Validation"/>
           <include name="Admin_Travel_HelpDesk_Application_Id_Finding"/>
           <include name="Travel_HelpDesk_User_Login"/>
+          <include name="Admin_Travel_HelpDesk_Approval"/>
           <include name="Admin_Travel_HelpDesk_Applicant_Profile_Validation"/>
         </methods>
       </class> <!-- Admin_Side.Travel_Help_Desk_Approval -->
-      <class name="Admin_Side.Admin_Travel_Application_Approval">
-        <methods>
-          <include name="FilesClosingAfterClass"/>
-          <include name="Admin_Travel_App_Approval_Login"/>
-          <include name="Admin_Travel_App_Approval"/>
-          <include name="FilesOpenBeforeClass"/>
-          <include name="Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection"/>
-          <include name="Admin_Travel_App_Approval_Approved_Travel_Application_Validation"/>
-        </methods>
-      </class> <!-- Admin_Side.Admin_Travel_Application_Approval -->
-      <class name="ESS_Travel.ESS_Travel_Settlement_Application_Creation">
-        <methods>
-          <include name="ESS_Travel_Settlement_Expense_Details_Adding"/>
-          <include name="ESS_Travel_Settlement_Application_Submittion"/>
-          <include name="FilesOpenBeforeClass"/>
-          <include name="ESS_Travel_Settlement_Agenda_Details_Validation"/>
-          <include name="ESS_Travel_Settlement_ApplicantLogout"/>
-          <include name="FilesClosingAfterClass"/>
-          <include name="ESS_Travel_Settlement_Pending_Side_Validation"/>
-          <include name="ESS_Travel_Settlement_Applicant_Login"/>
-        </methods>
-      </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Creation -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

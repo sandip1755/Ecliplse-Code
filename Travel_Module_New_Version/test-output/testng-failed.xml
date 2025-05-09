@@ -5,9 +5,12 @@
     <classes>
       <class name="ESS_Travel.ESS_Travel_Settlement_Application_Creation">
         <methods>
-          <include name="ESS_Travel_Settlement_Expense_Details_Adding"/>
+          <include name="ESS_Travel_Settlement_Application_Submittion"/>
           <include name="FilesOpenBeforeClass"/>
+          <include name="ESS_Travel_Settlement_Agenda_Details_Validation"/>
+          <include name="ESS_Travel_Settlement_ApplicantLogout"/>
           <include name="FilesClosingAfterClass"/>
+          <include name="ESS_Travel_Settlement_Pending_Side_Validation"/>
           <include name="ESS_Travel_Settlement_Applicant_Login"/>
         </methods>
       </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Creation -->

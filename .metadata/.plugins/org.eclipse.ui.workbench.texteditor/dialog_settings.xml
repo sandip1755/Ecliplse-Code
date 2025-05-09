@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
-			<item value="else if"/>
 			<item value="(i);"/>
-			<item value=".get_"/>
-			<item value="BaseXpath + "/>
 			<item value="Travel_Application_Data.get_"/>
-			<item value="Travel_Application_Data."/>
-			<item value="(15 + row)"/>
-			<item value="createCell"/>
-			<item value="(5 + row)"/>
-			<item value="Actual"/>
-			<item value="_"/>
-			<item value="Travel_Application_Details.getRow(15 +"/>
-			<item value="Travel_User_Details"/>
-			<item value="BaseXpath"/>
-			<item value="Employee_Name"/>
+			<item value=","/>
+			<item value="Travel_User_Details."/>
+			<item value="Travel_Application_Data.get_(i); "/>
+			<item value=");"/>
+			<item value="ID  "/>
+			<item value="&quot;;"/>
+			<item value="ID  = "/>
+			<item value="Travel_Application_Data.get"/>
+			<item value="//"/>
+			<item value="ID "/>
+			<item value="ID"/>
+			<item value="ID = "/>
+			<item value="else if "/>
 		</list>
 		<list key="findhistory">
-			<item value="if"/>
-			<item value="StringCellValue();"/>
-			<item value="DateCellValue();"/>
-			<item value="StringCellValue();;"/>
-			<item value="NumericCellValue();"/>
-			<item value="Cell).get"/>
-			<item value=".get_("/>
-			<item value="&quot;(//tr[@id=&apos;ctl00_ContentPlaceHolder3_tr2&apos;]//table)[1]/tbody/tr[&quot;"/>
-			<item value="_Cell).getStringCellValue"/>
-			<item value="Travel_Application.getRow(row).getCell"/>
+			<item value="_Cell).getStringCellValue();"/>
+			<item value="Travel_Application.getRow(row).getCell("/>
+			<item value=";"/>
+			<item value="int "/>
+			<item value="boolean "/>
+			<item value="tad."/>
+			<item value="Approval"/>
 			<item value="Travel_Application.getRow(2+i).getCell("/>
-			<item value="(2 + row)"/>
-			<item value="getCell"/>
-			<item value="Overseas_"/>
-			<item value="time"/>
+			<item value="Travel_Application.getRow(Excel_Row).getCell("/>
+			<item value="Cell_No).getStringCellValue();"/>
+			<item value="&quot;);"/>
+			<item value=" &quot;ctl00_"/>
+			<item value="String "/>
+			<item value="&quot;"/>
+			<item value="ds.("/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
@@ -50,5 +50,9 @@
 		<item key="DIALOG_WIDTH" value="322"/>
 		<item key="DIALOG_HEIGHT" value="391"/>
 		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+	<section name="org.eclipse.ui.texteditor.GotoLineAction$GotoLineDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="447"/>
+		<item key="DIALOG_Y_ORIGIN" value="240"/>
 	</section>
 </section>

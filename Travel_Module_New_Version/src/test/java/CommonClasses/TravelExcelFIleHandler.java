@@ -42,12 +42,12 @@ public class TravelExcelFIleHandler {
 
 	public void TravelAdminFileWrite() throws Exception {
 		try {
-			if((adminWorkBook==null)) {
-				TravelAdminFileOpen();
+			if(!(adminWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(AdminFile);
+				adminWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
-		FileOutputStream fos= new FileOutputStream(AdminFile);
-		adminWorkBook.write(fos);
+		
 	}
 
 	@AfterMethod
@@ -84,12 +84,12 @@ public class TravelExcelFIleHandler {
 
 	public void TravelApplicationFileWrite() throws Exception {
 		try {
-			if((ApplicationWorkBook==null)) {
-				TravelApplicationFileOpen();
+			if(!(ApplicationWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(ApplicationFile);
+				ApplicationWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
-		FileOutputStream fos= new FileOutputStream(ApplicationFile);
-		ApplicationWorkBook.write(fos);
+		
 	}
 
 	@AfterMethod
@@ -128,13 +128,13 @@ public class TravelExcelFIleHandler {
 
 	public void TravelSettlementFileWrite() throws Exception {
 		try {
-			if((SettlementWorkBook==null)) {
-				TravelSettlementFileOpen();
+			if(!(SettlementWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(SettlementFile);
+				SettlementWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
 		
-		FileOutputStream fos= new FileOutputStream(SettlementFile);
-		SettlementWorkBook.write(fos);
+		
 	}
 	
 	public void TravelSettlementFileClose() throws Exception {
@@ -172,12 +172,12 @@ public class TravelExcelFIleHandler {
 
 	public void TravelAdvanceFileWrite() throws Exception {
 		try {
-			if((TravelAdvanceWorkBook==null)) {
-				TravelAdvanceFileOpen();
+			if(!(TravelAdvanceWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(TravelAdvanceFile);
+				TravelAdvanceWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
-		FileOutputStream fos= new FileOutputStream(TravelAdvanceFile);
-		TravelAdvanceWorkBook.write(fos);
+		
 	}
 
 	@AfterMethod
@@ -214,13 +214,13 @@ public class TravelExcelFIleHandler {
 
 	public void TravelHelpDeskFileWrite() throws Exception {
 		try {
-			if((TravelHelpDeskWorkBook==null)) {
-				TravelHelpDeskFileOpen();
+			if(!(TravelHelpDeskWorkBook==null)) {
+				FileOutputStream fos= new FileOutputStream(TravelHelpDeskFile);
+				TravelHelpDeskWorkBook.write(fos);
 			}
 		} catch (Exception e) {		}
 		
-		FileOutputStream fos= new FileOutputStream(TravelHelpDeskFile);
-		TravelHelpDeskWorkBook.write(fos);
+		
 	}
 
 	@AfterMethod

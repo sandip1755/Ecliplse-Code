@@ -12,6 +12,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
+import CommonClasses.Booking_Details_Creation_and_Validation;
 import CommonClasses.TravelExcelFIleHandler;
 import CommonClasses.Travel_Application_Data;
 import CommonClasses.Travel_User_Details;
@@ -22,7 +23,7 @@ public class ESS_Travel_Application_Approval {
 	static DriverSetup ds = new DriverSetup();
 
 	static String FolderName ="ESS_Travel_Appli_Approval";
-
+	public static int ApproverLevel=1;
 
 	@BeforeClass
 	public static void FilesOpenBeforeClass() throws Exception {
@@ -51,46 +52,15 @@ public class ESS_Travel_Application_Approval {
 
 
 
-	@DataProvider(name = "Travel_Approver_LoginData_Provider")
-	public Object[][] Travel_Approver_LoginData() throws Exception {
-		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
-
-		int totalApprovalLevels = (int) Application_User_Details.getRow(8).getCell(2).getNumericCellValue();
-		// totalApprovalLevels = Math.min(totalApprovalLevels, 5);
-
-		Object[][] data = new Object[totalApprovalLevels][2];
-		for (int i =0; i < totalApprovalLevels; i++) {
-			String ID = Application_User_Details.getRow(i+9).getCell(1).getStringCellValue();
-			String Domain = Application_User_Details.getRow(i+9).getCell(2).getStringCellValue();
-			String approver=ID+"@"+Domain;
-			System.out.println("Approvers Data is "+approver);
-			data[i][0] = approver;
-			data[i][1] = i+1;
-		}
-
-		return data;
-	}
-
-
 	@Test(priority = 1)
 	public static void ESS_Travel_App_Approver_Login() throws Exception {
-
-		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
 		ds.ImpWait(4);
 
-		//		Applicant_Data_Gathering.Travel_Admin_Login();
-		//		Applicant_Data_Gathering.Travel_Applicant_User_Details_Gathering();
-		//		ds.AdminLogOut();
-
-		String URL = Application_User_Details.getRow(0).getCell(1).getStringCellValue();
-		String Applicant_LoginID = Application_User_Details.getRow(9).getCell(1).getStringCellValue();
-		//String Applicant_LoginID = Application_User_Details.getRow(10).getCell(1).getStringCellValue();
-		String Applicant_Domain = Application_User_Details.getRow(9).getCell(2).getStringCellValue();
-
-		Applicant_LoginID=Applicant_LoginID+"@"+Applicant_Domain;
+		String URL = Travel_Application_Data.get_Travel_Application_URL();
+		String Approver_LoginID = Travel_Application_Data.get_Travel_Approver_Login_ID(ApproverLevel);
 
 		ds.getURL(URL);
-		ds.idSendkeys("txtusename",Applicant_LoginID);
+		ds.idSendkeys("txtusename",Approver_LoginID);
 		ds.idSendkeys("txtpassword","ultimatixh4m5#");
 		ds.idClick("btnlogin");
 
@@ -103,17 +73,14 @@ public class ESS_Travel_Application_Approval {
 		ds.xClick("//a[@role='button']");
 		ds.xClick("//span[normalize-space()='Travel Details']");
 		ds.xClick("//span[normalize-space()='Travel Approvals']");
-
-
 	}
 
 	@Test(priority = 1,dependsOnMethods = "ESS_Travel_App_Approver_Login")
 	public static void ESS_Travel_App_Duplication_Validation_and_Application_Selection() throws Exception {
-		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
 		ds.ImpWait(4);
 
 		List<String>totalTravelRecordsID = new ArrayList<String>();
-		String TravelApplicationID= Application_User_Details.getRow(6).getCell(1).getStringCellValue();
+		String TravelApplicationID= Travel_Application_Data.get_Travel_Application_ID();
 
 		ds.xClick("//label[normalize-space()='Pending']");
 		int totalExistingTravelRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr");
@@ -341,10 +308,6 @@ public class ESS_Travel_Application_Approval {
 
 	@Test(priority = 2,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Records_Validation() throws Exception {
-		Sheet Travel_Approver = ex.TravelApplicationGetSheet("1stLevel_Travel_Approver");
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
-
-
 		ds.ImpWait(4);
 
 		int total_Travel_Records_Headers = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//th");
@@ -448,9 +411,9 @@ public class ESS_Travel_Application_Approval {
 		}
 
 
+ 
 
-
-		int Expected_Total_Travel_Records=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
+		int Expected_Total_Travel_Records=Travel_Application_Data.get_Total_Travel_Application_Records();
 		int Actual_Total_Travel_Records = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//tr[@class]");
 
 		if(Expected_Total_Travel_Records==Actual_Total_Travel_Records) {
@@ -481,6 +444,7 @@ public class ESS_Travel_Application_Approval {
 			if (From_To_Place_Column_Visible ==true){
 				String Actual_From_To_Place = ds.XpGetText(BaseXpath+"["+i+"]/td["+From_To_Place_Column_No+"]//span");
 				String Expected_From_To_Place = Travel_Application_Data.get_Travel_Application_SO_No__FromToPlace(i);				
+				
 				if(Actual_From_To_Place.equalsIgnoreCase(Expected_From_To_Place)) {
 					ds.makeGreen("x", BaseXpath+"["+i+"]/td["+From_To_Place_Column_No+"]//span");
 				}else{
@@ -566,7 +530,7 @@ public class ESS_Travel_Application_Approval {
 			}
 			if (Purpose_Column_Visible ==true){
 				String Actual_Purpose = ds.XpGetText(BaseXpath+"["+i+"]/td["+Purpose_Column_No+"]//span");
-				String Expected_Purpose = Travel_Application_Data.get_Travel_Application_Purpose(i);
+				String Expected_Purpose = Travel_Application_Data.get_Travel_Application_Purpose_Company(i);
 
 				if(Actual_Purpose.equalsIgnoreCase(Expected_Purpose)) {
 					ds.makeGreen("x", BaseXpath+"["+i+"]/td["+Purpose_Column_No+"]//span");
@@ -609,7 +573,7 @@ public class ESS_Travel_Application_Approval {
 				}
 			}
 			if (Leave_Type_Column_Visible ==true){
-				String Expected_Leave_Type = Travel_Approver.getRow(1).getCell(1).getStringCellValue();
+				String Expected_Leave_Type = Travel_Application_Data.get_Travel_Approval_Leave_Type(ApproverLevel);
 				ds.xDropDownSelect((BaseXpath+"["+i+"]/td["+Leave_Type_Column_No+"]/select"), Expected_Leave_Type);
 				String Actual_Leave_Type = ds.xGetDrpSelectedOption(BaseXpath+"["+i+"]/td["+Leave_Type_Column_No+"]/select");
 
@@ -639,8 +603,56 @@ public class ESS_Travel_Application_Approval {
 		}
 	}
 
-	public static void ESS_Approver_LogOut() {
+	@Test(priority = 3,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	public static void Admin_Travel_App_Approval_Booking_Details_Validation() throws Exception {
 
+		ds.ImpWait(4);
+
+		int Booking_Details_Column_No =0;
+
+		int total_Travel_Records_Headers = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//th");
+		for(int i=1; i<=total_Travel_Records_Headers; i++) {
+			String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//th["+i+"]");
+
+			if(HeaderName.contains("Booking Details")) {
+				Booking_Details_Column_No = i;
+			}
+		}
+
+		// Approver side Booking details Column Starts From
+		
+		String TravelRecordsXpath="//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//tr[@class='middle_table']";
+
+
+		for(int i=1; i<=ds.xTotalRecords(TravelRecordsXpath); i++) {
+
+			// Closing the Existing opened Travel booking details window
+						try {
+							ds.xClick("//span[normalize-space()='X']");
+							Thread.sleep(250);
+						} catch (Exception e) {
+						}
+
+						ds.xClick(TravelRecordsXpath+"[" + i + "]/td[" + Booking_Details_Column_No + "]//img");
+
+						String TraveBookingDetailsBaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']";
+						// It will validate the Booking Details
+						Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(TraveBookingDetailsBaseXpath, i, FolderName);
+
+
+		}
+		// Closing the Existing opened Travel booking details window
+		try {
+			ds.xClick("//span[normalize-space()='X']");
+			Thread.sleep(250);
+		} catch (Exception e) {			}
+		ex.TravelApplicationFileWrite();
+	}
+
+
+	
+	public static void ESS_Approver_LogOut() {
+		ds.ESSLogOut();
 
 	}
 
