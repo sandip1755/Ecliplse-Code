@@ -56,7 +56,7 @@ public class DriverSetup {
 		ChromeOptions options = new ChromeOptions();
 		//options.addArguments("--remote-allow-origins=*","--incognito");
 		options.addArguments("--remote-allow-origins=*");
-		
+
 		// Adding Extensions to the Driver
 		File SelectorsHubChromeExtension = new File(System.getProperty("user.dir")+("\\SelectorsHubChromeExtension.crx"));
 		File selectorsHubTestCaseWrirer = new File(System.getProperty("user.dir")+("\\selectorsHubTestCaseWrirer.crx"));
@@ -70,63 +70,63 @@ public class DriverSetup {
 		//	options.addArguments("--incognito");
 
 	}
-	
+
 	public static String ScreecnShotFollder() {
-	       
-	        Date currentDate = new Date();
-	        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
-	        String folderName = sdf.format(currentDate)+" Screen Shots";
 
-	        // Create a File object with the folder name
-	        File folder = new File(System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\")+folderName);
-	        String folderPath=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\");
+		Date currentDate = new Date();
+		SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+		String folderName = sdf.format(currentDate)+" Screen Shots";
 
-	        // Check if the folder already exists
-	        if (!folder.exists()) {
-	            // Try to create the folder
-	            boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
-	            if (created) {
-	            	folderPath=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\")+folderName;
-	                System.out.println("Folder '" + folder+ "' created successfully.");
-	                return folderPath;
-	            } else {
-	                System.out.println("Failed to create folder '" + folderName + "'.");
-	            }
-	        } else {	            
-	            folderPath=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\")+folderName;
-	            System.out.println("Folder '" + folderName + "' already exists.");
-                return folderPath;
-	        }
+		// Create a File object with the folder name
+		File folder = new File(System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\")+folderName);
+		String folderPath=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\");
+
+		// Check if the folder already exists
+		if (!folder.exists()) {
+			// Try to create the folder
+			boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
+			if (created) {
+				folderPath=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\")+folderName;
+				System.out.println("Folder '" + folder+ "' created successfully.");
+				return folderPath;
+			} else {
+				System.out.println("Failed to create folder '" + folderName + "'.");
+			}
+		} else {	            
+			folderPath=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\")+folderName;
+			System.out.println("Folder '" + folderName + "' already exists.");
 			return folderPath;
-			
-	    }
-	
-	public static String Travel_Issues_Module_Name(String TravelModuleFolder) {
-	   
-        String folderName = TravelModuleFolder;
-
-        // Create a File object with the folder name
-        File folder = new File((fileLocation+folderName));
-        String folderPath=fileLocation;
-
-        // Check if the folder already exists
-        if (!folder.exists()) {
-            // Try to create the folder
-            boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
-            if (created) {
-            	folderPath=fileLocation+folderName+"\\";
-                return folderPath;
-            }
-        } else {	            
-            folderPath=fileLocation+folderName+"\\";
-            return folderPath;
-        }
+		}
 		return folderPath;
-		
-    }
 
-	
- 	public void Logout() throws Exception {
+	}
+
+	public static String Travel_Issues_Module_Name(String TravelModuleFolder) {
+
+		String folderName = TravelModuleFolder;
+
+		// Create a File object with the folder name
+		File folder = new File((fileLocation+folderName));
+		String folderPath=fileLocation;
+
+		// Check if the folder already exists
+		if (!folder.exists()) {
+			// Try to create the folder
+			boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
+			if (created) {
+				folderPath=fileLocation+folderName+"\\";
+				return folderPath;
+			}
+		} else {	            
+			folderPath=fileLocation+folderName+"\\";
+			return folderPath;
+		}
+		return folderPath;
+
+	}
+
+
+	public void Logout() throws Exception {
 		DriverSetup cl = new DriverSetup();
 		cl.idClick("ctl00_user_image");
 		{
@@ -337,7 +337,7 @@ public class DriverSetup {
 		WebElement element =driver.findElement(By.id(id));
 		return element;
 	}
-	
+
 	public WebElement xWebElement(String xpath) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 		DriverSetup.makeOrange("x", xpath);
@@ -406,17 +406,17 @@ public class DriverSetup {
 		try {
 			driver.findElement(By.id(id)).clear();
 		} catch (Exception e) {		}
-		
+
 		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,sendKeysData);
 	}
-	
+
 	public void idSendkeys(String id,double sendKeysData) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		DriverSetup.makeOrange("id", id);
 		driver.findElement(By.id(id)).clear();
 		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,String.valueOf(sendKeysData));
 	}
-	
+
 
 	public void idSendkeysTime(String id,String sendKeysData) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
@@ -770,167 +770,174 @@ public class DriverSetup {
 
 	public void TakeScreenshotOnImage(String Issue_Name, String ExpectedData) throws IOException {
 
-	    SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
-	    Date date = new Date();
+		SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
+		Date date = new Date();
 
-	    String FileName = Issue_Name + formatter.format(date);
-	    // Creating instance of File
-	    File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-	    BufferedImage originalImage = ImageIO.read(screenshot);
+		String FileName = Issue_Name + formatter.format(date);
+		// Creating instance of File
+		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+		BufferedImage originalImage = ImageIO.read(screenshot);
 
-	    Font font = new Font("Arial", Font.BOLD, 17);
-	    int padding = 10; // Padding around the text
+		Font font = new Font("Arial", Font.BOLD, 17);
+		int padding = 10; // Padding around the text
 
-	    // Calculate space for the message
-	    BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-	    Graphics2D tempGraphics = tempImage.createGraphics();
-	    tempGraphics.setFont(font);
-	    FontMetrics metrics = tempGraphics.getFontMetrics();
-	    int messageHeight = metrics.getHeight() + 2 * padding;
-	    tempGraphics.dispose();
-	    int borderWidth = 2; // Thickness of the border
+		// Calculate space for the message
+		BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D tempGraphics = tempImage.createGraphics();
+		tempGraphics.setFont(font);
+		FontMetrics metrics = tempGraphics.getFontMetrics();
+		int messageHeight = metrics.getHeight() + 2 * padding;
+		tempGraphics.dispose();
+		int borderWidth = 2; // Thickness of the border
 
-	    // Split the ExpectedData into multiple lines, each having a maximum of 100 characters per line
-	    String[] expectedDataLines =ExpectedData.split("\n");
+		// Split the ExpectedData into multiple lines, each having a maximum of 100 characters per line
+		String[] expectedDataLines =ExpectedData.split("\n");
 
-	    // Calculate the total height of the image with all lines
-	    int totalMessageHeight = messageHeight * expectedDataLines.length;
+		// Calculate the total height of the image with all lines
+		int totalMessageHeight = messageHeight * expectedDataLines.length;
 
-	    // Create a new image with extra space for the text, keeping the width of the original image
-	    int newHeight = originalImage.getHeight() + totalMessageHeight;
-	    BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
+		// Create a new image with extra space for the text, keeping the width of the original image
+		int newHeight = originalImage.getHeight() + totalMessageHeight;
+		BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
 
-	    // Draw the new image
-	    Graphics2D graphics = newImage.createGraphics();
-	    graphics.setColor(Color.white); // Background for the message area
-	    graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
-	    graphics.drawImage(originalImage, 0, 0, null);
+		// Draw the new image
+		Graphics2D graphics = newImage.createGraphics();
+		graphics.setColor(Color.white); // Background for the message area
+		graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
+		graphics.drawImage(originalImage, 0, 0, null);
 
-	    // Add the border around the message area
-	    graphics.setColor(Color.gray); // Border color
-	    graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
-	    graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
+		// Add the border around the message area
+		graphics.setColor(Color.gray); // Border color
+		graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
+		graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
 
-	    // Add the message
-	    graphics.setFont(font);
-	    graphics.setColor(Color.RED); // Text color
+		// Add the message
+		graphics.setFont(font);
+		graphics.setColor(Color.RED); // Text color
 
-	    // Print the issue name and the lines of ExpectedData
-	    int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
-	    graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
-	    yPosition += messageHeight; // Move to the next line
+		// Print the issue name and the lines of ExpectedData
+		int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
+		graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
+		yPosition += messageHeight; // Move to the next line
 
-	    // Loop through the split lines and print them
-	    for (int i = 1; i < expectedDataLines.length; i++) {
-	        graphics.drawString(expectedDataLines[i], padding, yPosition);
-	        yPosition += messageHeight; // Move to the next line
-	    }
+		// Loop through the split lines and print them
+		for (int i = 1; i < expectedDataLines.length; i++) {
+			graphics.drawString(expectedDataLines[i], padding, yPosition);
+			yPosition += messageHeight; // Move to the next line
+		}
 
-	    graphics.dispose();
+		graphics.dispose();
 
-	    // Save the new image
-	    File output = new File(fileLocation + FileName + ".png");
-	    ImageIO.write(newImage, "png", output);
+		// Save the new image
+		File output = new File(fileLocation + FileName + ".png");
+		ImageIO.write(newImage, "png", output);
 
-	    // Sending the test result to Listeners
-	    ITestResult result = Reporter.getCurrentTestResult();
-	    if (result == null) {
-	        try {
-	            throw new IllegalStateException(Issue_Name);
-	        } catch (Exception e) {
-	        }
-	    }
+		// Sending the test result to Listeners
+		ITestResult result = Reporter.getCurrentTestResult();
+		if (result == null) {
+			try {
+				throw new IllegalStateException(Issue_Name);
+			} catch (Exception e) {
+			}
+		}
 
-	    Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
-	    Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " due to " + ExpectedData);
-	    result.setStatus(ITestResult.FAILURE);
-	    result.setThrowable(throwable);
-	    result.setTestName((FileName + ".png"));
+		Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
+		Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " due to " + ExpectedData);
+		result.setStatus(ITestResult.FAILURE);
+		result.setThrowable(throwable);
+		result.setTestName((FileName + ".png"));
 	}
 
 
-	
+
 	public void TakeScreenshotOnImage(String Issue_Name, String ExpectedData, String FolderName) throws IOException {
 
-	    SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
-	    Date date = new Date();
-	    String FileLocation=Travel_Issues_Module_Name(FolderName);
+		SimpleDateFormat formatter = new SimpleDateFormat("dd MM yyyy");
+		Date date = new Date();
+		String FileLocation=Travel_Issues_Module_Name(FolderName);
 
-	    Issue_Name= Issue_Name.replace(":", "");
-	    
-	    String FileName = Issue_Name + formatter.format(date);
-	    // Creating instance of File
-	    File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-	    BufferedImage originalImage = ImageIO.read(screenshot);
+		Issue_Name= Issue_Name.replace(":", "");
 
-	    Font font = new Font("Arial", Font.BOLD, 17);
-	    int padding = 10; // Padding around the text
+		String FileName = Issue_Name + formatter.format(date);
+		// Creating instance of File
+		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+		BufferedImage originalImage = ImageIO.read(screenshot);
 
-	    // Calculate space for the message
-	    BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-	    Graphics2D tempGraphics = tempImage.createGraphics();
-	    tempGraphics.setFont(font);
-	    FontMetrics metrics = tempGraphics.getFontMetrics();
-	    int messageHeight = metrics.getHeight() + 2 * padding;
-	    tempGraphics.dispose();
-	    int borderWidth = 2; // Thickness of the border
+		Font font = new Font("Arial", Font.BOLD, 17);
+		int padding = 10; // Padding around the text
 
-	    // Split the ExpectedData into multiple lines
-	    String[] expectedDataLines = ExpectedData.split("\n");
+		// Calculate space for the message
+		BufferedImage tempImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D tempGraphics = tempImage.createGraphics();
+		tempGraphics.setFont(font);
+		FontMetrics metrics = tempGraphics.getFontMetrics();
+		int messageHeight = metrics.getHeight() + 2 * padding;
+		tempGraphics.dispose();
+		int borderWidth = 2; // Thickness of the border
 
-	    // Calculate the total height of the image with all lines
-	    int totalMessageHeight = messageHeight * expectedDataLines.length;
+		// Split the ExpectedData into multiple lines
+		String[] expectedDataLines = ExpectedData.split("\n");
 
-	    // Create a new image with extra space for the text, keeping the width of the original image
-	    int newHeight = originalImage.getHeight() + totalMessageHeight;
-	    BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
+		// Calculate the total height of the image with all lines
+		int totalMessageHeight = messageHeight * expectedDataLines.length;
 
-	    // Draw the new image
-	    Graphics2D graphics = newImage.createGraphics();
-	    graphics.setColor(Color.white); // Background for the message area
-	    graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
-	    graphics.drawImage(originalImage, 0, 0, null);
+		// Create a new image with extra space for the text, keeping the width of the original image
+		int newHeight = originalImage.getHeight() + totalMessageHeight;
+		BufferedImage newImage = new BufferedImage(originalImage.getWidth(), newHeight, BufferedImage.TYPE_INT_ARGB);
 
-	    // Add the border around the message area
-	    graphics.setColor(Color.gray); // Border color
-	    graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
-	    graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
+		// Draw the new image
+		Graphics2D graphics = newImage.createGraphics();
+		graphics.setColor(Color.white); // Background for the message area
+		graphics.fillRect(0, originalImage.getHeight(), originalImage.getWidth(), totalMessageHeight); // Fill with white background for message area
+		graphics.drawImage(originalImage, 0, 0, null);
 
-	    // Add the message
-	    graphics.setFont(font);
-	    graphics.setColor(Color.RED); // Text color
+		// Add the border around the message area
+		graphics.setColor(Color.gray); // Border color
+		graphics.setStroke(new BasicStroke(borderWidth)); // Set border thickness
+		graphics.drawRect(0, originalImage.getHeight(), originalImage.getWidth() - 1, totalMessageHeight - 1); // Draw the border
 
-	    // Print the issue name and the lines of ExpectedData
-	    int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
-	    graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
-	    yPosition += messageHeight; // Move to the next line
+		// Add the message
+		graphics.setFont(font);
+		graphics.setColor(Color.RED); // Text color
 
-	    // Loop through the split lines and print them
-	    for (int i = 1; i < expectedDataLines.length; i++) {
-	        graphics.drawString(expectedDataLines[i], padding, yPosition);
-	        yPosition += messageHeight; // Move to the next line
-	    }
+		// Print the issue name and the lines of ExpectedData
+		int yPosition = originalImage.getHeight() + metrics.getAscent() + padding;
+		graphics.drawString(Issue_Name + " : " + expectedDataLines[0], padding, yPosition);
+		yPosition += messageHeight; // Move to the next line
 
-	    graphics.dispose();
+		// Loop through the split lines and print them
+		for (int i = 1; i < expectedDataLines.length; i++) {
+			graphics.drawString(expectedDataLines[i], padding, yPosition);
+			yPosition += messageHeight; // Move to the next line
+		}
 
-	    // Save the new image	    
-	    File output = new File(FileLocation + FileName + ".png");
-	    ImageIO.write(newImage, "png", output);
+		graphics.dispose();
 
-	    // Sending the test result to Listeners
-	    ITestResult result = Reporter.getCurrentTestResult();
-	    if (result == null) {
-	        try {
-	            throw new IllegalStateException(Issue_Name);
-	        } catch (Exception e) {
-	        }
-	    }
+		// Save the new image	    
+		File output = new File(FileLocation + FileName + ".png");
+		ImageIO.write(newImage, "png", output);
 
-	    Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
-	    Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " Because " + ExpectedData);
-	   // result.setStatus(ITestResult.FAILURE);
-	    result.setThrowable(throwable);
-	    result.setTestName((FileName + ".png"));
+		// Sending the test result to Listeners
+		ITestResult result = Reporter.getCurrentTestResult();
+		if (result == null) {
+			try {
+				throw new IllegalStateException(Issue_Name);
+			} catch (Exception e) {
+			}
+		}
+		try {
+			Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
+			Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " Because " + ExpectedData);
+			// result.setStatus(ITestResult.FAILURE);
+			result.setThrowable(throwable);
+		} catch (Exception e) {
+		}
+		
+		try {
+			result.setTestName((FileName + ".png"));
+		} catch (Exception e) {
+		}
+		
 	}
 
 
@@ -982,7 +989,7 @@ public class DriverSetup {
 			jsExecutor2.executeScript("arguments[0].setAttribute('style', 'border:2px solid orange')", ele2);
 			break;
 		}
-		
+
 
 	}
 
@@ -1183,7 +1190,7 @@ public class DriverSetup {
 		return dateData;
 
 	}
-	
+
 	public  String DateToString(LocalDate date) {
 		int day=date.getDayOfMonth();
 		int month=date.getMonthValue();
@@ -1236,40 +1243,40 @@ public class DriverSetup {
 		return timeDate;
 
 	}
-	
+
 	public String TimeToString12HrFormat(LocalDateTime time) {
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
-		
+
 		if(Hour>12) {
 			Hour = Hour-12;
 		}
 
 		String hour = null;
 		String minute = null;
-		
+
 		if(Hour<10) {
 			hour= "0"+Hour;
 		}else {
 			hour=String.valueOf(Hour);
 		}
-		
+
 		if(Minutes<10) {
 			minute= "0"+Minutes;
 		}else {
 			minute=String.valueOf(Minutes);
 		}
-		
+
 		String timeDate= hour+":"+minute;
 		return timeDate;
 
 	}
-	
+
 	public String TimeToString12HrFormatWithAmPm(LocalDateTime time) {
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
 		String AmPm ="AM";
-		
+
 		if(Hour>12) {
 			Hour = Hour-12;
 			AmPm ="PM";
@@ -1277,52 +1284,52 @@ public class DriverSetup {
 
 		String hour = null;
 		String minute = null;
-		
+
 		if(Hour<10) {
 			hour= "0"+Hour;
 		}else {
 			hour=String.valueOf(Hour);
 		}
-		
+
 		if(Minutes<10) {
 			minute= "0"+Minutes;
 		}else {
 			minute=String.valueOf(Minutes);
 		}
-		
+
 		String timeDate= hour+":"+minute+" "+AmPm;
 		return timeDate;
 
 	}
-	
+
 	public double TimeToDecimalValue(LocalDateTime time) {
-		
+
 		int Hour=time.getHour();
 		int Minutes=time.getMinute();
 
 		String hour = String.valueOf(Hour);;
 		String minute =null;
-		
+
 		if(Minutes<10) {
 			minute= "0"+Minutes;
 		}else {
 			minute=String.valueOf(Minutes);
 		}
-		
+
 		double duration=Double.valueOf(hour+"."+minute);
-		
+
 		return duration;
-		
+
 	}
-	
- 	public void EnableIdElement(String id) {
-		  // Find the disabled element
-        WebElement disabledElement = driver.findElement(By.id(id)); // Enable the element using JavaScript
-        DriverSetup.makeOrange("id", id);
-        JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
-        jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", disabledElement);        
+
+	public void EnableIdElement(String id) {
+		// Find the disabled element
+		WebElement disabledElement = driver.findElement(By.id(id)); // Enable the element using JavaScript
+		DriverSetup.makeOrange("id", id);
+		JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+		jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", disabledElement);        
 	}
-	
+
 
 
 	public String idGetSelectedDropdownValue(String id) {
@@ -1377,11 +1384,11 @@ public class DriverSetup {
 
 	public void AdminLogOut() {
 		String id= "ctl00_lnklogout";
-		
+
 		DriverSetup.makeOrange("id", id);
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
-	
-		
+
+
 		try {
 			driver.findElement(By.id(id)).click();
 		} catch (Exception e) {

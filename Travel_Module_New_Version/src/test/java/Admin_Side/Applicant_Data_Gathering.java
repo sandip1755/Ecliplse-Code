@@ -26,9 +26,7 @@ public class Applicant_Data_Gathering {
 	@BeforeClass
 	public static void FilesOpenBeforeClass() throws Exception {
 		ex.TravelAdminFileOpen();
-		ex.TravelAdvanceFileOpen();
 		ex.TravelApplicationFileOpen();
-		ex.TravelHelpDeskFileOpen();
 		ex.TravelSettlementFileOpen();
 	}	
 
@@ -36,9 +34,7 @@ public class Applicant_Data_Gathering {
 	public static void FilesClosingAfterClass() throws Exception {
 		
 		ex.TravelAdminFileClose();
-		ex.TravelAdvanceFileClose();
 		ex.TravelApplicationFileClose();
-		ex.TravelHelpDeskFileClose();
 		ex.TravelSettlementFileClose();
 	}
 
@@ -266,7 +262,7 @@ public class Applicant_Data_Gathering {
 
 	}
 
-	//@Test(dependsOnMethods = "Travel_Admin_Login",priority = 3)
+	@Test(dependsOnMethods = "Travel_Admin_Login",priority = 3)
 	public static void travelModeMasterDataCollection() throws Exception {
 		Sheet tmn = ex.TravelAdminGetSheet("Travel_Mode_Name");
 
@@ -306,7 +302,7 @@ public class Applicant_Data_Gathering {
 
 	}
 
-	//@Test(dependsOnMethods = "Travel_Admin_Login", priority = 4)
+	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 4)
 	public static void travelModesDesignationWise() throws Exception {
 
 		DriverSetup ds= new DriverSetup();
@@ -388,7 +384,7 @@ public class Applicant_Data_Gathering {
 
 	}
 
-	//@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
+	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void collectingExpenseTypeMasterData() throws Exception {
 		Sheet Expense_Type_Master = ex.TravelAdminGetSheet("Expense Type Master");
 
@@ -1162,7 +1158,7 @@ public class Applicant_Data_Gathering {
 
 	}
 
-	//@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
+	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void Travel_Applicant_User_Details_Gathering() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
@@ -1316,7 +1312,7 @@ public class Applicant_Data_Gathering {
 
 
 	//@Test(priority = 6)
-	//@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
+	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
 	public static void User_Applicable_Travel_Modes() throws Exception {
 		Applicant_Data_Gathering.FilesOpenBeforeClass();
 		
@@ -1371,28 +1367,35 @@ public class Applicant_Data_Gathering {
 					String Mode=travelModes.split(",")[a];
 
 					int row=9+a;
-					Application_User_Details.createRow(row);
-					Application_User_Details.getRow(row).createCell(0).setCellValue(Mode);
 
-					SettlementApplication_User_Data.createRow(row);
-					SettlementApplication_User_Data.getRow(row).createCell(0).setCellValue(Mode);					
+					try {	Application_User_Details.getRow(row).createCell(0).setCellValue(Mode);	}
+					catch (Exception e) {
+						Application_User_Details.createRow(row);
+						Application_User_Details.getRow(row).createCell(0).setCellValue(Mode);
+					}
+					try {	SettlementApplication_User_Data.getRow(row).createCell(0).setCellValue(Mode);	}
+					catch (Exception e1) {
+						SettlementApplication_User_Data.createRow(row);
+						SettlementApplication_User_Data.getRow(row).createCell(0).setCellValue(Mode);					
+					}
+						
 				}
-				break;	
-
+				break;				
 			}
+				
 		}
 		ex.TravelApplicationFileWrite();
 		ex.TravelSettlementFileWrite();
 	}
 
-	//@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)
+	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)
 	public static void User_Applicable_Travel_Expences() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 
 
 		String UserGrade=SettlementApplication_User_Data.getRow(4).getCell(2).getStringCellValue();
 		String UserDesignation=SettlementApplication_User_Data.getRow(4).getCell(6).getStringCellValue();
-
+		List<String> TotalApplicableTravelExpenses = new ArrayList<String>();
 
 		ds.idClick("ctl00_LinkButton1");
 
@@ -1428,6 +1431,8 @@ public class Applicant_Data_Gathering {
 			}
 			ex.TravelSettlementFileWrite();
 		}
+		
+		
 
 		for(int i=1;i<=totalRecords;i++) {
 
@@ -1468,16 +1473,8 @@ public class Applicant_Data_Gathering {
 							boolean GradeSelected=ds.xSelected("//table[@id='"+Table+"']//tbody/tr["+grades+"]/td[1]/input");
 
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
 								break;
@@ -1494,16 +1491,8 @@ public class Applicant_Data_Gathering {
 							boolean GradeSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[1]/input");
 
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
 								break;
@@ -1524,16 +1513,8 @@ public class Applicant_Data_Gathering {
 							boolean GradeSelected=ds.xSelected("//table[@id='Table6']//tr["+grades+"]/td[1]/input");
 
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 
 							}
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
@@ -1551,16 +1532,8 @@ public class Applicant_Data_Gathering {
 							boolean GradeSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[1]/input");
 
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
 							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
 								break;
@@ -1598,16 +1571,8 @@ public class Applicant_Data_Gathering {
 							boolean DesignationSelected=ds.xSelected("//table[@id='"+Table+"']//tr["+Designation+"]/td[1]/input");
 
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
 								break;
@@ -1624,16 +1589,8 @@ public class Applicant_Data_Gathering {
 							boolean DesignationSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[1]/input");
 
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
 								break;
@@ -1653,16 +1610,8 @@ public class Applicant_Data_Gathering {
 						boolean DesignationSelected=ds.xSelected("//table[@id='Table4']//tr["+Designation+"]/td[1]/input");
 
 						if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-							try {
-								SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-								ExpenseFillingRow++;
-								break;
-							} catch (Exception e) {
-								SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-								SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-								ExpenseFillingRow++;
-								break;
-							}
+							TotalApplicableTravelExpenses.add(ExpenseName);
+							break;
 						}
 						if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
 							break;
@@ -1678,16 +1627,8 @@ public class Applicant_Data_Gathering {
 							boolean DesignationSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[1]/input");
 
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-								try {
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								} catch (Exception e) {
-									SettlementApplication_User_Data.createRow(ExpenseFillingRow);
-									SettlementApplication_User_Data.getRow(ExpenseFillingRow).createCell(1).setCellValue(ExpenseName);
-									ExpenseFillingRow++;
-									break;
-								}
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
 								break;
@@ -1699,11 +1640,24 @@ public class Applicant_Data_Gathering {
 			}
 			ds.xClick("//img[@title='Close']");
 			ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
-
+ 
 		}
-		ex.TravelSettlementFileWrite();
-
-
+		
+		for(int b = 0; b<TotalApplicableTravelExpenses.size();b++) {
+			try {
+				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));				
+			} catch (Exception e) {
+				SettlementApplication_User_Data.createRow(ExpenseFillingRow+b);
+				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));
+				
+			}
+			ex.TravelSettlementFileWrite();
+		}
+		
+		
 	}
+	
+	
+	
 
 }

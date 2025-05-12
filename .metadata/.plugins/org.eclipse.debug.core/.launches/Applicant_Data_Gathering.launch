@@ -5,7 +5,7 @@
     <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="Travel_Module_New_Version"/>
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.m2e.launchconfig.sourcepathProvider"/>
     <mapAttribute key="org.testng.eclipse.ALL_CLASS_METHODS">
-        <mapEntry key="Admin_Side.Applicant_Data_Gathering" value="adminSettingsNewChange;User_Applicable_Travel_Expences;Travel_Admin_Login;collectingExpenseTypeMasterData;Travel_Applicant_User_Details_Gathering;FilesOpenBeforeClass;FilesClosingAfterClass;travelModeMasterDataCollection;Travel_Expense_Type_Master_Creation;travelAdminSettingsCollection;travelModesDesignationWise;travelModeMasterCreation;User_Applicable_Travel_Modes"/>
+        <mapEntry key="Admin_Side.Applicant_Data_Gathering" value="User_Applicable_Travel_Expences;FilesOpenBeforeClass;FilesClosingAfterClass;collectingExpenseTypeMasterData;User_Applicable_Travel_Modes;travelAdminSettingsCollection;travelModeMasterDataCollection;Travel_Applicant_User_Details_Gathering;Travel_Admin_Login;travelModesDesignationWise"/>
     </mapAttribute>
     <listAttribute key="org.testng.eclipse.CLASS_TEST_LIST">
         <listEntry value="Admin_Side.Applicant_Data_Gathering"/>

@@ -1,25 +1,16 @@
 package Admin_Side;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.Dates_City_Details_adding_in_Settlement_Application;
-import CommonClasses.TravelExcelFIleHandler;
 import CommonClasses.Travel_Application_Data;
 import CommonClasses.Travel_Settlement_Application_Data;
 import CommonClasses.Travel_User_Details;
@@ -33,7 +24,7 @@ public class Admin_Travel_Application_Creation {
 	public static List<String> totalExistingTravelRecordsID= new ArrayList<>();
 	static DriverSetup ds = new DriverSetup();
 
-	
+
 
 	@Test(priority = 1)
 	public static void Admin_Applicant_Login() throws Exception {
@@ -111,39 +102,56 @@ public class Admin_Travel_Application_Creation {
 		Assert.assertTrue(true);
 		Thread.sleep(15000);
 
-		String ReportingMangerName = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder3_ddlEmployeeSupervisor");
-		String Band = ds.idGetText("ctl00_ContentPlaceHolder3_lblbandname");
-		String BranchName = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder3_ddlBranch");
-		String Designation = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder3_ddlDesig");
-		String Department = ds.idGetText("ctl00_ContentPlaceHolder3_lbldepartment");
-		String Grade = ds.idGetText("ctl00_ContentPlaceHolder3_lblGradeName");
-		String EmpType = ds.idGetText("ctl00_ContentPlaceHolder3_lblTypeName");
-		String BussSegment = ds.idGetText("ctl00_ContentPlaceHolder3_lblSegmentName");
-		String VerticalName = ds.idGetText("ctl00_ContentPlaceHolder3_lblVerticalName");
-		String SubVerticalName = ds.idGetText("ctl00_ContentPlaceHolder3_ccc");
-		String Category = ds.idGetText("ctl00_ContentPlaceHolder3_lblCatName");
-		String SubBranch = ds.idGetText("ctl00_ContentPlaceHolder3_lblSubBranchName");
-		String Phone = ds.idGetText("ctl00_ContentPlaceHolder3_lblephone");
-		String Mobile = ds.idGetText("ctl00_ContentPlaceHolder3_lblemobile");
-		String Email = ds.idGetText("ctl00_ContentPlaceHolder3_lbleemail");
+		String ReportingMangerNameID = "ctl00_ContentPlaceHolder3_ddlEmployeeSupervisor",
+				BandID = "ctl00_ContentPlaceHolder3_lblbandname",
+				BranchNameID = "ctl00_ContentPlaceHolder3_ddlBranch",
+				DesignationID = "ctl00_ContentPlaceHolder3_ddlDesig",
+				DepartmentID = "ctl00_ContentPlaceHolder3_lbldepartment",
+				GradeID = "ctl00_ContentPlaceHolder3_lblGradeName",
+				EmpTypeID = "ctl00_ContentPlaceHolder3_lblTypeName",
+				BussSegmentID = "ctl00_ContentPlaceHolder3_lblSegmentName",
+				VerticalNameID = "ctl00_ContentPlaceHolder3_lblVerticalName",
+				SubVerticalNameID = "ctl00_ContentPlaceHolder3_ccc",
+				CategoryID = "ctl00_ContentPlaceHolder3_lblCatName",
+				SubBranchID = "ctl00_ContentPlaceHolder3_lblSubBranchName",
+				PhoneID = "ctl00_ContentPlaceHolder3_lblephone",
+				MobileID = "ctl00_ContentPlaceHolder3_lblemobile",
+				EmailID = "ctl00_ContentPlaceHolder3_lbleemail";
+
+
+		String ReportingMangerName = ds.idGetSelectedDropdownValue(ReportingMangerNameID),
+				Band = ds.idGetText(BandID),
+				BranchName = ds.idGetSelectedDropdownValue(BranchNameID),
+				Designation = ds.idGetSelectedDropdownValue(DesignationID),
+				Department = ds.idGetText(DepartmentID),
+				Grade = ds.idGetText(GradeID),
+				EmpType = ds.idGetText(EmpTypeID),
+				BussSegment = ds.idGetText(BussSegmentID),
+				VerticalName = ds.idGetText(VerticalNameID),
+				SubVerticalName = ds.idGetText(SubVerticalNameID),
+				Category = ds.idGetText(CategoryID),
+				SubBranch = ds.idGetText(SubBranchID),
+				Phone = ds.idGetText(PhoneID),
+				Mobile = ds.idGetText(MobileID),
+				Email = ds.idGetText(EmailID);
 
 
 		// Expected User Profile Data	
-		String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager();
-		String Exp_Band = Travel_User_Details.get_Applicant_Band();
-		String Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_();
-		String Exp_Designation = Travel_User_Details.get_Applicant_Designation();
-		String Exp_Department = Travel_User_Details.get_Applicant_Department();
-		String Exp_Grade = Travel_User_Details.get_Applicant_Grade();
-		String Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type();
-		String Exp_Category = Travel_User_Details.get_Applicant_Category();
-		String Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch();
-		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
-		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
-		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name();
-		String Exp_Phone = Travel_User_Details.get_Applicant_Work_Phone_No();
-		String Exp_Mobile = Travel_User_Details.get_Applicant_Mobile_Number();
-		String Exp_Email = Travel_User_Details.get_Applicant_Email();
+		String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager(),
+				Exp_Band = Travel_User_Details.get_Applicant_Band(),
+				Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_(),
+				Exp_Designation = Travel_User_Details.get_Applicant_Designation(),
+				Exp_Department = Travel_User_Details.get_Applicant_Department(),
+				Exp_Grade = Travel_User_Details.get_Applicant_Grade(),
+				Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type(),
+				Exp_Category = Travel_User_Details.get_Applicant_Category(),
+				Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch(),
+				Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment(),
+				Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name(),
+				Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name(),
+				Exp_Phone = Travel_User_Details.get_Applicant_Work_Phone_No(),
+				Exp_Mobile = Travel_User_Details.get_Applicant_Mobile_Number(),
+				Exp_Email = Travel_User_Details.get_Applicant_Email();
 
 		////////User Data Comparison
 		String Issues ="";
@@ -151,152 +159,137 @@ public class Admin_Travel_Application_Creation {
 		boolean pic =false;
 
 		// ReportingMangerName Validation
-		if((Exp_ReportingMangerName.contains(ReportingMangerName)||(ReportingMangerName.contains(Exp_ReportingMangerName))) && ! ReportingMangerName.isEmpty() || ( Exp_ReportingMangerName.startsWith("--") && ReportingMangerName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_ddlEmployeeSupervisor");
+		if((Exp_ReportingMangerName.contains(ReportingMangerName)||(ReportingMangerName.contains(Exp_ReportingMangerName))) && ! ReportingMangerName.isEmpty() || (Exp_ReportingMangerName.startsWith("--") && ReportingMangerName.isEmpty()) ) {
+			ds.makeGreen("id", ReportingMangerNameID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_ddlEmployeeSupervisor");
-			System.out.println("Expected ReportingMangerName: "+Exp_ReportingMangerName+" Actual ReportingMangerName: "+ReportingMangerName);
+			ds.makeRed("id", ReportingMangerNameID );
 			Issues=Issues+("\n Expected ReportingMangerName: "+Exp_ReportingMangerName+" Actual ReportingMangerName: "+ReportingMangerName);
 		}
 
 		// Band Validation
 		if( (Band.equalsIgnoreCase(Exp_Band)&& !Band .isEmpty()) || ( Exp_Band.startsWith("--") && Band .isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblbandname");
+			ds.makeGreen("id", BandID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblbandname");
-			System.out.println("Expected Band: "+Exp_Band+" Actual Band: "+Band);
+			ds.makeRed("id", BandID );
 			Issues=Issues+("\n Expected Band: "+Exp_Band+" Actual Band: "+Band);
 		}
 
 		// BranchName Validation
 		if( (BranchName.equalsIgnoreCase(Exp_BranchName)&& !BranchName .isEmpty()) || ( Exp_BranchName.startsWith("--") && BranchName .isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_ddlBranch");
+			ds.makeGreen("id", BranchNameID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_ddlBranch");
-			System.out.println("Expected BranchName: "+Exp_BranchName+" Actual BranchName: "+BranchName);
+			ds.makeRed("id", BranchNameID );
 			Issues=Issues+("\n Expected BranchName: "+Exp_BranchName+" Actual BranchName: "+BranchName);
 		}
 
 		// Designation Validation
 		if( (Designation.equalsIgnoreCase(Exp_Designation)&& ! Designation.isEmpty()) || ( Exp_Designation.startsWith("--") && Designation.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_ddlDesig");
+			ds.makeGreen("id", DesignationID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_ddlDesig");
-			System.out.println("Expected Designation: "+Exp_Designation+" Actual Designation: "+Designation);
+			ds.makeRed("id", DesignationID );
 			Issues=Issues+("\n Expected Designation: "+Exp_Designation+" Actual Designation: "+Designation);
 		}
 
 		// Department Validation
 		if( (Department.equalsIgnoreCase(Exp_Department)&& ! Department.isEmpty()) || ( Exp_Department.startsWith("--") && Department.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lbldepartment");
+			ds.makeGreen("id", DepartmentID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lbldepartment");
-			System.out.println("Expected Department: "+Exp_Department+" Actual Department: "+Department);
+			ds.makeRed("id", DepartmentID );
 			Issues=Issues+("\n Expected Department: "+Exp_Department+" Actual Department: "+Department);
 		}
 
 		// Grade Validation
 		if( (Grade.equalsIgnoreCase(Exp_Grade)&& ! Grade.isEmpty()) || ( Exp_Grade.startsWith("--") && Grade.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblGradeName");
+			ds.makeGreen("id", GradeID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblGradeName");
-			System.out.println("Expected Grade: "+Exp_Grade+" Actual Grade: "+Grade);
+			ds.makeRed("id", GradeID );
 			Issues=Issues+("\n Expected Grade: "+Exp_Grade+" Actual Grade: "+Grade);
 		}
 
 		// EmpType Validation
 		if( (EmpType.equalsIgnoreCase(Exp_EmpType)&& ! EmpType.isEmpty()) || ( Exp_EmpType.startsWith("--") && EmpType.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblTypeName");
+			ds.makeGreen("id", EmpTypeID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblTypeName");
-			System.out.println("Expected EmpType: "+Exp_EmpType+" Actual EmpType: "+EmpType);
+			ds.makeRed("id", EmpTypeID );
 			Issues=Issues+("\n Expected EmpType: "+Exp_EmpType+" Actual EmpType: "+EmpType);
 		}
 
 		// BussSegment Validation
 		if( (BussSegment.equalsIgnoreCase(Exp_BussSegment)&& ! BussSegment.isEmpty()) || ( Exp_BussSegment.startsWith("--") && BussSegment.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblSegmentName");
+			ds.makeGreen("id", BussSegmentID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblSegmentName");
-			System.out.println("Expected BussSegment: "+Exp_BussSegment+" Actual BussSegment: "+BussSegment);
+			ds.makeRed("id", BussSegmentID );
 			Issues=Issues+("\n Expected BussSegment: "+Exp_BussSegment+" Actual BussSegment: "+BussSegment);
 		}
 
 		// VerticalName Validation
 		if( (VerticalName.equalsIgnoreCase(Exp_VerticalName)&& ! VerticalName.isEmpty()) || ( Exp_VerticalName.startsWith("--") && VerticalName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblVerticalName");
+			ds.makeGreen("id", VerticalNameID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblVerticalName");
-			System.out.println("Expected VerticalName: "+Exp_VerticalName+" Actual VerticalName: "+VerticalName);
+			ds.makeRed("id", VerticalNameID );
 			Issues=Issues+("\n Expected VerticalName: "+Exp_VerticalName+" Actual VerticalName: "+VerticalName);
 		}
 
 		// SubVerticalName Validation
 		if( (SubVerticalName.equalsIgnoreCase(Exp_SubVerticalName)&& ! SubVerticalName.isEmpty()) || ( Exp_SubVerticalName.startsWith("--") && SubVerticalName.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_ccc");
+			ds.makeGreen("id", SubVerticalNameID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_ccc");
-			System.out.println("Expected SubVerticalName: "+Exp_SubVerticalName+" Actual SubVerticalName: "+SubVerticalName);
+			ds.makeRed("id", SubVerticalNameID );
 			Issues=Issues+("\n Expected SubVerticalName: "+Exp_SubVerticalName+" Actual SubVerticalName: "+SubVerticalName);
 		}
 
 		// Category Validation
 		if( (Category.equalsIgnoreCase(Exp_Category)&& ! Category.isEmpty()) || ( Exp_Category.startsWith("--") && Category.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblCatName");
+			ds.makeGreen("id", CategoryID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblCatName");
-			System.out.println("Expected Category: "+Exp_Category+" Actual Category: "+Category);
+			ds.makeRed("id", CategoryID );
 			Issues=Issues+("\n Expected Category: "+Exp_Category+" Actual Category: "+Category);
 		}
 
 		// SubBranch Validation
 		if( (SubBranch.equalsIgnoreCase(Exp_SubBranch)&& ! SubBranch.isEmpty()) ||(Exp_SubBranch.startsWith("--") && SubBranch.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblSubBranchName");
+			ds.makeGreen("id", SubBranchID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblSubBranchName");
-			System.out.println("Expected SubBranch: "+Exp_SubBranch+" Actual SubBranch: "+SubBranch);
+			ds.makeRed("id", SubBranchID );
 			Issues=Issues+("\n Expected SubBranch: "+Exp_SubBranch+" Actual SubBranch: "+SubBranch);
 		}
 
 		// Phone Validation
 		if( (Phone.equalsIgnoreCase(Exp_Phone) && ! Phone.isEmpty()) || ( Exp_Phone.startsWith("--") && Phone.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblephone");
+			ds.makeGreen("id", PhoneID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblephone");
-			System.out.println("Expected Phone: "+Exp_Phone+" Actual Phone: "+Phone);
+			ds.makeRed("id", PhoneID );
 			Issues=Issues+("\n Expected Phone: "+Exp_Phone+" Actual Phone: "+Phone);
 		}
 
 		// Mobile Validation
 		if( (Mobile.equalsIgnoreCase(Exp_Mobile) && ! Mobile.isEmpty()) || ( Exp_Mobile.startsWith("--") && Mobile.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lblemobile");
+			ds.makeGreen("id", MobileID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lblemobile");
-			System.out.println("Expected Mobile: "+Exp_Mobile+" Actual Mobile: "+Mobile);
+			ds.makeRed("id", MobileID );
 			Issues=Issues+("\n Expected Mobile: "+Exp_Mobile+" Actual Mobile: "+Mobile);
 		}
 
 		// Email Validation
 		if( (Email.equalsIgnoreCase(Exp_Email) && ! Email.isEmpty()) || ( Exp_Email.startsWith("--") && Email.isEmpty()) ) {
-			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_lbleemail");
+			ds.makeGreen("id", EmailID );
 		}else {
 			pic=true;
-			ds.makeRed("id", "ctl00_ContentPlaceHolder3_lbleemail");
-			System.out.println("Expected Email: "+Exp_Email+" Actual Email: "+Email);
+			ds.makeRed("id", EmailID );
 			Issues=Issues+("\n Expected Email: "+Exp_Email+" Actual Email: "+Email);
 		}
 
@@ -312,7 +305,6 @@ public class Admin_Travel_Application_Creation {
 	public static void Admin_Travel_Details_Creation_and_Validation() throws Exception {
 
 		ds.ImpWait(4);
-
 		try {
 			boolean addVisible=ds.idDisplayed("ctl00_ContentPlaceHolder3_btn_head_add");
 			boolean empVisible=ds.idDisplayed("ctl00_ContentPlaceHolder3_ddlEmp");
@@ -392,7 +384,7 @@ public class Admin_Travel_Application_Creation {
 
 
 		int Total_Travel_Records=Travel_Application_Data.get_Total_Travel_Application_Records();
-		
+
 
 		String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//tr";
 
@@ -682,7 +674,7 @@ public class Admin_Travel_Application_Creation {
 
 	@Test(priority = 4,dependsOnMethods = "Admin_Travel_Details_Creation_and_Validation")
 	public static void Admin_Booking_Details_Creation() throws Exception {
-			ds.ImpWait(4);
+		ds.ImpWait(4);
 
 		int Booking_Details_Column = 0;
 		//boolean Booking_Details_Visible= false;
@@ -704,27 +696,20 @@ public class Admin_Travel_Application_Creation {
 
 		int Total_Booking_Details=Travel_Application_Data.get_Total_Travel_Booking_Records();
 
-		
+
 		int Mode_Column=0;
 		int Description_Column=0;
 		int Add_Column=0;
-		int HelpDesk_Amount_Column=0;
-		int Self_Book_Column=0;
-		int Upload_File_Column=0;
-		int Status_Column=0;
-		int Booked_by_Column=0;
-		int Booking_Date_Column=0;
 
 		int activeRow=1; // Do Not Change The Value
 
 		for(int i=1; i<=Total_Booking_Details;i++) {
 
 			activeRow=activeRow+1;
- 
+
 			int TravelRecordFor=Travel_Application_Data.get_Travel_Booking_SNo_Map(i);
 			RecordsWiseBookingDetailsAdded[TravelRecordFor-1] = RecordsWiseBookingDetailsAdded[TravelRecordFor-1]+1;
 
-			int Current_Booking_record=RecordsWiseBookingDetailsAdded[TravelRecordFor-1];
 
 			ds.xClick("//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail']//tr["+(1+TravelRecordFor)+"]/td["+Booking_Details_Column+"]/div");
 			String BaseXpath= "//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']";
@@ -751,8 +736,8 @@ public class Admin_Travel_Application_Creation {
 			String Mode = Travel_Application_Data.get_Travel_Booking_Mode(i);
 			String Outer_Description = Travel_Application_Data.get_Travel_Booking_Outer_Description(i);			
 			boolean BookingAdd=Travel_Application_Data.get_Travel_Booking_Availability(i);
-			
-			
+
+
 
 			ds.xDropDownSelect(BaseXpath+"//tr["+activeRow+"]/td["+Mode_Column+"]//td[1]/select", Mode);
 
@@ -984,7 +969,7 @@ public class Admin_Travel_Application_Creation {
 		ds.xClick("//td[normalize-space()='Advance Details']");
 
 		int total_advance_details = Travel_Application_Data.get_Total_Travel_Advance_Records();
-		
+
 		int Expenses_Type_Column = 0;
 		int Amount_Column = 0;
 		int Description_Column = 0;
@@ -1042,8 +1027,6 @@ public class Admin_Travel_Application_Creation {
 
 	@Test(priority = 6, dependsOnMethods = "Admin_Travel_Details_Creation_and_Validation")
 	public static void Admin_Saving_Travel_Application() throws Exception {
-
-
 		ds.ImpWait(6);
 
 		ds.idClick("ctl00_ContentPlaceHolder3_btn_Add");
@@ -1051,8 +1034,6 @@ public class Admin_Travel_Application_Creation {
 		ds.xClick("//button[normalize-space()='OK']");
 
 		List<String> NewtotalExistingTravelRecordsID= new ArrayList<>();
-
-
 		int totalExistingTravelRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
 
 		for(int a=1;a<=totalExistingTravelRecords;a++) {
@@ -1076,7 +1057,6 @@ public class Admin_Travel_Application_Creation {
 
 		Travel_Application_Data.put_Travel_Application_ID(TravelApplicationID);
 		Travel_Settlement_Application_Data.put_Travel_Application_ID(TravelApplicationID);
-		
 		Dates_City_Details_adding_in_Settlement_Application.Dates_City_Details_adding_in_Settlement_Application_File();
 
 	}

@@ -581,9 +581,24 @@ public class Admin_Travel_Application_Approval {
 
 	@Test(priority = 4,dependsOnMethods = "Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection")
 	public static void Admin_Travel_App_Approval_Advance_Details_Validation() throws Exception {
-		ds.ImpWait(4);
-
+		ds.ImpWait(5);
+		
 		ds.xClick("//td[normalize-space()='Advance Details']");
+		int Expenses_Type_Cell=0,Amount_Cell=0,Description_Cell=0;
+		int totalHeaders = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//th");
+		
+		for(int a =1; a<= totalHeaders;a++) {
+			String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//th["+a+"]");
+			if(HeaderName.contains("Expenses Type")) {
+				Expenses_Type_Cell = a;
+			}
+			if(HeaderName.contains("Amount")) {
+				Amount_Cell = a;
+			}
+			if(HeaderName.contains("Description")) {
+				Description_Cell = a;
+			}			
+		}
 
 		String baseXpath="//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr[@class='middle_table']";
 
@@ -591,36 +606,40 @@ public class Admin_Travel_Application_Approval {
 
 		for(int i=1;i<=totalAdvanceDetails;i++) {
 
-			String ActualExpenseName = ds.XpGetText(baseXpath+"/td[2]//span");
-			double ActualExpenseAmount =Double.valueOf(ds.XpGetText(baseXpath+"/td[3]//span"));
-			String ActualExpenseDescription = ds.XpGetText(baseXpath+"/td[4]//span");
+			String ActualExpenseName = ds.XpGetText(baseXpath+"/td["+Expenses_Type_Cell+"]//span");
+			double ActualExpenseAmount =Double.valueOf(ds.XpGetText(baseXpath+"/td["+Amount_Cell+"]//span"));
+			String ActualExpenseDescription = ds.XpGetText(baseXpath+"/td["+Description_Cell+"]//span");
 
 			int totalAdvanceRecordsInExcel= Travel_Application_Data.get_Total_Travel_Advance_Records();
 
 			for(int a=1;a<=totalAdvanceRecordsInExcel;a++) {
 				boolean pic =false;
+				String Issue = "";
 				String ExpectedExpenseName = Travel_Application_Data.get_Travel_Advance_Type(a);
 				if(ActualExpenseName.equalsIgnoreCase(ExpectedExpenseName)) {
-					ds.makeGreen("x", baseXpath+"/td[2]//span");
+					ds.makeGreen("x", baseXpath+"/td["+Expenses_Type_Cell+"]//span");
 
 					double ExpectedExpenseAmount = Travel_Application_Data.get_Travel_Advance_Amount(a);
 					String ExpectedExpenseDescription = Travel_Application_Data.get_Travel_Advance_Description(a);
 
 					if(ExpectedExpenseAmount==(ActualExpenseAmount)) {
-						ds.makeGreen("x", baseXpath+"/td[3]//span");
+						ds.makeGreen("x", baseXpath+"/td["+Amount_Cell+"]//span");
 					}else{
-						ds.makeRed("x", baseXpath+"/td[3]//span");
+						ds.makeRed("x", baseXpath+"/td["+Amount_Cell+"]//span");
 						pic=true;
+						Issue=Issue+"\n "+("ExpenseAmount Details Showing Wrong, Expected: "+ExpectedExpenseAmount+" Actual: "+ActualExpenseAmount);
 					}
 					if(ActualExpenseDescription.equalsIgnoreCase(ExpectedExpenseDescription)) {
-						ds.makeGreen("x", baseXpath+"/td[4]//span");
+						ds.makeGreen("x", baseXpath+"/td["+Description_Cell+"]//span");
 					}else{
-						ds.makeRed("x", baseXpath+"/td[4]//span");
+						ds.makeRed("x", baseXpath+"/td["+Description_Cell+"]//span");
 						pic=true;
+						Issue=Issue+"\n "+("ExpenseDescription Details Showing Wrong, Expected: "+ExpectedExpenseDescription+" Actual: "+ActualExpenseDescription);
+						
 					}
 
 					if(pic==true) {
-						ds.TakeScreenshotOnImage("Expense details was showing Wrong","",FolderName);
+						ds.TakeScreenshotOnImage("Expense details was showing Wrong",Issue,FolderName);
 					}
 
 					break;

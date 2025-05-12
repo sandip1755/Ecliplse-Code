@@ -4,52 +4,20 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.Booking_Details_Creation_and_Validation;
-import CommonClasses.TravelExcelFIleHandler;
 import CommonClasses.Travel_Application_Data;
 import CommonClasses.Travel_User_Details;
 
 public class ESS_Travel_Application_Approval {
 
-	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
 	static DriverSetup ds = new DriverSetup();
 
 	static String FolderName ="ESS_Travel_Appli_Approval";
 	public static int ApproverLevel=1;
-
-	@BeforeClass
-	public static void FilesOpenBeforeClass() throws Exception {
-		ex.TravelAdminFileOpen();
-		ex.TravelAdvanceFileOpen();
-		ex.TravelApplicationFileOpen();
-		ex.TravelHelpDeskFileOpen();
-		ex.TravelSettlementFileOpen();
-	}	
-
-	@AfterClass
-	public static void FilesClosingAfterClass() throws Exception {
-		ex.TravelAdminFileWrite();
-		ex.TravelAdvanceFileWrite();
-		ex.TravelApplicationFileWrite();
-		ex.TravelHelpDeskFileWrite();
-		ex.TravelSettlementFileWrite();
-
-
-		ex.TravelAdminFileClose();
-		ex.TravelAdvanceFileClose();
-		ex.TravelApplicationFileClose();
-		ex.TravelHelpDeskFileClose();
-		ex.TravelSettlementFileClose();
-	}
-
 
 
 	@Test(priority = 1)
@@ -646,7 +614,6 @@ public class ESS_Travel_Application_Approval {
 			ds.xClick("//span[normalize-space()='X']");
 			Thread.sleep(250);
 		} catch (Exception e) {			}
-		ex.TravelApplicationFileWrite();
 	}
 
 

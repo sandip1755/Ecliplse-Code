@@ -25,9 +25,7 @@ public class AdminSide_Pre_Configuration {
 	@BeforeClass
 	public static void FilesOpenBeforeClass() throws Exception {
 		ex.TravelAdminFileOpen();
-		ex.TravelAdvanceFileOpen();
 		ex.TravelApplicationFileOpen();
-		ex.TravelHelpDeskFileOpen();
 		ex.TravelSettlementFileOpen();
 	}	
 
@@ -35,9 +33,7 @@ public class AdminSide_Pre_Configuration {
 	public static void FilesClosingAfterClass() throws Exception {
 
 		ex.TravelAdminFileClose();
-		ex.TravelAdvanceFileClose();
 		ex.TravelApplicationFileClose();
-		ex.TravelHelpDeskFileClose();
 		ex.TravelSettlementFileClose();
 	}
 

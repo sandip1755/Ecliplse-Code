@@ -42,10 +42,20 @@ public class Travel_Settlement_Application_Data {
 	
 	public static void put_Approved_Travel_Advance_Expense_Amount (double approverd_Advance_Amount) throws Exception {
 		SettlementApplication_User_Data.getRow(6).createCell(1).setCellValue(approverd_Advance_Amount);
-		ex.TravelAdminFileWrite();
+		ex.TravelSettlementFileWrite();
 		
 	}
 	
+	public static void put_Total_Travel_Settlement_Approvers_Count(int totalApprovers) throws Exception {
+		SettlementApplication_User_Data.getRow(7).createCell(4).setCellValue(totalApprovers);
+		ex.TravelSettlementFileWrite();
+	}
+
+	public static void put_Travel_Settlement_Approver_ID(int ApproverLevel,String ApproverID) throws Exception {
+		SettlementApplication_User_Data.getRow(8+ApproverLevel).createCell(4).setCellValue(ApproverID);
+		ex.TravelSettlementFileWrite();
+	}
+
 	
 	// Getting Application Details and Expense Details	
 	

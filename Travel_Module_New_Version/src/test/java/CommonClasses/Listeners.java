@@ -34,8 +34,6 @@ public class Listeners implements ITestListener {
 			ex.TravelAdminFileOpen();
 			ex.TravelApplicationFileOpen();
 			ex.TravelSettlementFileOpen();
-			ex.TravelHelpDeskFileOpen();
-			ex.TravelAdvanceFileOpen();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

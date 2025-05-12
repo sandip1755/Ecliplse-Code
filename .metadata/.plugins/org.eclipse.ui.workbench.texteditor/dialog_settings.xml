@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value=")"/>
+			<item value="("/>
+			<item value="ID  = "/>
+			<item value=","/>
+			<item value="s"/>
+			<item value=");"/>
+			<item value="ID "/>
+			<item value="&quot;;"/>
+			<item value="ID = "/>
 			<item value="(i);"/>
 			<item value="Travel_Application_Data.get_"/>
-			<item value=","/>
 			<item value="Travel_User_Details."/>
 			<item value="Travel_Application_Data.get_(i); "/>
-			<item value=");"/>
 			<item value="ID  "/>
-			<item value="&quot;;"/>
-			<item value="ID  = "/>
 			<item value="Travel_Application_Data.get"/>
-			<item value="//"/>
-			<item value="ID "/>
-			<item value="ID"/>
-			<item value="ID = "/>
-			<item value="else if "/>
 		</list>
 		<list key="findhistory">
-			<item value="_Cell).getStringCellValue();"/>
-			<item value="Travel_Application.getRow(row).getCell("/>
+			<item value="SettlementApplication_User_Data.getRow(Expense"/>
+			<item value="SettlementApplication_User_Data.createRow("/>
+			<item value="Expected_"/>
+			<item value="if(Exp_ExpenseType.equalsIgnoreCase(ExpenseType)) {"/>
+			<item value="&quot;)"/>
+			<item value="(&quot;"/>
+			<item value=")"/>
+			<item value="ds.idGetText("/>
+			<item value=" = "/>
 			<item value=";"/>
-			<item value="int "/>
-			<item value="boolean "/>
-			<item value="tad."/>
-			<item value="Approval"/>
-			<item value="Travel_Application.getRow(2+i).getCell("/>
-			<item value="Travel_Application.getRow(Excel_Row).getCell("/>
-			<item value="Cell_No).getStringCellValue();"/>
-			<item value="&quot;);"/>
-			<item value=" &quot;ctl00_"/>
 			<item value="String "/>
+			<item value="System.out.println"/>
+			<item value="&quot;);"/>
+			<item value="&quot;ctl00_ContentPlaceHolder3_"/>
 			<item value="&quot;"/>
-			<item value="ds.("/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

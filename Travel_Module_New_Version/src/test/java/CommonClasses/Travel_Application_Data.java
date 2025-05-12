@@ -241,9 +241,9 @@ public class Travel_Application_Data {
 		return Travel_Expenses_Type;
 	}
 
-	public static double get_Travel_Advance_Amount(int row) throws Exception {
-		double Travel_Expenses_Amount = 0;
-		Travel_Expenses_Amount = Travel_Application_Details.getRow(2 + row).getCell(18).getNumericCellValue(); // Column 13
+	public static int get_Travel_Advance_Amount(int row) throws Exception {
+		int Travel_Expenses_Amount = 0;
+		Travel_Expenses_Amount = (int)Travel_Application_Details.getRow(2 + row).getCell(18).getNumericCellValue(); // Column 13
 		return Travel_Expenses_Amount;
 	}
 

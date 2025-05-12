@@ -29,7 +29,6 @@ public class Admin_Travel_Advance_Approval {
 		ds.idClick("btnlogin");
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
-
 	}
 
 	@Test(priority = 1, dependsOnMethods = "Travel_Advance_User_Login")
@@ -622,10 +621,7 @@ public class Admin_Travel_Advance_Approval {
 		double Total_Aproved_Advanced_Amount =0;
 
 		ds.xClick("//td[normalize-space()='Advance Amount Details']");
-
 		int total_Travel_Advance_Records = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr")-2;
-
-
 		for(int i =1; i<=total_Travel_Advance_Records; i++) {
 
 			String AdvanceName= ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr["+(i+1)+"]/td[2]//span");

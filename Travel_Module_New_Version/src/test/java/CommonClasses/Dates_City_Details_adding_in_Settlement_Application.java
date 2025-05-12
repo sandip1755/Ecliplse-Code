@@ -26,7 +26,7 @@ public class Dates_City_Details_adding_in_Settlement_Application {
 
 		List<String> Citys= new ArrayList<String>();
 		List<String> Dates= new ArrayList<String>();
-
+ 
 		// City and dates extracting from the travel application excel file		
 		for(int a =1; a<=total_applications;a++) {
 			String city=Travel_Application.getRow(2+a).getCell(4).getStringCellValue();

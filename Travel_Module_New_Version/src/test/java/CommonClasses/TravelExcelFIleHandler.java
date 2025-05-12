@@ -14,9 +14,7 @@ public class TravelExcelFIleHandler {
 	private static String AdminFile=System.getProperty("user.dir")+("\\Travel_Files\\Excel_Files\\Travel_Admin_FIle.xlsx");
 	private static String ApplicationFile=System.getProperty("user.dir")+("\\Travel_Files\\Excel_Files\\Travel_Application_Approval_Data.xlsx");
 	private static String SettlementFile=System.getProperty("user.dir")+("\\Travel_Files\\Excel_Files\\Travel Settlement\\Travel_Settlemet_Application.xlsx");
-	private static String TravelAdvanceFile=System.getProperty("user.dir")+("\\Travel_Files\\Excel_Files\\Travel_Advance\\Travel_Advance.xlsx");
-	private static String TravelHelpDeskFile=System.getProperty("user.dir")+("\\Travel_Files\\Excel_Files\\Travel_Help_Desk\\Travel_Help_Desk.xlsx");
-
+	
 
 
 
@@ -147,90 +145,7 @@ public class TravelExcelFIleHandler {
 
 
 
-	////////////////////Travel Advance File Excel Configuration
-
-
-	private static Workbook TravelAdvanceWorkBook;
-
-
-	@BeforeMethod
-	public void TravelAdvanceFileOpen() throws Exception {
-		FileInputStream fis = new FileInputStream(TravelAdvanceFile);
-		TravelAdvanceWorkBook = new XSSFWorkbook(fis);
-
-	}
-
-	public Sheet TravelAdvanceGetSheet(String SheetName) {
-		try {
-			if((TravelAdvanceWorkBook==null)) {
-				TravelAdvanceFileOpen();
-			}
-		} catch (Exception e) {		}
-		Sheet ApplicationSheet =TravelAdvanceWorkBook.getSheet(SheetName);
-		return ApplicationSheet;
-	}
-
-	public void TravelAdvanceFileWrite() throws Exception {
-		try {
-			if(!(TravelAdvanceWorkBook==null)) {
-				FileOutputStream fos= new FileOutputStream(TravelAdvanceFile);
-				TravelAdvanceWorkBook.write(fos);
-			}
-		} catch (Exception e) {		}
-		
-	}
-
-	@AfterMethod
-	public void TravelAdvanceFileClose() throws Exception {
-		if(!(TravelAdvanceWorkBook==null)) {
-			TravelAdvanceWorkBook.close();
-		}
-	}
-
-
-
-	////////////////////Travel Help Desk File Excel Configuration
-
-
-	private static Workbook TravelHelpDeskWorkBook;
-
-
-
-	public void TravelHelpDeskFileOpen() throws Exception {
-		FileInputStream fis = new FileInputStream(TravelHelpDeskFile);
-		TravelHelpDeskWorkBook = new XSSFWorkbook(fis);
-	}
-
-	public Sheet TravelHelpDeskGetSheet(String SheetName) {
-		try {
-			if((TravelHelpDeskWorkBook==null)) {
-				TravelHelpDeskFileOpen();
-			}
-		} catch (Exception e) {		}
-		Sheet ApplicationSheet =TravelHelpDeskWorkBook.getSheet(SheetName);
-		return ApplicationSheet;
-
-	}
-
-	public void TravelHelpDeskFileWrite() throws Exception {
-		try {
-			if(!(TravelHelpDeskWorkBook==null)) {
-				FileOutputStream fos= new FileOutputStream(TravelHelpDeskFile);
-				TravelHelpDeskWorkBook.write(fos);
-			}
-		} catch (Exception e) {		}
-		
-		
-	}
-
-	@AfterMethod
-	public void TravelHelpDeskFileClose() throws Exception {
-		if(!(TravelHelpDeskWorkBook==null)) {
-			TravelHelpDeskWorkBook.close();
-		}
-	}
-
-
+	
 
 
 
