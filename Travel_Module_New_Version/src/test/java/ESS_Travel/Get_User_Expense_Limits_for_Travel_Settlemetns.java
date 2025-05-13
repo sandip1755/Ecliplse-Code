@@ -80,16 +80,12 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 			AmountCell=4;
 
 			for(int k=1; k<=lastRow;k++) {
-				String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue(); 
-				if(expenseName.equalsIgnoreCase(ExpenseName)) { // comparing the expense name
-					String Designation= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
-					if(Designation.equalsIgnoreCase(ApplicantDesignation)) {
-						boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
-						if(ExpenseStatus) {
-							MaxAmountLimit=expenseDetails.getRow(k).getCell(AmountCell).getNumericCellValue();
-							break;								
-						}
-					}
+				String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+				String Designation= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+				boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+				if(expenseName.equalsIgnoreCase(ExpenseName) && Designation.equalsIgnoreCase(ApplicantDesignation) &&  ExpenseStatus ==true) {				
+					MaxAmountLimit=expenseDetails.getRow(k).getCell(AmountCell).getNumericCellValue();
+					break;								
 				}
 			}
 			break;

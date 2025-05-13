@@ -5,7 +5,7 @@
     <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="Travel_Module_New_Version"/>
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.m2e.launchconfig.sourcepathProvider"/>
     <mapAttribute key="org.testng.eclipse.ALL_CLASS_METHODS">
-        <mapEntry key="ESS_Travel.ESS_Travel_Application_Creation" value="Existing_Tavel_Tickets_Storing;ESS_Applicant_LogOut;Admin_side_Travel_Records_Validation;ESS_Advance_Agenda_Details_Creation;ESS_Applicant_Login;Admin_Login;ESS_Booking_Details_Creation;Admin_side_User_Details_Validation;Admin_side_Travel_Advance_Agenda_Details_Validation;ESS_Applicant_Profile_Data_Validation;Admin_Travel_Application_Navigation;Admin_side_Travel_Booking_Records_Validation;ESS_Travel_Details_Creation;Admin_Travel_Application_Finding;ESS_Saving_Travel_Application;main;Admin_Logout"/>
+        <mapEntry key="ESS_Travel.ESS_Travel_Application_Creation" value="Admin_side_Travel_Booking_Records_Validation;ESS_Travel_Details_Creation;Admin_Travel_Application_Finding;Admin_side_Travel_Advance_Agenda_Details_Validation;Admin_side_User_Details_Validation;Admin_Travel_Application_Navigation;ESS_Applicant_Profile_Data_Validation;ESS_Advance_Agenda_Details_Creation;Admin_Logout;ESS_Applicant_LogOut;ESS_Booking_Details_Creation;ESS_Applicant_Login;Admin_Login;Existing_Tavel_Tickets_Storing;Admin_side_Travel_Records_Validation;ESS_Saving_Travel_Application"/>
     </mapAttribute>
     <listAttribute key="org.testng.eclipse.CLASS_TEST_LIST">
         <listEntry value="ESS_Travel.ESS_Travel_Application_Creation"/>

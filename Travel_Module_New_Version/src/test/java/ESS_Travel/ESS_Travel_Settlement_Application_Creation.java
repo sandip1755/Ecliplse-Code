@@ -30,15 +30,12 @@ public class ESS_Travel_Settlement_Application_Creation {
 	static double Company_Paid_Amount = 0;
 	static List<Double> Limit_Amounts = new ArrayList<Double>();
 
-	
+
 	@Test(priority = 1)
 	public static void ESS_Travel_Settlement_Applicant_Login() throws Exception {
 		ds.ImpWait(4);
 
-//		Applicant_Data_Gathering.Travel_Admin_Login();
-//		//Applicant_Data_Gathering.collectingExpenseTypeMasterData();
-//		Applicant_Data_Gathering.User_Applicable_Travel_Expences();
-//		ds.AdminLogOut();	 
+		Applicant_Data_Gathering.User_Applicable_Travel_Expences();
 
 
 		String URL = Travel_Application_Data.get_Travel_Application_URL();
@@ -52,7 +49,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 			ds.ImpWait(1);
 			ds.idClick("ctl00_lbtnEss");
 		} catch (Exception e) { 
-			
+
 		}
 
 		// Closing the Change password pop up
@@ -283,82 +280,43 @@ public class ESS_Travel_Settlement_Application_Creation {
 		ds.ImpWait(5);
 
 		double Expected_Travel_Advance_Amount = Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
-		double Actual_Travel_Advance_Amount = Double
-				.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_Txt_Advance", "value"));
+		double Actual_Travel_Advance_Amount = Double.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_Txt_Advance", "value"));
+
+
 
 		if (Expected_Travel_Advance_Amount == Actual_Travel_Advance_Amount) {
 			ds.makeGreen("id", "ctl00_ContentPlaceHolder3_Txt_Advance");
 		} else {
 			ds.makeRed("id", "ctl00_ContentPlaceHolder3_Txt_Advance");
-			ds.TakeScreenshotOnImage("Travel Adcance Amount showing Wrong in Settlement Application",
-					"Expected_Travel_Advance_Amount: " + Expected_Travel_Advance_Amount
-					+ ", Actual_Travel_Advance_Amount: " + Actual_Travel_Advance_Amount,
+			ds.TakeScreenshotOnImage("Travel Adcance Amount showing Wrong in Settlement Application","Expected_Travel_Advance_Amount: " + Expected_Travel_Advance_Amount+ ", Actual_Travel_Advance_Amount: " + Actual_Travel_Advance_Amount,
 					FolderName);
 		}
 
+		List<String> ExpensesOptions = new ArrayList<String>();
+
+
+		
+
+
 
 		// Expense Page Side Columns mapping
-		int Expense_Type_Column = 0;
-		int City_Column = 0;
-		int Travel_Mode_Column = 0;
-		int For_Date_Column = 0;
-		int From_Time_Column = 0;
-		int To_Time_Column = 0;
-		int Duration_Column = 0;
-		int No_of_Days_Column = 0;
-		int Limit_Amount_Column = 0;
-		int Expense_KM_Column = 0;
-		int Expense_Amount_Column = 0;
-		int Diff_Amount_Column = 0;
-		int Self_Pay_Column = 0;
-		int Comments_Column = 0;
-		int Receipt_Missing_Column = 0;
-		int Guest_Name_Column = 0;
-		int Other_Employee_Column = 0;
-		int Upload_File_Column = 0;
-		int Add_Column = 0;
-		int Delete_Column = 0;
+		int Expense_Type_Column = 0,City_Column = 0,Travel_Mode_Column = 0,For_Date_Column = 0,From_Time_Column = 0,To_Time_Column = 0,Duration_Column = 0,No_of_Days_Column = 0,Limit_Amount_Column = 0,
+				Expense_KM_Column = 0,Expense_Amount_Column = 0,Diff_Amount_Column = 0,Self_Pay_Column = 0,Comments_Column = 0,Receipt_Missing_Column = 0,Guest_Name_Column = 0,Other_Employee_Column = 0,
+				Upload_File_Column = 0,Add_Column = 0,Delete_Column = 0;
 
 		// Expense Page Side Columns Visibility
-		boolean Expense_Type_Column_Visibile = false;
-		boolean City_Column_Visibile = false;
-		boolean Travel_Mode_Column_Visibile = false;
-		boolean For_Date_Column_Visibile = false;
-		boolean From_Time_Column_Visibile = false;
-		boolean To_Time_Column_Visibile = false;
-		boolean Duration_Column_Visibile = false;
-		boolean No_of_Days_Column_Visibile = false;
-		boolean Limit_Amount_Column_Visibile = false;
-		boolean Expense_KM_Column_Visibile = false;
-		boolean Expense_Amount_Column_Visibile = false;
-		boolean Diff_Amount_Column_Visibile = false;
-		boolean Self_Pay_Column_Visibile = false;
-		boolean Comments_Column_Visibile = false;
-		boolean Receipt_Missing_Column_Visibile = false;
-		boolean Guest_Name_Column_Visibile = false;
-		boolean Other_Employee_Column_Visibile = false;
-		boolean Add_Column_Visibile = false;
-		boolean Delete_Column_Visibile = false;
+		boolean Expense_Type_Column_Visibile = false,City_Column_Visibile = false,Travel_Mode_Column_Visibile = false,For_Date_Column_Visibile = false,From_Time_Column_Visibile = false,
+				To_Time_Column_Visibile = false,Duration_Column_Visibile = false,No_of_Days_Column_Visibile = false,Limit_Amount_Column_Visibile = false,Expense_KM_Column_Visibile = false,
+				Expense_Amount_Column_Visibile = false,Diff_Amount_Column_Visibile = false,Self_Pay_Column_Visibile = false,Comments_Column_Visibile = false,
+				Receipt_Missing_Column_Visibile = false,Guest_Name_Column_Visibile = false,Other_Employee_Column_Visibile = false,Add_Column_Visibile = false,Delete_Column_Visibile = false;
 
 		// Expense Page Side Columns Enabled
-		boolean Travel_Mode_Column_Enabled = false;
-		boolean For_Date_Column_Enabled = false;
-		boolean From_Time_Column_Enabled = false;
-		boolean To_Time_Column_Enabled = false;
-		boolean Duration_Column_Enabled = false;
-		boolean No_of_Days_Column_Enabled = false;
-		boolean Limit_Amount_Column_Enabled = false;
-		boolean Expense_KM_Column_Enabled = false;
-		boolean Expense_Amount_Column_Enabled = false;
-		boolean Diff_Amount_Column_Enabled = false;
-		boolean Self_Pay_Column_Enabled = false;
-		boolean Comments_Column_Enabled = false;
-		boolean Receipt_Missing_Column_Enabled = false;
-		boolean Guest_Name_Column_Enabled = false;
-		boolean Other_Employee_Column_Enabled = false;
-		boolean Upload_File_Column_Enabled = false;
-		boolean Add_Column_Enabled = false;
-		boolean Delete_Column_Enabled = false;
+		boolean Travel_Mode_Column_Enabled = false,For_Date_Column_Enabled = false,From_Time_Column_Enabled = false,To_Time_Column_Enabled = false,Duration_Column_Enabled = false,
+				No_of_Days_Column_Enabled = false,Limit_Amount_Column_Enabled = false,Expense_KM_Column_Enabled = false,Expense_Amount_Column_Enabled = false,Diff_Amount_Column_Enabled = false,
+				Self_Pay_Column_Enabled = false,Comments_Column_Enabled = false,Receipt_Missing_Column_Enabled = false,Guest_Name_Column_Enabled = false,Other_Employee_Column_Enabled = false,
+				Upload_File_Column_Enabled = false,Add_Column_Enabled = false,Delete_Column_Enabled = false;
+
+
 
 		int Total_Expenses_Table_Headers = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']//tr[1]/th");
 
@@ -366,114 +324,54 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 			String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']//tr[1]/th[" + i + "]");
 
-			// Storing the Details of Expense Type
-			if (HeaderName.contains("Expense Type")) {
-				Expense_Type_Column = i;
-				Expense_Type_Column_Visibile = true;
-			}
-			// Storing the Details of City
-			else if (HeaderName.contains("City")) {
-				City_Column = i;
-				City_Column_Visibile = true;
-			}
-			// Storing the Details of Travel Mode
-			else if (HeaderName.contains("Travel Mode")) {
-				Travel_Mode_Column = i;
-				Travel_Mode_Column_Visibile = true;
-			}
-			// Storing the Details of For Date
-			else if (HeaderName.contains("For Date")) {
-				For_Date_Column = i;
-				For_Date_Column_Visibile = true;
-			}
-			// Storing the Details of From Time
-			else if (HeaderName.contains("From Time")) {
-				From_Time_Column = i;
-				From_Time_Column_Visibile = true;
-			}
-			// Storing the Details of To Time
-			else if (HeaderName.contains("To Time")) {
-				To_Time_Column = i;
-				To_Time_Column_Visibile = true;
-			}
-			// Storing the Details of Duration
-			else if (HeaderName.contains("Duration")) {
-				Duration_Column = i;
-				Duration_Column_Visibile = true;
-			}
-			// Storing the Details of No of Days
-			else if (HeaderName.contains("No of Days")) {
-				No_of_Days_Column = i;
-				No_of_Days_Column_Visibile = true;
-			}
-			// Storing the Details of Limit Amount
-			else if (HeaderName.contains("Limit Amount")) {
-				Limit_Amount_Column = i;
-				Limit_Amount_Column_Visibile = true;
-			}
-			// Storing the Details of Expense KM
-			else if (HeaderName.contains("Expense KM")) {
-				Expense_KM_Column = i;
-				Expense_KM_Column_Visibile = true;
-			}
-			// Storing the Details of Expense Amount
-			else if (HeaderName.contains("Expense Amount")) {
-				Expense_Amount_Column = i;
-				Expense_Amount_Column_Visibile = true;
-			}
-			// Storing the Details of Diff Amount
-			else if (HeaderName.contains("Diff Amount")) {
-				Diff_Amount_Column = i;
-				Diff_Amount_Column_Visibile = true;
-			}
-			// Storing the Details of Self Pay
-			else if (HeaderName.contains("Self Pay")) {
-				Self_Pay_Column = i;
-				Self_Pay_Column_Visibile = true;
-			}
-			// Storing the Details of Comments
-			else if (HeaderName.contains("Comments") || HeaderName.contains("Description") ) {
-				Comments_Column = i;
-				Comments_Column_Visibile = true;
-			}
-			// Storing the Details of Receipt Missing
-			else if (HeaderName.contains("Receipt Missing")) {
-				Receipt_Missing_Column = i;
-				Receipt_Missing_Column_Visibile = true;
-			}
-			// Storing the Details of Guest Name
-			else if (HeaderName.contains("Guest Name")) {
-				Guest_Name_Column = i;
-				Guest_Name_Column_Visibile = true;
-			}
-			// Storing the Details of Other-Employee
-			else if (HeaderName.contains("Other-Employee")) {
-				Other_Employee_Column = i;
-				Other_Employee_Column_Visibile = true;
-			}
-			// Storing the Details of
-			else if (HeaderName.contains("Upload File")) {
-				Upload_File_Column = i;
-			}
-			// Storing the Details of Add
-			else if (HeaderName.contains("Add")) {
-				Add_Column = i;
-				Add_Column_Visibile = true;
-			}
-			// Storing the Details of Delete
-			else if (HeaderName.contains("Delete")) {
-				Delete_Column = i;
-				Delete_Column_Visibile = true;
-			}
+			if (HeaderName.contains("Expense Type")) { Expense_Type_Column = i; Expense_Type_Column_Visibile = true; }
+			else if (HeaderName.contains("City")) { City_Column = i; City_Column_Visibile = true; }
+			else if (HeaderName.contains("Travel Mode")) { Travel_Mode_Column = i; Travel_Mode_Column_Visibile = true; }
+			else if (HeaderName.contains("For Date")) { For_Date_Column = i; For_Date_Column_Visibile = true; }
+			else if (HeaderName.contains("From Time")) { From_Time_Column = i; From_Time_Column_Visibile = true; }
+			else if (HeaderName.contains("To Time")) { To_Time_Column = i; To_Time_Column_Visibile = true; }
+			else if (HeaderName.contains("Duration")) { Duration_Column = i; Duration_Column_Visibile = true; }
+			else if (HeaderName.contains("No of Days")) { No_of_Days_Column = i; No_of_Days_Column_Visibile = true; }
+			else if (HeaderName.contains("Limit Amount")) { Limit_Amount_Column = i; Limit_Amount_Column_Visibile = true; }
+			else if (HeaderName.contains("Expense KM")) { Expense_KM_Column = i; Expense_KM_Column_Visibile = true; }
+			else if (HeaderName.contains("Expense Amount")) { Expense_Amount_Column = i; Expense_Amount_Column_Visibile = true; }
+			else if (HeaderName.contains("Diff Amount")) { Diff_Amount_Column = i; Diff_Amount_Column_Visibile = true; }
+			else if (HeaderName.contains("Self Pay")) { Self_Pay_Column = i; Self_Pay_Column_Visibile = true; }
+			else if (HeaderName.contains("Comments") || HeaderName.contains("Description")) { Comments_Column = i; Comments_Column_Visibile = true; }
+			else if (HeaderName.contains("Receipt Missing")) { Receipt_Missing_Column = i; Receipt_Missing_Column_Visibile = true; }
+			else if (HeaderName.contains("Guest Name")) { Guest_Name_Column = i; Guest_Name_Column_Visibile = true; }
+			else if (HeaderName.contains("Other-Employee")) { Other_Employee_Column = i; Other_Employee_Column_Visibile = true; }
+			else if (HeaderName.contains("Upload File")) { Upload_File_Column = i; }
+			else if (HeaderName.contains("Add")) { Add_Column = i; Add_Column_Visibile = true; }
+			else if (HeaderName.contains("Delete")) { Delete_Column = i; Delete_Column_Visibile = true; }
+
 		} // Column data allocation for loop end
 
 		int totalExpeses = Travel_Settlement_Application_Data.get_Settlement_Total_Expenses_Records();
 		for (int Creation = 1; Creation <= totalExpeses; Creation++) {
 
+			String Expense_Type = Travel_Settlement_Application_Data.get_Settlement_Expense_Type(Creation);
+
+			// Options Validation
+			try {
+				for(int option =Creation; option<=totalExpeses;option++) {
+					ExpensesOptions=ds.idDropDownGetAllOptions("ctl00_ContentPlaceHolder3_Grv_Other_ctl03_Drp_Expense_type");
+					if(ExpensesOptions.contains(Expense_Type)){
+						break;
+					}
+					if(!ExpensesOptions.contains(Expense_Type)) {
+						Creation++;
+						ds.TakeScreenshotOnImage("Expense "+Expense_Type+" Option was not showing in the Expense dropdown Options ","Expense "+Expense_Type+" Option was not showing in the Expense dropdown Options ",FolderName);
+					}
+				}
+			} catch (Exception e) {
+				// TODO: handle exception
+			}
+			
+
 
 
 			int Expense_Details_ID = (int) Travel_Settlement_Application_Data.get_Settlement_Expense_Type_ID(Creation);
-			String Expense_Type = Travel_Settlement_Application_Data.get_Settlement_Expense_Type(Creation);
 			String City = Travel_Settlement_Application_Data.get_Settlement_Expense_City(Creation);
 			boolean Travel_Mode_Fillup = Travel_Settlement_Application_Data.get_Settlement_Expense_Travel_Mode_Fill_Up(Creation);
 			String For_Date = Travel_Settlement_Application_Data.get_Settlement_Expense_For_Date(Creation);
@@ -501,9 +399,11 @@ public class ESS_Travel_Settlement_Application_Creation {
 			{
 				int Total_Expenses_In_Master = Travel_Settlement_Application_Data.get_Expense_Master_Total_Expense_In_Excel();
 				for (int find = 1; find <= Total_Expenses_In_Master; find++) {
-					String ExpenseName = Travel_Settlement_Application_Data.get_Settlement_Expense_Type(find);
+					String ExpenseName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Type_Name(find);
 					if (Expense_Type.equalsIgnoreCase(ExpenseName)) {
 						MasterRowNo = find;
+
+						System.out.println("MasterRowNo:"+MasterRowNo);
 						break;
 					}
 				}
@@ -529,12 +429,19 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 			//// Filling the Travel settlement Application Expense details
 
-			int CurrentFillingRow = 1 + Creation;
+			int currentFilling = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']//tr[@class='middle_table class-border-left']");
+
+			int CurrentFillingRow = 1 + currentFilling;
 			String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']//tr[" + CurrentFillingRow + "]";
 
 			// Selecting the Expense Type
 			if (Expense_Type_Column_Visibile == true) {
-				ds.xDropDownSelect(BaseXpath + "/td[" + Expense_Type_Column + "]/select", Expense_Type);
+				try {
+					ds.xDropDownSelect(BaseXpath + "/td[" + Expense_Type_Column + "]/select", Expense_Type);
+				} catch (Exception e) {
+					ds.TakeScreenshotOnImage("Unabel to select the Expense "+Expense_Type, "Unabel to select the Expense "+Expense_Type,FolderName);
+				}
+
 			}
 
 			// Selecting the City
@@ -966,7 +873,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 					ds.makeRed("x", (BaseXpath + "/td[" + Application_Code_Column_No + "]"));
 					pic = true;
 					Issues = Issues+"\n "+"Expected_Application_Code :"+Expected_Application_Code+" Actual_Application_Code :"+Actual_Application_Code;
-					
+
 				}
 			}
 
@@ -1067,7 +974,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 			if (Project_Column_Visible == true) {
 				String Expected_Project = Travel_Application_Data.get_Travel_Application_Project(i)	;
 				String Actual_Project = ds.XpGetText(BaseXpath + "/td[" + Project_Column_No + "]");
-				
+
 				if (Expected_Project.equalsIgnoreCase(Actual_Project)) {
 					ds.makeGreen("x", (BaseXpath + "/td[" + Project_Column_No + "]"));
 				} else {
@@ -1141,7 +1048,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 					Issues = Issues+"\n "+"Expected_Manager_Name :"+Expected_Manager_Name+" Actual_Manager_Name :"+Actual_Manager_Name;
 				}
 			}
-			
+
 			if(pic ==true) {
 				ds.TakeScreenshotOnImage("In the Travel Record "+i+" Data Not showing Properly  ",Issues,FolderName);
 			}			
@@ -1151,7 +1058,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 	@Test(priority = 4, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login", enabled = true)
 	public static void ESS_Travel_Settlement_Travel_Booking_Details_Validation() throws Exception {
 		ds.ImpWait(5);
-		
+
 		int Booking_Detai_Column_No = 0;
 
 		ds.xClick("//span[@class='tab-title'][normalize-space()='Travel Details']"); // click on the tab
@@ -1194,7 +1101,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 	@Test(priority = 5, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login")
 	public static void ESS_Travel_Settlement_Agenda_Details_Validation() throws Exception {
-	ds.ImpWait(5);
+		ds.ImpWait(5);
 		boolean Pic = false;
 
 		String TrcVocherNo = ds.idGetText("ctl00_ContentPlaceHolder3_lblVoucherNo");
@@ -1212,7 +1119,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 			String Expected_Agenda_1 = Travel_Application_Data.get_Tour_Agenda_Planned();
 			String Expected_Agenda_2 = Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
 			String Expected_Agenda_3 = Travel_Application_Data.get_Tour_Appointment_Agenda_Planned();
-			
+
 			if (Actual_Agenda_1.equalsIgnoreCase(Expected_Agenda_1)) {
 				ds.makeGreen("id", "ctl00_ContentPlaceHolder3_txt_Tour_Agenda");
 			} else {
@@ -1255,10 +1162,10 @@ public class ESS_Travel_Settlement_Application_Creation {
 	public static void ESS_Travel_Settlement_Application_Submittion() throws Exception {
 		ds.ImpWait(5);
 
-String Issues = "";
+		String Issues = "";
 
 		String Travel_ApplicationID = Travel_Application_Data.get_Travel_Application_ID();
-		
+
 
 		Thread.sleep(1000);
 		//Draft Check
@@ -1381,7 +1288,7 @@ String Issues = "";
 
 		ds.ImpWait(5);
 		ds.xClick("//label[normalize-space()='Pending']");
-		
+
 		String Travel_ApplicationID = Travel_Application_Data.get_Travel_Application_ID();
 		String domain = Travel_Application_Data.get_Travel_Admin_LoginID().split("@")[1];
 

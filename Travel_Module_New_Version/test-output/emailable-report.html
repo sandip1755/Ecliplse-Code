@@ -9,13 +9,33 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="7">Default suite</th></tr>
-<tr><td><a href="#t0">Default test</a></td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">179,522</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Default test</a></td><td class="num">2</td><td class="num attn">3</td><td class="num">0</td><td class="num attn">4</td><td class="num">98,560</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="9">ESS_Travel.ESS_Travel_Settlement_Application_Creation</td><td><a href="#m0">ESS_Travel_Settlement_Agenda_Details_Validation</a></td><td rowspan="1">1747056880328</td><td rowspan="1">2041</td></tr><tr class="passedeven"><td><a href="#m1">ESS_Travel_Settlement_ApplicantLogout</a></td><td rowspan="1">1747056909127</td><td rowspan="1">4368</td></tr><tr class="passedeven"><td><a href="#m2">ESS_Travel_Settlement_Applicant_Login</a></td><td rowspan="1">1747056734123</td><td rowspan="1">24171</td></tr><tr class="passedeven"><td><a href="#m3">ESS_Travel_Settlement_Application_Submittion</a></td><td rowspan="1">1747056882371</td><td rowspan="1">23727</td></tr><tr class="passedeven"><td><a href="#m4">ESS_Travel_Settlement_Expense_Details_Adding</a></td><td rowspan="1">1747056761892</td><td rowspan="1">61406</td></tr><tr class="passedeven"><td><a href="#m5">ESS_Travel_Settlement_Pending_Side_Validation</a></td><td rowspan="1">1747056906100</td><td rowspan="1">3024</td></tr><tr class="passedeven"><td><a href="#m6">ESS_Travel_Settlement_Travel_Booking_Details_Validation</a></td><td rowspan="1">1747056826615</td><td rowspan="1">53710</td></tr><tr class="passedeven"><td><a href="#m7">ESS_Travel_Settlement_Travel_Details_Validation</a></td><td rowspan="1">1747056823312</td><td rowspan="1">3301</td></tr><tr class="passedeven"><td><a href="#m8">ESS_Travel_Settlement_User_Profile_Data_Validation</a></td><td rowspan="1">1747056758305</td><td rowspan="1">3582</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="4">ESS_Travel.ESS_Travel_Settlement_Application_Creation</td><td><a href="#m0">ESS_Travel_Settlement_Agenda_Details_Validation</a></td><td rowspan="1">1747144980869</td><td rowspan="1">2457</td></tr><tr class="failedeven"><td><a href="#m1">ESS_Travel_Settlement_Expense_Details_Adding</a></td><td rowspan="1">1747144912024</td><td rowspan="1">64245</td></tr><tr class="failedeven"><td><a href="#m2">ESS_Travel_Settlement_Travel_Booking_Details_Validation</a></td><td rowspan="1">1747144978595</td><td rowspan="1">2271</td></tr><tr class="failedeven"><td><a href="#m3">ESS_Travel_Settlement_Travel_Details_Validation</a></td><td rowspan="1">1747144976281</td><td rowspan="1">2310</td></tr><tr><th colspan="4">Default test &#8212; skipped</th></tr><tr class="skippedeven"><td rowspan="3">ESS_Travel.ESS_Travel_Settlement_Application_Creation</td><td><a href="#m4">ESS_Travel_Settlement_ApplicantLogout</a></td><td rowspan="1">1747144983334</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m5">ESS_Travel_Settlement_Application_Submittion</a></td><td rowspan="1">1747144983329</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m6">ESS_Travel_Settlement_Pending_Side_Validation</a></td><td rowspan="1">1747144983331</td><td rowspan="1">0</td></tr><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="2">ESS_Travel.ESS_Travel_Settlement_Application_Creation</td><td><a href="#m7">ESS_Travel_Settlement_Applicant_Login</a></td><td rowspan="1">1747144884940</td><td rowspan="1">23559</td></tr><tr class="passedeven"><td><a href="#m8">ESS_Travel_Settlement_User_Profile_Data_Validation</a></td><td rowspan="1">1747144908510</td><td rowspan="1">3512</td></tr></tbody>
 </table>
-<h2>Default test</h2><h3 id="m0">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Agenda_Details_Validation</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">ESS_Travel_Settlement_Agenda_Details_Validation failed due to: In settlement application side Planned Agenda Details was showing wrong  Because </div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: ESS_Travel_Settlement_Agenda_Details_Validation: In settlement application side Planned Agenda Details was showing wrong  due to 
-	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:929)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Agenda_Details_Validation(ESS_Travel_Settlement_Application_Creation.java:1238)
+<h2>Default test</h2><h3 id="m0">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Agenda_Details_Validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element &lt;td align=&quot;left&quot; style=&quot;border:2px solid orange&quot;&gt;...&lt;/td&gt; is not clickable at point (1263, 436). Other element would receive the click: &lt;div class=&quot;swal2-container swal2-center swal2-fade swal2-shown&quot; style=&quot;overflow-y: auto;&quot;&gt;...&lt;/div&gt;
+  (Session info: chrome=136.0.7103.93)
+Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
+System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [f0befe0294f3d91727a645f91ed604f5, clickElement {id=f.C4A04EF52267CD564052F327C9928127.d.585DB98AB3732354D042B3378A9CE728.e.3614}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.92 (cb81a4cc5087..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62589}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62589/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (f0befe0294f3d91727a645f91ed604f5)] -&gt; xpath: //td[normalize-space()=&apos;Agenda Details&apos;]]
+Session ID: f0befe0294f3d91727a645f91ed604f5
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at BaseSetup.DriverSetup.xClick(DriverSetup.java:370)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Agenda_Details_Validation(ESS_Travel_Settlement_Application_Creation.java:1112)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -43,36 +63,12 @@
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 </div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_ApplicantLogout</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m2">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Applicant_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m3">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Application_Submittion</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m4">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Expense_Details_Adding</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">ESS_Travel_Settlement_Expense_Details_Adding failed due to: Limit Amount showing wrong in Bus Expense Expense_Type  Because 
- Paid_Percentage_When_Receipt_Missing_Setting : true
- Paid_Percentage_Value : 90.0
- Expected Limit Amount : 0.0
- Actual Limit Amount : 478.0
- Expected Difference Amount : 0.0
- Actual Difference Amount : 478.0<br/>ESS_Travel_Settlement_Expense_Details_Adding failed due to: Limit Amount showing wrong in Daily Expense Expense_Type  Because 
- Paid_Percentage_When_Receipt_Missing_Setting : false
- Paid_Percentage_Value : 0.0
- Expected Limit Amount : 0.0
- Actual Limit Amount : 600.0
- Expected Difference Amount : -350.0
- Actual Difference Amount : 250.0<br/>ESS_Travel_Settlement_Expense_Details_Adding failed due to: Limit Amount showing wrong in Fuel Expense Expense_Type  Because 
- Paid_Percentage_When_Receipt_Missing_Setting : true
- Paid_Percentage_Value : 15.0
- Expected Limit Amount : 0.0
- Actual Limit Amount : 1440.0
- Expected Difference Amount : -450.0
- Actual Difference Amount : 702.0<br/>ESS_Travel_Settlement_Expense_Details_Adding failed due to: Limit Amount showing wrong in Hotel Expense Expense_Type  Because 
- Paid_Percentage_When_Receipt_Missing_Setting : false
- Paid_Percentage_Value : 0.0
- Expected Limit Amount : 0.0
- Actual Limit Amount : 1600.0
- Expected Difference Amount : -500.0
- Actual Difference Amount : 1100.0<br/>ESS_Travel_Settlement_Expense_Details_Adding failed due to: Not showing the Deduction Percentage Alert Message for the Expense Own cab Because Not showing the Deduction Percentage Alert Message for the Expense: Own cab</div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: ESS_Travel_Settlement_Expense_Details_Adding: Not showing the Deduction Percentage Alert Message for the Expense Own cab due to Not showing the Deduction Percentage Alert Message for the Expense: Own cab
-	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:929)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Expense_Details_Adding(ESS_Travel_Settlement_Application_Creation.java:746)
+<h3 id="m1">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Expense_Details_Adding</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.NumberFormatException: For input string: &quot;Enter Valid Amount.&quot;
+	at java.base/jdk.internal.math.FloatingDecimal.readJavaFormatString(FloatingDecimal.java:2054)
+	at java.base/jdk.internal.math.FloatingDecimal.parseDouble(FloatingDecimal.java:110)
+	at java.base/java.lang.Double.parseDouble(Double.java:792)
+	at java.base/java.lang.Double.valueOf(Double.java:755)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Expense_Details_Adding(ESS_Travel_Settlement_Application_Creation.java:696)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -100,17 +96,29 @@
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 </div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m5">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Pending_Side_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m6">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Travel_Booking_Details_Validation</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">ESS_Travel_Settlement_Travel_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
- Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In Settlement Application side <br/>ESS_Travel_Settlement_Travel_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
- Not added the booking details in 2 travel record for Bus Travel Mode Details, but still showing the booking details In Settlement Application side <br/>ESS_Travel_Settlement_Travel_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
- Not added the booking details in 2 travel record for Flight Travel Mode Details, but still showing the booking details In Settlement Application side <br/>ESS_Travel_Settlement_Travel_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
- Not added the booking details in 2 travel record for Other Travel Mode Details, but still showing the booking details In Settlement Application side <br/>ESS_Travel_Settlement_Travel_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
- Not added the booking details in 2 travel record for Hotel Travel Mode Details, but still showing the booking details In Settlement Application side </div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: ESS_Travel_Settlement_Travel_Booking_Details_Validation: In 2 Travel records the booking details was showing Wrong   due to 
- Not added the booking details in 2 travel record for Hotel Travel Mode Details, but still showing the booking details In Settlement Application side 
-	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:929)
-	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:1573)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Travel_Booking_Details_Validation(ESS_Travel_Settlement_Application_Creation.java:1183)
+<h3 id="m2">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Travel_Booking_Details_Validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element &lt;span class=&quot;tab-title&quot; style=&quot;border:2px solid orange&quot;&gt;...&lt;/span&gt; is not clickable at point (642, 435). Other element would receive the click: &lt;div class=&quot;swal2-container swal2-center swal2-fade swal2-shown&quot; style=&quot;overflow-y: auto;&quot;&gt;...&lt;/div&gt;
+  (Session info: chrome=136.0.7103.93)
+Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
+System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [f0befe0294f3d91727a645f91ed604f5, clickElement {id=f.C4A04EF52267CD564052F327C9928127.d.585DB98AB3732354D042B3378A9CE728.e.3287}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.92 (cb81a4cc5087..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62589}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62589/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (f0befe0294f3d91727a645f91ed604f5)] -&gt; xpath: //span[@class=&apos;tab-title&apos;][normalize-space()=&apos;Travel Details&apos;]]
+Session ID: f0befe0294f3d91727a645f91ed604f5
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at BaseSetup.DriverSetup.xClick(DriverSetup.java:370)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Travel_Booking_Details_Validation(ESS_Travel_Settlement_Application_Creation.java:1064)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -138,15 +146,29 @@
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 </div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m7">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Travel_Details_Validation</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">ESS_Travel_Settlement_Travel_Details_Validation failed due to: In the Travel Record 1 Data Not showing Properly   Because 
- Expected_Application_Code :1046 Actual_Application_Code :1045
- Expected_Manager_Name :Test Employee 5 Actual_Manager_Name :Mr. Test Employee 4<br/>ESS_Travel_Settlement_Travel_Details_Validation failed due to: In the Travel Record 2 Data Not showing Properly   Because 
- Expected_Application_Code :1046 Actual_Application_Code :1045
- Expected_Manager_Name :Test Employee 5 Actual_Manager_Name :Mr. Test Employee 4</div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: ESS_Travel_Settlement_Travel_Details_Validation: In the Travel Record 2 Data Not showing Properly   due to 
- Expected_Application_Code :1046 Actual_Application_Code :1045
- Expected_Manager_Name :Test Employee 5 Actual_Manager_Name :Mr. Test Employee 4
-	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:929)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Travel_Details_Validation(ESS_Travel_Settlement_Application_Creation.java:1146)
+<h3 id="m3">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Travel_Details_Validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element &lt;span class=&quot;tab-title&quot; style=&quot;border:2px solid orange&quot;&gt;...&lt;/span&gt; is not clickable at point (642, 437). Other element would receive the click: &lt;div class=&quot;swal2-container swal2-center swal2-fade swal2-shown&quot; style=&quot;overflow-y: auto;&quot;&gt;...&lt;/div&gt;
+  (Session info: chrome=136.0.7103.93)
+Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
+System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [f0befe0294f3d91727a645f91ed604f5, clickElement {id=f.C4A04EF52267CD564052F327C9928127.d.585DB98AB3732354D042B3378A9CE728.e.3287}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.92 (cb81a4cc5087..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62589}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62589/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (f0befe0294f3d91727a645f91ed604f5)] -&gt; xpath: //span[@class=&apos;tab-title&apos;][normalize-space()=&apos;Travel Details&apos;]]
+Session ID: f0befe0294f3d91727a645f91ed604f5
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at BaseSetup.DriverSetup.xClick(DriverSetup.java:370)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Travel_Details_Validation(ESS_Travel_Settlement_Application_Creation.java:777)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -174,6 +196,70 @@
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 </div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_ApplicantLogout</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_ApplicantLogout()[pri:1, instance:ESS_Travel.ESS_Travel_Settlement_Application_Creation@6141647f] depends on not successfully finished methods
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:99)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Application_Submittion</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Application_Submittion()[pri:1, instance:ESS_Travel.ESS_Travel_Settlement_Application_Creation@6141647f] depends on not successfully finished methods
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:99)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Pending_Side_Validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Pending_Side_Validation()[pri:1, instance:ESS_Travel.ESS_Travel_Settlement_Application_Creation@6141647f] depends on not successfully finished methods
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:99)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_Applicant_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 <h3 id="m8">ESS_Travel.ESS_Travel_Settlement_Application_Creation#ESS_Travel_Settlement_User_Profile_Data_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

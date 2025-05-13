@@ -15,6 +15,7 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
+import CommonClasses.Travel_Settlement_Application_Data;
 import CommonClasses.Travel_User_Details;
 
 public class Applicant_Data_Gathering {
@@ -32,7 +33,7 @@ public class Applicant_Data_Gathering {
 
 	@AfterClass
 	public static void FilesClosingAfterClass() throws Exception {
-		
+
 		ex.TravelAdminFileClose();
 		ex.TravelApplicationFileClose();
 		ex.TravelSettlementFileClose();
@@ -388,6 +389,8 @@ public class Applicant_Data_Gathering {
 	public static void collectingExpenseTypeMasterData() throws Exception {
 		Sheet Expense_Type_Master = ex.TravelAdminGetSheet("Expense Type Master");
 
+		ds.ImpWait(1);
+			
 		try {
 			ds.xClick("//span[normalize-space()='Masters']");
 			ds.xClick("//span[normalize-space()='Travel Master']");
@@ -511,8 +514,8 @@ public class Applicant_Data_Gathering {
 					String Designation=ds.XpGetText("//table[@id='Table4']/tbody[1]/tr["+j+"]/td[2]");
 					dkm.getRow(newRow).createCell(DesignationCell).setCellValue(Designation);
 
-					int ratePerKm=0;
-					int maxKM=0;
+					double ratePerKm=0;
+					double maxKM=0;
 
 
 					if(j<10) {
@@ -520,12 +523,12 @@ public class Applicant_Data_Gathering {
 						dkm.getRow(newRow).createCell(statusCell).setCellValue(status);
 
 						try {
-							ratePerKm=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl0"+j+"_txtRateKm", "value"));
+							ratePerKm=Double.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl0"+j+"_txtRateKm", "value"));
 							dkm.getRow(newRow).createCell(ratePerKmCell).setCellValue(ratePerKm);
 						} catch (Exception e) {	dkm.getRow(newRow).createCell(ratePerKmCell).setCellValue(0); }
 
 						try {
-							maxKM=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl0"+j+"_txtMaxKm", "value"));
+							maxKM=Double.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl0"+j+"_txtMaxKm", "value"));
 							dkm.getRow(newRow).createCell(maxKMCell).setCellValue(maxKM);
 						} catch (Exception e) {	dkm.getRow(newRow).createCell(maxKMCell).setCellValue(0); }
 					}
@@ -534,12 +537,12 @@ public class Applicant_Data_Gathering {
 						dkm.getRow(newRow).createCell(statusCell).setCellValue(status);
 
 						try {
-							ratePerKm=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl"+j+"_txtRateKm", "value"));
+							ratePerKm=Double.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl"+j+"_txtRateKm", "value"));
 							dkm.getRow(newRow).createCell(ratePerKmCell).setCellValue(ratePerKm);
 						} catch (Exception e) {	dkm.getRow(newRow).createCell(ratePerKmCell).setCellValue(0); }
 
 						try {
-							maxKM=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl"+j+"_txtMaxKm", "value"));
+							maxKM=Double.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpDesig_petrol_ctl"+j+"_txtMaxKm", "value"));
 							dkm.getRow(newRow).createCell(maxKMCell).setCellValue(maxKM);
 						} catch (Exception e) {	dkm.getRow(newRow).createCell(maxKMCell).setCellValue(0); }
 
@@ -589,33 +592,19 @@ public class Applicant_Data_Gathering {
 					int newRow=gkm.getLastRowNum()+1;
 					gkm.createRow(newRow);
 
-					boolean status=false;
+					boolean status=ds.xSelected("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[1]//input"); 
 					String Grade=ds.XpGetText("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[2]");
-					int ratePerKm=0;
-					int maxKM=0;
-
-
-					if(j<10) {
-						status= ds.idSelected("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl0"+j+"_chkgvselect");
-
-						try {
-							ratePerKm=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl0"+j+"_txtAmount", "value"));
-						} catch (Exception e) {	ratePerKm=0; }
-
-						try {
-							maxKM=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl0"+j+"_txtMaxKmgrd", "value"));
-						} catch (Exception e) {	maxKM=0; }
-					}
-					else {
-						status= ds.idSelected("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl"+j+"_chkgvselect");
-						try {
-							ratePerKm=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl"+j+"_txtAmount", "value"));
-						} catch (Exception e) {	ratePerKm=0; }
-
-						try {
-							maxKM=Integer.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl"+j+"_txtMaxKmgrd", "value"));
-						} catch (Exception e) {	maxKM=0; }
-					}
+					double ratePerKm=0;
+					double maxKM= 0;
+					
+					try {
+						ratePerKm= Double.valueOf( ds.XpGetAttriVal("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[3]//input", "value"));
+					} catch (Exception e) {		}
+					try {
+						maxKM= Double.valueOf( ds.XpGetAttriVal("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[4]//input", "value"));
+					} catch (Exception e) {		}		
+					
+					
 
 					// Storing data in the Excel sheet
 					gkm.getRow(newRow).createCell(expenseTypeCell).setCellValue(ExpenseType);
@@ -681,8 +670,7 @@ public class Applicant_Data_Gathering {
 
 
 					boolean status=false;
-					int priceRate=0;
-
+					double priceRate=0;
 
 					int newRow=dpl.getLastRowNum()+1;
 					dpl.createRow(newRow);
@@ -716,7 +704,7 @@ public class Applicant_Data_Gathering {
 
 						if (j < 9) {
 							try {
-								priceRate = Integer.valueOf(ds
+								priceRate = Double.valueOf(ds
 										.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig_ctl0" + (j + 1)+"_"+(designation.replace(" ","_"))+"_Txt_" + (l - 1) + "","value"));
 								dpl.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -727,7 +715,7 @@ public class Applicant_Data_Gathering {
 						else {
 
 							try {
-								priceRate = Integer.valueOf(ds
+								priceRate = Double.valueOf(ds
 										.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig_ctl"+(j + 1) +"_"+(designation.replace(" ","_"))+"_Txt_" + (l - 1) +"", "value"));
 								dpl.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -792,7 +780,7 @@ public class Applicant_Data_Gathering {
 
 
 					boolean status=false;
-					int priceRate=0;
+					double priceRate=0;
 
 					int newRow=gpl.getLastRowNum()+1;
 					gpl.createRow(newRow);
@@ -826,7 +814,7 @@ public class Applicant_Data_Gathering {
 
 						if (j < 9) {
 							try {
-								priceRate = Integer.valueOf(ds
+								priceRate = Double.valueOf(ds
 										.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade_ctl0"+(j+1)+"_"+(grade.replace(" ","_"))+"_Txt_"+(l-1)+"","value"));
 								gpl.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -837,7 +825,7 @@ public class Applicant_Data_Gathering {
 						else {
 
 							try {
-								priceRate = Integer.valueOf(ds
+								priceRate = Double.valueOf(ds
 										.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade_ctl"+(j+1)+"_"+(grade.replace(" ","_"))+"_Txt_"+(l-1)+"","value"));
 								gpl.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -909,7 +897,7 @@ public class Applicant_Data_Gathering {
 
 
 						boolean status=false;
-						int priceRate=0;
+						double priceRate=0;
 
 						int newRow=gcr.getLastRowNum()+1;
 						gcr.createRow(newRow);
@@ -943,7 +931,7 @@ public class Applicant_Data_Gathering {
 
 							if (j < 9) {
 								try {
-									priceRate = Integer.valueOf(ds
+									priceRate = Double.valueOf(ds
 											.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country_ctl0"+(j+1)+"_"+(grade.replace(" ","_"))+"_Txt_"+(l-1)+"","value"));
 									gcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 								} catch (Exception e) {
@@ -954,7 +942,7 @@ public class Applicant_Data_Gathering {
 							else {
 
 								try {
-									priceRate = Integer.valueOf(ds
+									priceRate = Double.valueOf(ds
 											.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country_ctl"+(j+1)+"_"+(grade.replace(" ","_"))+"_Txt_"+(l-1)+"","value"));
 									gcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 								} catch (Exception e) {
@@ -989,7 +977,7 @@ public class Applicant_Data_Gathering {
 					for(int j=1;j<=totalGradeRecords;j++) {
 
 						boolean status=false;
-						int priceRate=0;
+						double priceRate=0;
 						int newRow=gcr.getLastRowNum()+1;
 						gcr.createRow(newRow);
 
@@ -1015,7 +1003,7 @@ public class Applicant_Data_Gathering {
 
 						if(j<10) {
 							try {
-								priceRate = Integer.valueOf(ds
+								priceRate = Double.valueOf(ds
 										.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl0"+j+"_txtAmount","value"));
 								gcr.getRow(newRow).createCell(AmountCell).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -1024,7 +1012,7 @@ public class Applicant_Data_Gathering {
 						}
 						else {
 							try {
-								priceRate = Integer.valueOf(ds
+								priceRate = Double.valueOf(ds
 										.IDGetAttriVal("ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_rpGrade_ctl"+j+"_txtAmount","value"));
 								gcr.getRow(newRow).createCell(AmountCell).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -1084,7 +1072,7 @@ public class Applicant_Data_Gathering {
 
 
 					boolean status=false;
-					int priceRate=0;
+					double priceRate=0;
 
 					int newRow=dcr.getLastRowNum()+1;
 					dcr.createRow(newRow);
@@ -1118,7 +1106,7 @@ public class Applicant_Data_Gathering {
 
 						if (j < 9) {
 							try {
-								priceRate = Integer.valueOf(ds.IDGetAttriVal
+								priceRate = Double.valueOf(ds.IDGetAttriVal
 										("ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country_ctl0"+(j+1)+"_"+(Designation.replace(" ","_"))+"_Txt_"+(l-1)+"","value"));
 								dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
 							} catch (Exception e) {
@@ -1129,7 +1117,7 @@ public class Applicant_Data_Gathering {
 						else {
 
 							try {
-								priceRate = Integer.valueOf(ds.IDGetAttriVal
+								priceRate = Double.valueOf(ds.IDGetAttriVal
 										("ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country_ctl"+(j+1)+"_"+(Designation.replace(" ","_"))+"_Txt_"+(l-1)+"","value"));
 
 								dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
@@ -1298,7 +1286,7 @@ public class Applicant_Data_Gathering {
 					SettlementApplication_User_Data.getRow(row).createCell(25).setCellValue(PanCardNumber);
 
 
-					
+
 					ds.idClick("ctl00_LinkButton1");
 					ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 					i=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")+12;
@@ -1315,7 +1303,7 @@ public class Applicant_Data_Gathering {
 	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
 	public static void User_Applicable_Travel_Modes() throws Exception {
 		Applicant_Data_Gathering.FilesOpenBeforeClass();
-		
+
 		Sheet Desingnation_Travel_Modes=ex.TravelAdminGetSheet("Desingnation_Travel_Modes");
 		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
@@ -1378,18 +1366,19 @@ public class Applicant_Data_Gathering {
 						SettlementApplication_User_Data.createRow(row);
 						SettlementApplication_User_Data.getRow(row).createCell(0).setCellValue(Mode);					
 					}
-						
+
 				}
 				break;				
 			}
-				
+
 		}
 		ex.TravelApplicationFileWrite();
 		ex.TravelSettlementFileWrite();
 	}
 
-	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)
-	public static void User_Applicable_Travel_Expences() throws Exception {
+	//@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)
+	
+	public static void User_Applicable_Travel_Expences_PageSide() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 
 
@@ -1431,8 +1420,8 @@ public class Applicant_Data_Gathering {
 			}
 			ex.TravelSettlementFileWrite();
 		}
-		
-		
+
+
 
 		for(int i=1;i<=totalRecords;i++) {
 
@@ -1640,24 +1629,253 @@ public class Applicant_Data_Gathering {
 			}
 			ds.xClick("//img[@title='Close']");
 			ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
- 
+
 		}
-		
+
 		for(int b = 0; b<TotalApplicableTravelExpenses.size();b++) {
 			try {
 				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));				
 			} catch (Exception e) {
 				SettlementApplication_User_Data.createRow(ExpenseFillingRow+b);
 				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));
-				
+
 			}
 			ex.TravelSettlementFileWrite();
 		}
-		
-		
+
+
 	}
+
+
+	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)
+	public static void User_Applicable_Travel_Expences1() throws Exception {
+	    Sheet userSheet = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
+
+	    String applicantGrade = Travel_User_Details.get_Applicant_Grade();
+	    String applicantDesignation = Travel_User_Details.get_Applicant_Designation();
+	    List<String> applicableExpenses = new ArrayList<>();
+	    int rowStart = 9;
+
+	    int totalExpenses = Travel_Settlement_Application_Data.get_Expense_Master_Total_Expense_In_Excel();
+
+	    for (int i = 1; i < totalExpenses; i++) {
+	    	String expenseName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Type_Name(i);
+	        String sheetName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Limits_Sheet_Name(i);
+
+	        Sheet sheet = ex.TravelAdminGetSheet(sheetName);
+	        int lastRow = sheet.getLastRowNum();
+
+	        int expenseCell, activeCell, gradeOrDesigCell;
+
+	        // Default positions based on sheet type
+	        switch (sheetName) {
+	            case "Grade Wise KM Rate":
+	            case "Designation Wise KM Rate":
+	            case "Grade Wise Country rates-City":
+	                expenseCell = 0; activeCell = 1; gradeOrDesigCell = 2; break;
+	            case "Desig City Wise Price Limit":
+	            case "Grade City Wise Price Limit":
+	            case "Grade Wise Country rates":
+	            case "Designation Wise Country rates":
+	                expenseCell = 2; activeCell = 1; gradeOrDesigCell = 3; break;
+	            default:
+	                continue;
+	        }
+
+	        for (int k = 1; k <= lastRow; k++) {
+	            Row row = sheet.getRow(k);
+	            if (row == null) continue;
+
+	            String currentExpense = row.getCell(expenseCell).getStringCellValue();
+	            String gradeOrDesignation = row.getCell(gradeOrDesigCell).getStringCellValue();
+	            boolean isActive = row.getCell(activeCell).getBooleanCellValue();
+
+	            boolean isMatch = currentExpense.equalsIgnoreCase(expenseName) && isActive &&
+	                (
+	                    (sheetName.contains("Grade") && gradeOrDesignation.equalsIgnoreCase(applicantGrade)) ||
+	                    (sheetName.contains("Designation") && gradeOrDesignation.equalsIgnoreCase(applicantDesignation))
+	                );
+
+	            if (isMatch) {
+	                applicableExpenses.add(currentExpense);
+	                break;
+	            }
+	        }
+	    }
+
+	    for (int i = 0; i < applicableExpenses.size(); i++) {
+	        int rowIndex = rowStart + i;
+	        Row row = userSheet.getRow(rowIndex);
+	        if (row == null) row = userSheet.createRow(rowIndex);
+	        row.createCell(1).setCellValue(applicableExpenses.get(i));
+	    }
+
+	    ex.TravelSettlementFileWrite();
+	}
+
+	public static void User_Applicable_Travel_Expences() throws Exception {
+		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
+		
+		String ApplicantGrade=Travel_User_Details.get_Applicant_Grade();
+		String ApplicantDesignation=Travel_User_Details.get_Applicant_Designation();
+		List<String> TotalApplicableTravelExpenses = new ArrayList<String>();
+		int ExpenseFillingRow=9;
+
+		int totalTravelExpenses = Travel_Settlement_Application_Data.get_Expense_Master_Total_Expense_In_Excel();
+
+		for(int i=1;i<totalTravelExpenses;i++) {
+
+			String ExpenseName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Type_Name(i);
+			String SheetName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Limits_Sheet_Name(i);
+
+			Sheet expenseDetails=ex.TravelAdminGetSheet(SheetName);
+			int lastRow= expenseDetails.getLastRowNum();
+
+			int ExpenseTypeCell=0;
+			int ActiveCell=0;
+			int Grade_DesignationCell=0;
+
+			switch(SheetName) {
+
+			// Validating where the Expense is active and assigned to the applicant's Grade/Designation
+			case("Grade Wise KM Rate"): {
+				ExpenseTypeCell=0;
+				ActiveCell=1;
+				Grade_DesignationCell=2;
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Grade= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName) && Grade.equalsIgnoreCase(ApplicantGrade) && ExpenseStatus ==true) { // comparing the expense name
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;								
+					}
+				}
+				break;
+			}
+			case("Designation Wise KM Rate"): {
+				ExpenseTypeCell=0;
+				ActiveCell=1;
+				Grade_DesignationCell=2;
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Designation= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName)&&Designation.equalsIgnoreCase(ApplicantDesignation)&&ExpenseStatus==true) {
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;
+					}
+				}
+				break;
+			}
+			case("Desig City Wise Price Limit"): {
+				ExpenseTypeCell=2;
+				ActiveCell=1;
+				Grade_DesignationCell=3;
+
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Designation= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName) && Designation.equalsIgnoreCase(ApplicantDesignation) &&  ExpenseStatus ==true) {				
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;								
+					}
+				}
+				break;
+			}
+			case("Grade City Wise Price Limit"): {
+				ExpenseTypeCell=2;
+				ActiveCell=1;
+				Grade_DesignationCell=3;
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Grade= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName) && Grade.equalsIgnoreCase(ApplicantGrade) && ExpenseStatus ==true) { // comparing the expense name
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;								
+					}
+				}
+				break;
+			}
+			case("Grade Wise Country rates"): {
+				ExpenseTypeCell=2;
+				ActiveCell=1;
+				Grade_DesignationCell=3;
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Grade= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName) && Grade.equalsIgnoreCase(ApplicantGrade) && ExpenseStatus ==true) { // comparing the expense name
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;								
+					}
+				}
+				break;
+			}
+			case("Designation Wise Country rates"): {
+				ExpenseTypeCell=2;
+				ActiveCell=1;
+				Grade_DesignationCell=3;
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Designation= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName)&&Designation.equalsIgnoreCase(ApplicantDesignation)&&ExpenseStatus==true) {
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;
+					}
+				}
+				break;
+			}
+			case("Grade Wise Country rates-City"): {
+				ExpenseTypeCell=0;
+				ActiveCell=1;
+				Grade_DesignationCell=2;
+
+				for(int k=1; k<=lastRow;k++) {
+					String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue();
+					String Grade= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+					if(expenseName.equalsIgnoreCase(ExpenseName) && Grade.equalsIgnoreCase(ApplicantGrade) && ExpenseStatus ==true) { // comparing the expense name
+						TotalApplicableTravelExpenses.add(expenseName);
+						break;								
+					}
+				}
+				break;
+			}
+
+			}
+		}
+
+
+		for(int b = 0; b<TotalApplicableTravelExpenses.size();b++) {
+			try {
+				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));				
+			} catch (Exception e) {
+				SettlementApplication_User_Data.createRow(ExpenseFillingRow+b);
+				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));
+
+			}
+			ex.TravelSettlementFileWrite();
+		}
+		System.out.println("Done");
+
+
+	}
+
 	
-	
-	
+	public static void main(String[] args) throws Exception {
+		Travel_Admin_Login();
+		collectingExpenseTypeMasterData();
+		//User_Applicable_Travel_Expences();
+	}
 
 }

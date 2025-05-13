@@ -22,25 +22,25 @@ public class Travel_Application_Data {
 	////////////////////Approvals Details
 	public static String get_Travel_Advance_Approval() throws Exception {
 		String Travel_Expenses_Amount = null;
-		Travel_Expenses_Amount = Application_User_Details.getRow(8).getCell(7).getStringCellValue(); 
+		Travel_Expenses_Amount = Application_User_Details.getRow(8).getCell(6).getStringCellValue(); 
 		return Travel_Expenses_Amount;
 	}
 
 	public static String get_Travel_Help_Desk_Approval() throws Exception {
 		String Travel_Help_Desk_Approval = null;
-		Travel_Help_Desk_Approval = Application_User_Details.getRow(8).getCell(9).getStringCellValue(); 
+		Travel_Help_Desk_Approval = Application_User_Details.getRow(8).getCell(8).getStringCellValue(); 
 		return Travel_Help_Desk_Approval;
 	}
 
 	public static String get_Admin_Travel_Application_Approval() throws Exception {
 		String Travel_Help_Desk_Approval = null;
-		Travel_Help_Desk_Approval = Application_User_Details.getRow(8).getCell(5).getStringCellValue(); 
+		Travel_Help_Desk_Approval = Application_User_Details.getRow(4).getCell(4).getStringCellValue(); 
 		return Travel_Help_Desk_Approval;
 	}
 	
 	public static String get_ESS_Travel_Application_Approval(int Approver_Level) throws Exception {
 		String Travel_Help_Desk_Approval = null;
-		Travel_Help_Desk_Approval = Application_User_Details.getRow(7 + Approver_Level).getCell(5).getStringCellValue(); 
+		Travel_Help_Desk_Approval = Application_User_Details.getRow(8 + Approver_Level).getCell(4).getStringCellValue(); 
 		return Travel_Help_Desk_Approval;
 	}
 
@@ -85,13 +85,13 @@ public class Travel_Application_Data {
 
 	public static String get_Travel_Approval_Leave_Type(int ApproverLevel) throws Exception {
 		String Travel_Approval_Leave_Type =null;
-		Travel_Approval_Leave_Type = Application_User_Details.getRow(8+ApproverLevel).getCell(4).getStringCellValue();
+		Travel_Approval_Leave_Type = Application_User_Details.getRow(8+ApproverLevel).getCell(3).getStringCellValue();
 		return Travel_Approval_Leave_Type;
 	}
 
 	public static Date get_Today_Date() throws Exception {
 		Date Travel_Approval_Leave_Type =null;
-		Travel_Approval_Leave_Type = Application_User_Details.getRow(2).getCell(4).getDateCellValue();
+		Travel_Approval_Leave_Type = Application_User_Details.getRow(2).getCell(1).getDateCellValue();
 		return Travel_Approval_Leave_Type;
 	}
 

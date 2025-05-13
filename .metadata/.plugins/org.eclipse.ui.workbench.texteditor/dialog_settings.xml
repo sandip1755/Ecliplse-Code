@@ -10,10 +10,12 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value=","/>
+			<item value="double priceRate"/>
+			<item value="Double."/>
 			<item value=")"/>
 			<item value="("/>
 			<item value="ID  = "/>
-			<item value=","/>
 			<item value="s"/>
 			<item value=");"/>
 			<item value="ID "/>
@@ -23,10 +25,16 @@
 			<item value="Travel_Application_Data.get_"/>
 			<item value="Travel_User_Details."/>
 			<item value="Travel_Application_Data.get_(i); "/>
-			<item value="ID  "/>
-			<item value="Travel_Application_Data.get"/>
 		</list>
 		<list key="findhistory">
+			<item value="&#x09;"/>
+			<item value="boolean "/>
+			<item value=";"/>
+			<item value="int "/>
+			<item value="int priceRate"/>
+			<item value="Integer."/>
+			<item value="Grade Wise KM Rate"/>
+			<item value="getRow(7)"/>
 			<item value="SettlementApplication_User_Data.getRow(Expense"/>
 			<item value="SettlementApplication_User_Data.createRow("/>
 			<item value="Expected_"/>
@@ -34,14 +42,6 @@
 			<item value="&quot;)"/>
 			<item value="(&quot;"/>
 			<item value=")"/>
-			<item value="ds.idGetText("/>
-			<item value=" = "/>
-			<item value=";"/>
-			<item value="String "/>
-			<item value="System.out.println"/>
-			<item value="&quot;);"/>
-			<item value="&quot;ctl00_ContentPlaceHolder3_"/>
-			<item value="&quot;"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

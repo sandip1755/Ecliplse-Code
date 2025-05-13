@@ -1046,6 +1046,32 @@ public class DriverSetup {
 
 	}
 
+	public  List<String> idDropDownGetAllOptions(String id) throws Exception {
+		Select a = new Select(driver.findElement(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		List<String> options = new ArrayList<String>();
+		for(WebElement option:a.getOptions()) {
+			String value = option.getText();
+			options.add(value);
+		}
+		
+		return options;
+		
+	}
+	
+	
+	public  List<String> xDropDownGetAllOptions(String xpath) throws Exception {
+		Select a = new Select(driver.findElement(By.xpath(xpath)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		List<String> options = new ArrayList<String>();
+		for(WebElement option:a.getOptions()) {
+			String value = option.getText();
+			options.add(value);
+		}
+		
+		return options;
+		
+	}
 
 	public void idDropDownSelect(String id, String VisibleTextName) throws Exception {
 		Select a = new Select(driver.findElement(By.id(id)));

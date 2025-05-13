@@ -345,7 +345,7 @@ public class Travel_Settlement_Application_Data {
 
 	public static int get_Expense_Master_Total_Expense_In_Excel() {
 		int value =0;
-		value = Expense_Type_Master.getLastRowNum();
+		value = Expense_Type_Master.getPhysicalNumberOfRows();
 		return value;
 	}
 	public static String get_Expense_Master_Expense_Type_Name(int MasterRowNo) {

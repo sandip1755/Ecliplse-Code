@@ -5,6 +5,8 @@ import BaseSetup.DriverSetup;
 public class Booking_Details_Creation_and_Validation {
 
 	static DriverSetup ds = new DriverSetup();
+	private static String test_File = System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\Testing Upload Files\\Test Upload File.PNG");
+
 
 	public static void Travel_Booking_Details_Validation(String UptoBookingTableXpath,int Travel_Record, String FolderName) throws Exception {
 
@@ -17,6 +19,8 @@ public class Booking_Details_Creation_and_Validation {
 		String Issues = "";
 		boolean pic = false;
 
+		
+		
 		for (int a = 1; a <= totalBokingDetailsInExcelFile; a++) {
 			int TravelMap = (int) Travel_Application_Data.get_Travel_Booking_SNo_Map(a);
 
@@ -28,28 +32,59 @@ public class Booking_Details_Creation_and_Validation {
 				String Expected_Mode = Travel_Application_Data.get_Travel_Booking_Mode(a);
 				String Expected_OuterDescription = Travel_Application_Data.get_Travel_Booking_Outer_Description(a);
 				boolean Booking_Details_Availability = Travel_Application_Data.get_Travel_Booking_Availability(a);
+				double Help_Desk_Amount = 0;
+						try {
+							Help_Desk_Amount = Travel_Application_Data.get_Travel_Help_desk_Booking_Approval_Amount(a);
+						} catch (Exception e) {
+						}
+						
+				boolean Self_Book = false;
+				try {
+					Self_Book = Travel_Application_Data.get_Travel_Help_desk_Self_Book(a);
+				} catch (Exception e) {
+				}
+						
+						
+
 				String Xpath_Of_The_Record = "";
 				String Xpath_Of_The_Booking_Details = null;
 
 				String Actual_Mode = "";
 				String Actual_OuterDescription = "";
+				//boolean Upload_File=false;
+				String Booked_Status="";
+				String Booked_by="";
+				String Booking_Date="";
+				String Current_Date= Travel_User_Details.get_Applicant_Today_Date();
+				
+				// Booking details Columns
 				int ModeColumn =0;
 				int DescriptionOuterColumn=0;
+				int HelpDesk_Amount_Column=0;
+				int Self_Book_Column=0;
+				int Upload_File_Column=0;
+				int Status_Column=0;
+				int Booked_by_Column=0;
+				int Booking_Date_Column=0;
+				boolean HelpDesk_Amount_Column_Visible=false;
+
+					for (int header = 1; header <= ds.xTotalRecords(UptoBookingTableXpath+"/tbody//th"); header++) {
+						String Header = ds.XpGetText(UptoBookingTableXpath+"/tbody//th["+header+"]");
+
+						if(Header.contains("Mode")) { ModeColumn = header;	}
+						if(Header.contains("Description")) { DescriptionOuterColumn = header; }
+						if (Header.contains("HelpDesk Amount")) { HelpDesk_Amount_Column = header; HelpDesk_Amount_Column_Visible =true; }
+						if (Header.contains("Self Book")) { Self_Book_Column = header; }
+						if (Header.contains("Upload File")) { Upload_File_Column = header; }
+						if (Header.contains("Status")) { Status_Column = header; }
+						if (Header.contains("Booked by")) { Booked_by_Column = header; }
+						if (Header.contains("Booking Date")) { Booking_Date_Column = header; }
+
+					}
 				
-				for (int header = 1; header <= ds.xTotalRecords(UptoBookingTableXpath+"/tbody//th"); header++) {
-					String Header = ds.XpGetText(UptoBookingTableXpath+"/tbody//th["+header+"]");
-					
-					if(Header.contains("Mode")) {
-						ModeColumn = header;
-					}
-					if(Header.contains("Description")) {
-						DescriptionOuterColumn = header;
-					}
-					
-				}
 
 				String RecordsTableXpath = UptoBookingTableXpath+"/tbody/tr";
-				
+				 
 				// Finding the Xpath with matching details
 				for (int xfind = 2; xfind <= ds.xTotalRecords(RecordsTableXpath); xfind++) {
 					ds.ImpWait(0);
@@ -65,6 +100,48 @@ public class Booking_Details_Creation_and_Validation {
 						Booking_Details_Found = true;
 						ds.makeGreen("x", Xpath_Of_The_Record + "/td["+ModeColumn+"]");
 						ds.makeGreen("x", Xpath_Of_The_Record + "/td["+DescriptionOuterColumn+"]");
+						
+						// For Help desk approval
+						if(HelpDesk_Amount_Column_Visible ==true) {
+							ds.xSendkeys( Xpath_Of_The_Record+"/td["+HelpDesk_Amount_Column+"]//input[1]", String.valueOf(Help_Desk_Amount));
+
+
+							// Booking attachment adding and validation the details 
+							if(Self_Book==true) {
+								ds.xClick(Xpath_Of_The_Record+"/td["+Self_Book_Column+"]//input[1]");
+							}else {
+								ds.xSendFile( Xpath_Of_The_Record+"/td["+Upload_File_Column+"]/label//input[1]", test_File);
+								Thread.sleep(1500);
+								 Booked_Status = ds.XpGetText( Xpath_Of_The_Record+"/td["+Status_Column+"]//span[1]");
+								if(Booked_Status.equalsIgnoreCase("Booked")) {
+									ds.makeGreen("x", Xpath_Of_The_Record+"/td["+Status_Column+"]//span[1]");
+									//Upload_File = true;
+									Booked_by = ds.XpGetText( Xpath_Of_The_Record+"/td["+Booked_by_Column+"]//span[1]");									
+
+									// Booking Date Validation after adding the attachment
+									Booking_Date = ds.XpGetText( Xpath_Of_The_Record+"/td["+Booking_Date_Column+"]//span[1]");
+									if(Booking_Date.equalsIgnoreCase(Current_Date)) {
+										ds.makeGreen("x", Xpath_Of_The_Record+"/td["+Booking_Date_Column+"]//span[1]");
+									}else{
+										ds.makeRed("x", Xpath_Of_The_Record+"/td["+Booking_Date_Column+"]//span[1]");
+										Issues =("Expected Booking Deatils: "+Current_Date+ " Actual Date: "+Booking_Date+" In "+i+" booking details  "+Actual_Mode+" Mode ");
+										ds.TakeScreenshotOnImage("In Travel Help Desk after adding the booking attachment not showing the Booking date with Present date In "+i+" booking details  "+Actual_Mode+" Mode ",Issues, FolderName);										
+										Issues="";
+										pic=false;
+									}
+
+								}else{
+									ds.makeRed("x", Xpath_Of_The_Record+"/td["+Status_Column+"]//span[1]");
+									Issues =("In Travel Help Desk after adding the booking attachment not showing the status as Booked In "+i+" booking details  "+Actual_Mode+" Mode ");
+									ds.TakeScreenshotOnImage(Issues,"",FolderName);
+									Issues="";
+									pic=false;
+
+								}
+							
+							}
+						}
+						
 						break;
 					} else {
 						Booking_Details_Found = false;

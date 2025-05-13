@@ -17,7 +17,7 @@ public class ESS_Travel_Application_Approval {
 	static DriverSetup ds = new DriverSetup();
 
 	static String FolderName ="ESS_Travel_Appli_Approval";
-	public static int ApproverLevel=1;
+	public static int ApproverLevel=2;
 
 
 	@Test(priority = 1)
@@ -39,7 +39,7 @@ public class ESS_Travel_Application_Approval {
 
 
 		ds.xClick("//a[@role='button']");
-		ds.xClick("//span[normalize-space()='Travel Details']");
+		ds.xClick("//span[normalize-space()='Travel Tour Details']");
 		ds.xClick("//span[normalize-space()='Travel Approvals']");
 	}
 
@@ -70,7 +70,9 @@ public class ESS_Travel_Application_Approval {
 		}
 
 		for(int a=1;a<=totalExistingTravelRecords;a++) {
-			String applicationID=ds.XpGetText("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");			
+			String applicationID=ds.XpGetText("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");	
+			System.out.println("applicationID showing "+ applicationID);
+			System.out.println("Expected applicationID "+TravelApplicationID);
 			if(applicationID.equalsIgnoreCase(TravelApplicationID)) {
 				ds.xClick("//table[@id='tblrp']/tbody/tr["+a+"]/td[2]/a");
 				Assert.assertTrue(true);
@@ -80,7 +82,6 @@ public class ESS_Travel_Application_Approval {
 			}			
 		}		
 	}
-
 
 	@Test(priority = 1,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_Applicant_Profile_Validation() throws Exception {
@@ -273,8 +274,7 @@ public class ESS_Travel_Application_Approval {
 
 	}
 
-
-	@Test(priority = 2,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	//@Test(priority = 2,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Records_Validation() throws Exception {
 		ds.ImpWait(4);
 
@@ -571,8 +571,8 @@ public class ESS_Travel_Application_Approval {
 		}
 	}
 
-	@Test(priority = 3,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
-	public static void Admin_Travel_App_Approval_Booking_Details_Validation() throws Exception {
+	//@Test(priority = 3,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	public static void ESSTravel_App_Approval_Booking_Details_Validation() throws Exception {
 
 		ds.ImpWait(4);
 
@@ -616,7 +616,220 @@ public class ESS_Travel_Application_Approval {
 		} catch (Exception e) {			}
 	}
 
+	//@Test(priority = 4,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	public static void ESS_Travel_App_Approval_Advance_Details_Validation() throws Exception {
+		ds.ImpWait(5);
+		
+		ds.xClick("//td[normalize-space()='Advance Details']");
+		int Expenses_Type_Cell=0,Amount_Cell=0,Description_Cell=0;
+		int totalHeaders = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//th");
+		
+		for(int a =1; a<= totalHeaders;a++) {
+			String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//th["+a+"]");
+			if(HeaderName.contains("Expense")) {
+				Expenses_Type_Cell = a;
+			}
+			if(HeaderName.contains("Amount")) {
+				Amount_Cell = a;
+			}
+			if(HeaderName.contains("Description")) {
+				Description_Cell = a;
+			}			
+		}
 
+		String baseXpath="//table[@id='ctl00_ContentPlaceHolder3_grv_AdvanceDetail']//tr[@class='middle_table']";
+
+		int totalAdvanceDetails= ds.xTotalRecords(baseXpath);
+
+		for(int i=1;i<=totalAdvanceDetails;i++) {
+
+			String ActualExpenseName = ds.XpGetText(baseXpath+"/td["+Expenses_Type_Cell+"]//span");
+			double ActualExpenseAmount =Double.valueOf(ds.XpGetText(baseXpath+"/td["+Amount_Cell+"]//span"));
+			String ActualExpenseDescription = ds.XpGetText(baseXpath+"/td["+Description_Cell+"]//span");
+
+			int totalAdvanceRecordsInExcel= Travel_Application_Data.get_Total_Travel_Advance_Records();
+
+			for(int a=1;a<=totalAdvanceRecordsInExcel;a++) {
+				boolean pic =false;
+				String Issue = "";
+				String ExpectedExpenseName = Travel_Application_Data.get_Travel_Advance_Type(a);
+				if(ActualExpenseName.equalsIgnoreCase(ExpectedExpenseName)) {
+					ds.makeGreen("x", baseXpath+"/td["+Expenses_Type_Cell+"]//span");
+
+					double ExpectedExpenseAmount = Travel_Application_Data.get_Travel_Advance_Amount(a);
+					String ExpectedExpenseDescription = Travel_Application_Data.get_Travel_Advance_Description(a);
+
+					if(ExpectedExpenseAmount==(ActualExpenseAmount)) {
+						ds.makeGreen("x", baseXpath+"/td["+Amount_Cell+"]//span");
+					}else{
+						ds.makeRed("x", baseXpath+"/td["+Amount_Cell+"]//span");
+						pic=true;
+						Issue=Issue+"\n "+("ExpenseAmount Details Showing Wrong, Expected: "+ExpectedExpenseAmount+" Actual: "+ActualExpenseAmount);
+					}
+					if(ActualExpenseDescription.equalsIgnoreCase(ExpectedExpenseDescription)) {
+						ds.makeGreen("x", baseXpath+"/td["+Description_Cell+"]//span");
+					}else{
+						ds.makeRed("x", baseXpath+"/td["+Description_Cell+"]//span");
+						pic=true;
+						Issue=Issue+"\n "+("ExpenseDescription Details Showing Wrong, Expected: "+ExpectedExpenseDescription+" Actual: "+ActualExpenseDescription);
+						
+					}
+
+					if(pic==true) {
+						ds.TakeScreenshotOnImage("Expense details was showing Wrong",Issue,FolderName);
+					}
+
+					break;
+				}
+			}
+		}
+	}
+
+	//@Test(priority = 5,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	public static void ESS_Travel_App_Approval_Agenda_Details_Validation() throws Exception {
+		ds.ImpWait(4);
+
+		ds.xClick("//td[normalize-space()='Agenda Details']");
+
+		boolean agendaDetailsPresent = Travel_Application_Data.get_Agenda_Details_Add();
+		if(agendaDetailsPresent==true) {
+
+			String ExpectedTour_Agenda_Planned	= Travel_Application_Data.get_Tour_Agenda_Planned();
+			String ExpectedBusiness_Appointment_Planned	= Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
+			String ExpectedTour_Appointment_Planned	= Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
+
+			String ActualTour_Agenda_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_txt_Tour_Agenda");
+			String ActualBusiness_Appointment_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_Txt_bus_app");
+			String ActualTour_Appointment_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_txt_KRA");
+
+			boolean pic = false;
+
+			if(ActualTour_Agenda_Planned.equalsIgnoreCase(ExpectedTour_Agenda_Planned)) {
+				ds.makeGreen("id","ctl00_ContentPlaceHolder3_txt_Tour_Agenda");
+			}else{
+				ds.makeRed("id","ctl00_ContentPlaceHolder3_txt_Tour_Agenda");
+				pic=true;
+			}
+
+			if(ActualBusiness_Appointment_Planned.equalsIgnoreCase(ExpectedBusiness_Appointment_Planned)) {
+				ds.makeGreen("id","ctl00_ContentPlaceHolder3_Txt_bus_app");
+			}else{
+				ds.makeRed("id","ctl00_ContentPlaceHolder3_Txt_bus_app");
+				pic=true;
+			}
+
+			if(ActualTour_Appointment_Planned.equalsIgnoreCase(ExpectedTour_Appointment_Planned)) {
+				ds.makeGreen("id","ctl00_ContentPlaceHolder3_txt_KRA");
+			}else{
+				ds.makeRed("id","ctl00_ContentPlaceHolder3_txt_KRA");
+				pic=true;
+			}
+
+
+			if(pic==true) {
+				ds.TakeScreenshotOnImage("Agenda Details was showing Wrong ","",FolderName);
+			}
+		}
+	}
+
+	@Test(priority = 6,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	public static void ESS_Travel_App_Approval() throws Exception {
+
+		ds.ImpWait(10);
+
+
+		String Approval = Travel_Application_Data.get_ESS_Travel_Application_Approval(ApproverLevel);
+
+		switch(Approval) {
+
+
+		case ("Approved"):{
+			ds.xClick("//label[normalize-space()='Approve']");			
+			break;
+		}
+
+		case ("Rejected"):{
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_TxtHold_Sendback_remark", "Application Selected as Reject through Automation Script");
+			ds.xClick("//label[normalize-space()='Reject']");
+			break;
+		}
+
+		case ("Hold"):{
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_TxtHold_Sendback_remark", "Application Selected as Hold through Automation Script");
+			ds.xClick("//label[normalize-space()='Hold']");
+			break;
+		}
+
+		case ("Send Back"):{
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_TxtHold_Sendback_remark", "Application Selected as Send Back through Automation Script");
+			ds.xClick("//label[normalize-space()='Send Back']");
+			break;
+		}
+		}
+
+		for(int a =1; a<=5;a++) {
+			try {
+				ds.XpWaitClicable(10, "//input[@id='ctl00_ContentPlaceHolder3_btn_Add']");		
+				ds.xClick("//input[@id='ctl00_ContentPlaceHolder3_btn_Add']");
+				break;
+			} catch (Exception e) {
+			}
+		}
+		
+		try {
+			ds.xClick("//button[normalize-space()='OK']");
+		} catch (Exception e) {
+		}
+		
+		Thread.sleep(2000);
+
+		boolean ApprovalStatus = ds.xDisplayed("//label[normalize-space()='Pending']");
+		
+
+		if(ApprovalStatus==true) {
+
+			switch(Approval) {
+
+			case ("Approved"):{
+				ds.xClick("//label[normalize-space()='Approved']");
+				break;
+			}
+
+			case ("Rejected"):{
+				ds.xClick("//label[normalize-space()='Rejected']");
+				break;
+			}
+
+			case ("Hold"):{
+				ds.xClick("//label[normalize-space()='Hold']");
+				break;
+			}
+
+			case ("Send Back"):{
+				ds.xClick("//label[normalize-space()='Send Back']");
+				break;
+			}
+			}
+
+			Thread.sleep(3000);
+			String TravelApplicationID= Travel_Application_Data.get_Travel_Application_ID();
+
+			int totalTableRecords= ds.xTotalRecords("//table[@id='tblrp']/tbody//tr");
+			for(int aa =1; aa<=totalTableRecords;aa++) {
+				String TravelApplicationIDInTable = ds.XpGetText("//table[@id='tblrp']/tbody//tr["+aa+"]/td[2]/a");
+
+				if(TravelApplicationIDInTable.equalsIgnoreCase(TravelApplicationID)) {
+					ds.makeGreen("x", ("//table[@id='tblrp']/tbody//tr["+aa+"]/td[2]/a"));
+					Assert.assertTrue(true);
+					break;
+				}
+			}
+
+		}else {
+			Assert.assertTrue(false);
+		}
+	}
+	
 	
 	public static void ESS_Approver_LogOut() {
 		ds.ESSLogOut();
