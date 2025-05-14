@@ -34,4 +34,6 @@
     <fullyQualifiedTypeName name="CommonClasses.Booking_Details_Creation_and_Validation"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_User_Details"/>
     <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="ESS_Travel.Get_User_Expense_Limits_for_Travel_Settlemetns"/>
+    <fullyQualifiedTypeName name="org.openqa.selenium.By"/>
 </qualifiedTypeNameHistroy>

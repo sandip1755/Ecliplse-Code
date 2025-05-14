@@ -27,6 +27,11 @@
 			<item value="Travel_Application_Data.get_(i); "/>
 		</list>
 		<list key="findhistory">
+			<item value="Percent:"/>
+			<item value="MasterRowNo"/>
+			<item value="[RemoteTestNG] detected TestNG version 7.0.0"/>
+			<item value="button"/>
+			<item value="ok"/>
 			<item value="&#x09;"/>
 			<item value="boolean "/>
 			<item value=";"/>
@@ -37,11 +42,6 @@
 			<item value="getRow(7)"/>
 			<item value="SettlementApplication_User_Data.getRow(Expense"/>
 			<item value="SettlementApplication_User_Data.createRow("/>
-			<item value="Expected_"/>
-			<item value="if(Exp_ExpenseType.equalsIgnoreCase(ExpenseType)) {"/>
-			<item value="&quot;)"/>
-			<item value="(&quot;"/>
-			<item value=")"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

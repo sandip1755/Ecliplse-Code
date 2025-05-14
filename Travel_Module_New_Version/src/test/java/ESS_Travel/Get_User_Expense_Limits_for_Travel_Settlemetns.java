@@ -253,5 +253,74 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 	}
 
 
+	public static double Get_User_Max_KM_Limit(String ExpenseName,String SheetName) throws Exception {
+
+		TravelExcelFIleHandler ex= new TravelExcelFIleHandler();
+		
+		String ApplicantGrade = ex.TravelSettlementGetSheet("SettlementApplication_User_Data").getRow(4).getCell(2).getStringCellValue();
+		String ApplicantDesignation = ex.TravelSettlementGetSheet("SettlementApplication_User_Data").getRow(4).getCell(6).getStringCellValue();
+
+		int ExpenseTypeCell=0;
+		int ActiveCell=0;
+		int Grade_DesignationCell=0;
+		
+		double MaxKmLimit=0;
+
+
+		Sheet expenseDetails=ex.TravelAdminGetSheet(SheetName);
+		int lastRow= expenseDetails.getLastRowNum();
+
+		switch(SheetName) {
+ 
+		// Validating where the Expense is active and assigned to the applicant's Grade/Designation
+		case("Grade Wise KM Rate"): {
+			ExpenseTypeCell=0;
+			ActiveCell=1;
+			Grade_DesignationCell=2;
+
+			for(int k=1; k<=lastRow;k++) {
+				String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue(); 
+				if(expenseName.equalsIgnoreCase(ExpenseName)) { // comparing the expense name
+					String Grade= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					if(Grade.equalsIgnoreCase(ApplicantGrade)) {
+						boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+						if(ExpenseStatus) {
+							MaxKmLimit=expenseDetails.getRow(k).getCell(4).getNumericCellValue();
+							break;								
+						}
+					}
+				}
+			}
+			break;
+		}
+		case("Designation Wise KM Rate"): {
+			ExpenseTypeCell=0;
+			ActiveCell=1;
+			Grade_DesignationCell=2;
+
+			for(int k=1; k<=lastRow;k++) {
+				String expenseName=expenseDetails.getRow(k).getCell(ExpenseTypeCell).getStringCellValue(); 
+				if(expenseName.equalsIgnoreCase(ExpenseName)) { // comparing the expense name
+					String Designation= expenseDetails.getRow(k).getCell(Grade_DesignationCell).getStringCellValue();
+					if(Designation.equalsIgnoreCase(ApplicantDesignation)) {
+						boolean ExpenseStatus=expenseDetails.getRow(k).getCell(ActiveCell).getBooleanCellValue();
+						if(ExpenseStatus) {
+							MaxKmLimit=expenseDetails.getRow(k).getCell(4).getNumericCellValue();
+							break;								
+						}
+					}
+				}
+			}
+			break;
+		}
+					
+		
+
+		}
+		return MaxKmLimit;
+
+	}
+
+	
 
 }

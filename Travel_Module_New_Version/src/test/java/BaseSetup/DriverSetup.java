@@ -373,6 +373,10 @@ public class DriverSetup {
 
 	}
 
+	public void ClickOkButton() {
+		driver.findElement(By.xpath("//button[normalize-space()='OK']")).click();
+	}
+	
 	public void ltClick(String LinkText) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.linkText(LinkText)));
 		DriverSetup.makeOrange("LinkText", LinkText);
@@ -1375,8 +1379,27 @@ public class DriverSetup {
 
 
 	}
+	
+	public void idMakeEnable(String id) {
 
+		DriverSetup.makeOrange("id", id);
+		WebElement element= driver.findElement(By.id(id));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
+		try {
+			JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+			jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", element);}
+		catch (Exception e) {	}
+		}
+	
+	public void xMakeEnable(String xpath) {
 
+		WebElement element= driver.findElement(By.xpath(xpath));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
+		try {
+			JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+			jsExecutor.executeScript("arguments[0].removeAttribute('disabled');", element);}
+		catch (Exception e) {	}
+		}
 
 
 	public String xGetDrpSelectedOption(String xpath) {

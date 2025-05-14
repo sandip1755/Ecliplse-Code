@@ -379,8 +379,8 @@ public class ESS_Travel_Settlement_Application_Creation {
 			LocalDateTime To_Time = Travel_Settlement_Application_Data.get_Settlement_Expense_To_Time(Creation);
 			LocalDateTime Duration = Travel_Settlement_Application_Data.get_Settlement_Expense_Duration(Creation);
 			double No_of_Days = Travel_Settlement_Application_Data.get_Settlement_Expense_No_of_Days(Creation);
-			double Expense_KM = Travel_Settlement_Application_Data.get_Settlement_Expense_Expense_KM(Creation);
-			double Expense_Amount = Travel_Settlement_Application_Data.get_Settlement_Expense_Expense_Amount(Creation);
+			int Expense_KM = (int) Travel_Settlement_Application_Data.get_Settlement_Expense_Expense_KM(Creation);
+			int Expense_Amount = (int) Travel_Settlement_Application_Data.get_Settlement_Expense_Expense_Amount(Creation);
 			boolean Self_Pay = Travel_Settlement_Application_Data.get_Settlement_Expense_Self_Pay(Creation);
 			String Comments = Travel_Settlement_Application_Data.get_Settlement_Expense_Comments(Creation);
 			boolean Receipt_Missing = Travel_Settlement_Application_Data.get_Settlement_Expense_Receipt_Missing(Creation);
@@ -403,7 +403,6 @@ public class ESS_Travel_Settlement_Application_Creation {
 					if (Expense_Type.equalsIgnoreCase(ExpenseName)) {
 						MasterRowNo = find;
 
-						System.out.println("MasterRowNo:"+MasterRowNo);
 						break;
 					}
 				}
@@ -583,14 +582,16 @@ public class ESS_Travel_Settlement_Application_Creation {
 						Thread.sleep(500);
 
 						MaxLimitExpenseAmount = Double.valueOf(ds.XpGetAttriVal(BaseXpath + "/td[" + Limit_Amount_Column + "]/input[2]", "value"));
-						ExpMaxLimitExpenseAmount = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
+						ExpMaxLimitExpenseAmount = (int) Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
 
-						if (MaxLimitExpenseAmount == ExpMaxLimitExpenseAmount) {
+						if ((int)MaxLimitExpenseAmount == (int)ExpMaxLimitExpenseAmount) {
 							ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
 						} else {
 							ds.makeRed("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
-							System.err.println("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
-							System.out.println("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
+							
+							String Issue =("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
+							Issue=Issue+"\n "+("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
+							ds.TakeScreenshotOnImage("Max Limit Amounts showing Wrong for the Travel Expense "+Expense_Type+" in the "+Creation+ " Record ", Issue, FolderName);
 						}
 
 					} else {
@@ -613,14 +614,16 @@ public class ESS_Travel_Settlement_Application_Creation {
 			// Expense_Amount_Column_Visibile
 			if (Expense_Amount_Column_Visibile == true) {
 				MaxLimitExpenseAmount = Double.valueOf(ds.XpGetAttriVal(BaseXpath + "/td[" + Limit_Amount_Column + "]/input[2]", "value"));
-				ExpMaxLimitExpenseAmount = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
+				ExpMaxLimitExpenseAmount = (int) Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
 
-				if (MaxLimitExpenseAmount == ExpMaxLimitExpenseAmount) {
+				if ((int)MaxLimitExpenseAmount == (int)ExpMaxLimitExpenseAmount) {
 					ds.makeGreen("x", BaseXpath + "/td[" + Limit_Amount_Column + "]");
 				} else {
 					ds.makeRed("x", BaseXpath + "/td[" + Limit_Amount_Column + "]");
-					System.err.println("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
-					System.out.println("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
+					
+					String Issue =("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
+					Issue=Issue+"\n "+("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
+					ds.TakeScreenshotOnImage("Max Limit Amounts showing Wrong for the Travel Expense "+Expense_Type+" in the "+Creation+ " Record ", Issue, FolderName);
 				}
 			}
 
@@ -657,7 +660,6 @@ public class ESS_Travel_Settlement_Application_Creation {
 						ExpMaxLimitExpenseAmount = (ExpMaxLimitExpenseAmount / 100) * Percentage;
 
 						System.out.println("Alert Message: " + ExpectedPercentagee);
-						System.out.println("Percent: " + Percentage);
 						if (!(Percentage == Paid_Percentage_Value)) {
 							// add code
 						}
@@ -669,10 +671,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 				}
 			}
 
-			// Add_to_Overlimit_Setting
-			if (Add_to_Overlimit_Setting == true) {
-
-			}
+			
 
 			// Pre_Post_Date_disable_Setting
 			if (Pre_Post_Date_disable_Setting == true) {
@@ -690,10 +689,66 @@ public class ESS_Travel_Settlement_Application_Creation {
 			// Click on Add Button
 			ds.xClick(BaseXpath + "/td[" + Add_Column + "]//img");
 
+			// Add_to_Overlimit_Setting
+			if (Add_to_Overlimit_Setting == false) {
+				//double MaxLImit =0;
+				double AddedAmount =0;
+				
+				//double MaxKmLimit = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Max_KM_Limit(Expense_Type, Expense_Limits_Sheet_Name);
+				double RatePerKM = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Rate_Per_KM(Expense_Type, Expense_Limits_Sheet_Name);
+				
+				
+				if(Fuel_Rate_Setting==true) {
+					//MaxLImit = MaxKmLimit*RatePerKM;
+					AddedAmount = Expense_KM * RatePerKM;
+
+				}
+				else {
+					//MaxLImit = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
+					AddedAmount = Expense_Amount;
+				}
+				
+
+				
+				if(AddedAmount>ExpMaxLimitExpenseAmount) {
+					String Message = ds.idGetText("swal2-title");
+					if(Message.contains("Amount exceeds the allowed limit")) {
+						ds.ClickOkButton();
+						
+						ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
+						try {ds.acceptAlert();} catch (Exception e) {			}
+						ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
+						try {ds.acceptAlert();} catch (Exception e) {			}
+						ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
+						if (Receipt_Missing_Column_Visibile) {
+							if (Receipt_Missing == false) {
+								ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
+							}
+						}
+						
+						if(Fuel_Rate_Setting==true) {
+							int newKM = (int) (ExpMaxLimitExpenseAmount/RatePerKM);
+							
+							boolean KmColumEnabled = ds.xEnabled(BaseXpath + "/td[" + Expense_KM_Column + "]/input");
+							if(KmColumEnabled == false) {
+								ds.TakeScreenshotOnImage("For Expense "+Expense_Type+ " the KM column showing in Disable State after applying Over Limit ", "", FolderName);
+							}
+							
+							ds.xMakeEnable(BaseXpath + "/td[" + Expense_KM_Column + "]/input");							
+							ds.xSendkeys(BaseXpath + "/td[" + Expense_KM_Column + "]/input", String.valueOf(newKM));
+						}
+						else {
+							ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input", String.valueOf(ExpMaxLimitExpenseAmount));
+						}
+						ds.xClick(BaseXpath + "/td[" + Add_Column + "]//img");
+					}
+				}
+				MaxLimitExpenseAmount = Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Limit_Amount_Column + "]"));
+			}
+
 			Thread.sleep(500);
 
-			double Total_Amount = Double
-					.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
+			int Total_Amount = Integer.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
 
 			if (Self_Pay == true) {
 				Self_Paid_Amount = Self_Paid_Amount + Total_Amount;
@@ -705,9 +760,9 @@ public class ESS_Travel_Settlement_Application_Creation {
 			double Diff_Amount = Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
 			Travel_Settlement_Application_Data.put_Settlement_Expense_Diff_Amount(Creation,Diff_Amount);
 
-			double Exp_Diff_Ammount = ExpMaxLimitExpenseAmount - Total_Amount;
+			int Exp_Diff_Ammount = (int) (ExpMaxLimitExpenseAmount - Total_Amount);
 
-			if (Diff_Amount == Exp_Diff_Ammount) {
+			if ((int)Diff_Amount == Exp_Diff_Ammount) {
 				ds.makeGreen("x", (BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
 			} else {
 				ds.makeRed("x", (BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
@@ -736,6 +791,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 		System.out.println("Self Paid Amount :" + Self_Paid_Amount);
 		System.out.println("Company Paid Amount :" + Company_Paid_Amount);
 		System.out.println("Total Expense Incurred Amount :" + (Self_Paid_Amount + Company_Paid_Amount));
+		//System.out.println("Balance Amount :" + (Self_Paid_Amount + Company_Paid_Amount));
 
 	}
 
