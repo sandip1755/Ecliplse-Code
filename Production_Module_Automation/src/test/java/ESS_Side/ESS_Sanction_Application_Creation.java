@@ -3,41 +3,23 @@ package ESS_Side;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import Admin_Side.*;
+import Admin_Side.Masters_Data_Gethering;
+import Admin_Side.Sanction_Applicant_Data_Gathering;
 import BaseSetup.DriverSetup;
-import CommonClasses.ProductionExcelFIleHandler;
 import CommonClasses.Sanction_Applicant_Details;
 
 public class ESS_Sanction_Application_Creation {
 
 	
 	public static DriverSetup ds = new DriverSetup();
-	public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
 	public static List<String> AdminSideTotalExsitingSanctionRecordsIDs = new ArrayList<String>();
 	static String FolderName = "ESS_Sanction_Application_Creation";
 	public static String Application_Applied_By = "";
 
 
-	 @BeforeClass
-	public static void All_Files_Open() throws Exception {
-		ex.ProductionAdminFileOpen();
-		ex.SanctionApplicationFileOpen();
-		//ds.startRecording(FolderName);
-	}
-
-	@AfterClass
-	public static void All_Files_close() throws Exception {
-		ex.ProductionAdminFileClose();
-		ex.SanctionApplicationFileClose();
-		//ds.stopRecording();
-	}
-    
 
 	@Test(priority = 1)
 	public static void Sanction_Applicant_Login() throws Exception {
@@ -70,11 +52,8 @@ public class ESS_Sanction_Application_Creation {
 		} catch (Exception e) {	}
 		
 		
-
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-		Sanction_Application_Creation.getRow(10).createCell(1).setCellValue(Application_Applied_By);
-		ex.SanctionApplicationFileWrite();
-
+		Sanction_Applicant_Details.Put_Application_Applied_By(Application_Applied_By);
+		
 	}
 
 	
@@ -118,8 +97,6 @@ public class ESS_Sanction_Application_Creation {
 	@Test(priority = 3,dependsOnMethods = "ESS_Sanction_Application_Navigation")
 	public static void ESS_Sanction_Application_Creating() throws Exception {
 		ds.ImpWait(5);
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-
 		ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");
 		
 		try {
@@ -249,7 +226,7 @@ public class ESS_Sanction_Application_Creation {
 					Issues = Issues+"/n "+i+" Date is not Enabled ";
 				}
 
-				int StrentRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(i).getNumericCellValue();
+				int StrentRequiredForDate = Sanction_Applicant_Details.getSanction__Strent_Required_For_Date(i);
 				ds.xSendkeys(BaseXpath+"["+i+"]/input", StrentRequiredForDate);
 			}
 		}
@@ -288,8 +265,7 @@ public class ESS_Sanction_Application_Creation {
 
 	@Test(priority = 3,dependsOnMethods = "ESS_Sanction_Application_Creating")
 	public static void ESS_Sanction_Applicant_Side_Application_Finding() throws Exception {
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-		ds.ImpWait(5);
+	ds.ImpWait(5);
 		
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_month", Sanction_Applicant_Details.get_Sanction_Month());
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddl_search_year", Sanction_Applicant_Details.get_Sanction_Year());
@@ -427,7 +403,7 @@ public class ESS_Sanction_Application_Creation {
 		AdminSideNewExsitingSanctionRecordsIDs.removeAll(AdminSideTotalExsitingSanctionRecordsIDs);
 		String Sanction_Application_ID=AdminSideNewExsitingSanctionRecordsIDs.get(0);
 
-		Sanction_Application_Creation.getRow(11).createCell(1).setCellValue(Sanction_Application_ID);
+		Sanction_Applicant_Details.Put_Sanction_Application_ID(Sanction_Application_ID);
 
 		
 		boolean pic = false;
@@ -587,13 +563,12 @@ public class ESS_Sanction_Application_Creation {
 						if(!(ApproverID.isBlank()||ApproverID.isEmpty())) {
 							ApproverID=ApproverID.split("Manager")[1].split(":")[1].split("-")[0].replace(" ", "");
 							System.out.println("Approver ID="+ApproverID);
-							Sanction_Application_Creation.getRow(12).createCell(1).setCellValue(aa);
-							Sanction_Application_Creation.getRow(aa+12).createCell(1).setCellValue(ApproverID+"@"+domain);
+							Sanction_Applicant_Details.Put_Sanction_Application_Approver_Level(aa);
+							Sanction_Applicant_Details.Put_Sanction_Application_Approver_ID(aa,ApproverID+"@"+domain);
 						}else {
 							break;
 						}
 					}
-					ex.SanctionApplicationFileWrite();
 				}
 				
 				if(pic ==true) {						
@@ -612,8 +587,7 @@ public class ESS_Sanction_Application_Creation {
 	@Test(priority = 4,dependsOnMethods = "ESS_Sanction_Applicant_Side_Application_Finding")
 	public static void Ess_Saved_Sanction_Application_Validation_and_Recheck_Data() throws Exception {
 		ds.ImpWait(5);
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-
+		
 		//Element ID Values
 		String monthID = "ctl00_ContentPlaceHolder2_ddlmonth";
 		String yearID = "ctl00_ContentPlaceHolder2_ddlYear_WhosOff";
@@ -834,7 +808,7 @@ public class ESS_Sanction_Application_Creation {
 
 
 			if(Add_New_Dates_Data==true) {
-				ExpectedStrentRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(i).getNumericCellValue();
+				ExpectedStrentRequiredForDate = Sanction_Applicant_Details.getSanction__Strent_Required_For_Date(i);
 			}else {
 				ExpectedStrentRequiredForDate =Expected_SS_New;
 			}
@@ -870,16 +844,14 @@ public class ESS_Sanction_Application_Creation {
 		ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
 		ds.ESSLogOut();
 
-		ex.SanctionApplicationFileWrite();
 	}
 
 	@Test(priority = 5,dependsOnMethods = "Ess_Saved_Sanction_Application_Validation_and_Recheck_Data")
 	public static void Admin_Sanction_Applicant_Side_Login() throws Exception {
 		
 		ds.ImpWait(5);
-		Sheet Admin_Data = ex.ProductionAdminGetSheet("Admin_Data");		
-		String URL = Admin_Data.getRow(0).getCell(1).getStringCellValue();
-		String AdminLoginID = Admin_Data.getRow(1).getCell(1).getStringCellValue();
+		String URL = Sanction_Applicant_Details.get_URL();
+		String AdminLoginID = Sanction_Applicant_Details.get_Admin_Login_ID();
 
 		ds.getURL(URL);
 		ds.idSendkeys("txtusename", AdminLoginID);
@@ -1191,8 +1163,7 @@ public class ESS_Sanction_Application_Creation {
 
 	@Test(priority = 7,dependsOnMethods = "Admin_Sanction_Applicant_Side_Application_Finding")
 	public static void Sanction_Admin_Side_Application_Data_Validation() throws Exception {		
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-
+	
 		//Element ID Values
 		String monthID = "ctl00_ContentPlaceHolder2_ddlmonth";
 		String yearID = "ctl00_ContentPlaceHolder2_ddlYear_WhosOff";
@@ -1402,7 +1373,7 @@ public class ESS_Sanction_Application_Creation {
 
 
 			if(Add_New_Dates_Data==true) {
-				ExpectedStrentRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(i).getNumericCellValue();
+				ExpectedStrentRequiredForDate = Sanction_Applicant_Details.getSanction__Strent_Required_For_Date(i);
 			}else {
 				ExpectedStrentRequiredForDate =Expected_SS_New;
 			}

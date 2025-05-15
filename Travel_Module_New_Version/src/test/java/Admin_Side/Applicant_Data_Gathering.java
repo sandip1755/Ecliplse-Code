@@ -9,8 +9,6 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
@@ -24,22 +22,7 @@ public class Applicant_Data_Gathering {
 	static Travel_User_Details tad = new Travel_User_Details();
 	static DriverSetup ds = new DriverSetup();
 
-	@BeforeClass
-	public static void FilesOpenBeforeClass() throws Exception {
-		ex.TravelAdminFileOpen();
-		ex.TravelApplicationFileOpen();
-		ex.TravelSettlementFileOpen();
-	}	
-
-	@AfterClass
-	public static void FilesClosingAfterClass() throws Exception {
-
-		ex.TravelAdminFileClose();
-		ex.TravelApplicationFileClose();
-		ex.TravelSettlementFileClose();
-	}
-
-
+	
 	@Test(priority = 1)
 	public static void Travel_Admin_Login() throws Exception {
 
@@ -1302,8 +1285,7 @@ public class Applicant_Data_Gathering {
 	//@Test(priority = 6)
 	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
 	public static void User_Applicable_Travel_Modes() throws Exception {
-		Applicant_Data_Gathering.FilesOpenBeforeClass();
-
+		
 		Sheet Desingnation_Travel_Modes=ex.TravelAdminGetSheet("Desingnation_Travel_Modes");
 		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");

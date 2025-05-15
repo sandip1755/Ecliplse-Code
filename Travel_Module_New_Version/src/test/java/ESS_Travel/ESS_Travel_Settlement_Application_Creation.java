@@ -4,10 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import Admin_Side.Applicant_Data_Gathering;
@@ -295,10 +292,6 @@ public class ESS_Travel_Settlement_Application_Creation {
 		List<String> ExpensesOptions = new ArrayList<String>();
 
 
-		
-
-
-
 		// Expense Page Side Columns mapping
 		int Expense_Type_Column = 0,City_Column = 0,Travel_Mode_Column = 0,For_Date_Column = 0,From_Time_Column = 0,To_Time_Column = 0,Duration_Column = 0,No_of_Days_Column = 0,Limit_Amount_Column = 0,
 				Expense_KM_Column = 0,Expense_Amount_Column = 0,Diff_Amount_Column = 0,Self_Pay_Column = 0,Comments_Column = 0,Receipt_Missing_Column = 0,Guest_Name_Column = 0,Other_Employee_Column = 0,
@@ -367,7 +360,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 			} catch (Exception e) {
 				// TODO: handle exception
 			}
-			
+
 
 
 
@@ -588,7 +581,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 							ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
 						} else {
 							ds.makeRed("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
-							
+
 							String Issue =("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
 							Issue=Issue+"\n "+("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
 							ds.TakeScreenshotOnImage("Max Limit Amounts showing Wrong for the Travel Expense "+Expense_Type+" in the "+Creation+ " Record ", Issue, FolderName);
@@ -620,7 +613,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 					ds.makeGreen("x", BaseXpath + "/td[" + Limit_Amount_Column + "]");
 				} else {
 					ds.makeRed("x", BaseXpath + "/td[" + Limit_Amount_Column + "]");
-					
+
 					String Issue =("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
 					Issue=Issue+"\n "+("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
 					ds.TakeScreenshotOnImage("Max Limit Amounts showing Wrong for the Travel Expense "+Expense_Type+" in the "+Creation+ " Record ", Issue, FolderName);
@@ -671,7 +664,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 				}
 			}
 
-			
+
 
 			// Pre_Post_Date_disable_Setting
 			if (Pre_Post_Date_disable_Setting == true) {
@@ -693,11 +686,11 @@ public class ESS_Travel_Settlement_Application_Creation {
 			if (Add_to_Overlimit_Setting == false) {
 				//double MaxLImit =0;
 				double AddedAmount =0;
-				
+
 				//double MaxKmLimit = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Max_KM_Limit(Expense_Type, Expense_Limits_Sheet_Name);
 				double RatePerKM = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Rate_Per_KM(Expense_Type, Expense_Limits_Sheet_Name);
-				
-				
+
+
 				if(Fuel_Rate_Setting==true) {
 					//MaxLImit = MaxKmLimit*RatePerKM;
 					AddedAmount = Expense_KM * RatePerKM;
@@ -707,14 +700,14 @@ public class ESS_Travel_Settlement_Application_Creation {
 					//MaxLImit = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
 					AddedAmount = Expense_Amount;
 				}
-				
 
-				
+
+
 				if(AddedAmount>ExpMaxLimitExpenseAmount) {
 					String Message = ds.idGetText("swal2-title");
 					if(Message.contains("Amount exceeds the allowed limit")) {
 						ds.ClickOkButton();
-						
+
 						ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
 						try {ds.acceptAlert();} catch (Exception e) {			}
 						ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
@@ -725,20 +718,26 @@ public class ESS_Travel_Settlement_Application_Creation {
 								ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
 							}
 						}
-						
+
 						if(Fuel_Rate_Setting==true) {
 							int newKM = (int) (ExpMaxLimitExpenseAmount/RatePerKM);
-							
+
 							boolean KmColumEnabled = ds.xEnabled(BaseXpath + "/td[" + Expense_KM_Column + "]/input");
 							if(KmColumEnabled == false) {
 								ds.TakeScreenshotOnImage("For Expense "+Expense_Type+ " the KM column showing in Disable State after applying Over Limit ", "", FolderName);
 							}
-							
+
 							ds.xMakeEnable(BaseXpath + "/td[" + Expense_KM_Column + "]/input");							
 							ds.xSendkeys(BaseXpath + "/td[" + Expense_KM_Column + "]/input", String.valueOf(newKM));
+							
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_KM(Creation, newKM);
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, ExpMaxLimitExpenseAmount);
+							
+							
 						}
 						else {
 							ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input", String.valueOf(ExpMaxLimitExpenseAmount));
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, ExpMaxLimitExpenseAmount);
 						}
 						ds.xClick(BaseXpath + "/td[" + Add_Column + "]//img");
 					}

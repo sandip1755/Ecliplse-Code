@@ -27,14 +27,21 @@ public class ProductionExcelFIleHandler {
 
 	}
 
-	public Sheet ProductionAdminGetSheet(String SheetName) {
-		try {
+	public Sheet ProductionAdminGetSheet(String SheetName)  {
+		
 			if((adminWorkBook==null)) {
-				ProductionAdminFileOpen();
+				try {
+					ProductionAdminFileOpen();
+				} catch (Exception e) {
+				}
+				Sheet AdminSheet =adminWorkBook.getSheet(SheetName);
+				return AdminSheet;
+			}else {
+				Sheet AdminSheet =adminWorkBook.getSheet(SheetName);
+				return AdminSheet;
 			}
-		} catch (Exception e) {		}
-		Sheet AdminSheet =adminWorkBook.getSheet(SheetName);
-		return AdminSheet;
+			
+		
 
 	}
 
@@ -70,13 +77,18 @@ public class ProductionExcelFIleHandler {
 	}
 
 	public Sheet SanctionApplicationGetSheet(String SheetName) {
-		try {
+		
 			if((SanctionApplicationWorkBook==null)) {
-				SanctionApplicationFileOpen();
-			}
-		} catch (Exception e) {		}
+				try {
+					SanctionApplicationFileOpen();
+				} catch (Exception e) {
+				}
+				Sheet ApplicationSheet =SanctionApplicationWorkBook.getSheet(SheetName);
+				return ApplicationSheet;
+			}else {	
 		Sheet ApplicationSheet =SanctionApplicationWorkBook.getSheet(SheetName);
 		return ApplicationSheet;
+			}
 
 	}
 

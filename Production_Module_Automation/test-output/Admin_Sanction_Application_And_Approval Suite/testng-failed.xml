@@ -6,12 +6,20 @@
   </listeners>
   <test thread-count="5" name="Admin Side Sanction Application And Approval Testing(failed)">
     <classes>
+      <class name="Admin_Side.Admin_Sanction_Application_Approval">
+        <methods>
+          <include name="Admin_Sanction_Approval_Side_Application_Finding"/>
+          <include name="Admin_Sanction_Approval_Application_Data_Validation"/>
+          <include name="ESS_Applicant_Side_Approved_Application_Validation"/>
+          <include name="Admin_Sanction_Approval_Navigation"/>
+          <include name="Admin_Sanction_Approved_Sanction_Application_Validation_After_Approval"/>
+          <include name="Sanction_Admin_Approval_Login"/>
+        </methods>
+      </class> <!-- Admin_Side.Admin_Sanction_Application_Approval -->
       <class name="Admin_Side.Admin_Sanction_Application_Creation">
         <methods>
           <include name="Admin_Saved_Sanction_Application_Validation_and_Recheck_Data"/>
-          <include name="All_Files_Open"/>
           <include name="ESS_Sanction_Applicant_Side_Application_Finding"/>
-          <include name="All_Files_close"/>
           <include name="ESS_Sanction_Applicant_Side_Login"/>
           <include name="Admin_Sanction_Applicant_Side_Application_Finding"/>
           <include name="ESS_Sanction_Applicant_Side_Application_Data_Validation"/>
@@ -21,18 +29,6 @@
           <include name="Admin_Sanction_Application_Navigation"/>
         </methods>
       </class> <!-- Admin_Side.Admin_Sanction_Application_Creation -->
-      <class name="Admin_Side.Admin_Sanction_Application_Approval">
-        <methods>
-          <include name="Admin_Sanction_Approval_Side_Application_Finding"/>
-          <include name="All_Files_close"/>
-          <include name="Admin_Sanction_Approval_Application_Data_Validation"/>
-          <include name="ESS_Applicant_Side_Approved_Application_Validation"/>
-          <include name="Admin_Sanction_Approval_Navigation"/>
-          <include name="Admin_Sanction_Approved_Sanction_Application_Validation_After_Approval"/>
-          <include name="All_Files_Open"/>
-          <include name="Sanction_Admin_Approval_Login"/>
-        </methods>
-      </class> <!-- Admin_Side.Admin_Sanction_Application_Approval -->
     </classes>
   </test> <!-- Admin Side Sanction Application And Approval Testing(failed) -->
 </suite> <!-- Failed suite [Admin_Sanction_Application_And_Approval Suite] -->

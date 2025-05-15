@@ -12,8 +12,8 @@
          		 <include name="ESS_Sanction_Application_Admin_Side_ApprovalSuit"/>
        		</methods>    	
     	</class>
-	 <class name="ESS_Side.ESS_Sanction_Application_Creation"/>
-	 <class name="Admin_Side.Admin_Sanction_Application_Approval"/>
+    	<class name="ESS_Side.ESS_Sanction_Application_Creation"/>
+		<class name="Admin_Side.Admin_Sanction_Application_Approval"/>
      
     </classes>
   </test> <!-- Admin Side Sanction Application And Approval Testing -->

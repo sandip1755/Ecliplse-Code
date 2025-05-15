@@ -306,5 +306,51 @@ public class Sanction_Applicant_Details {
 	    return Applicant_Login_ID;
 	}
 	
+	public static int getSanction__Strent_Required_For_Date(int cell_no) throws Exception {
+	    int StrentRequiredForDate = 0;
+	    StrentRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(cell_no).getNumericCellValue();
+	    return StrentRequiredForDate;
+	}
+
+	public static String get_Approver_Login_ID(int Level) throws Exception {
+	    String Approver_Login_ID = null;
+	    Approver_Login_ID = Sanction_Application_Creation.getRow(12+Level).getCell(1).getStringCellValue();
+	    return Approver_Login_ID;
+	}
+	
+	
+	// Put the data
+	public static void Put_Application_Applied_By(String Application_Applied_By) throws Exception {
+		Sanction_Application_Creation.getRow(10).createCell(1).setCellValue(Application_Applied_By);
+		ex.SanctionApplicationFileWrite();
+	}
+	
+	public static void Put_Sanction_Application_ID(String Sanction_Application_ID) throws Exception {
+		Sanction_Application_Creation.getRow(11).createCell(1).setCellValue(Sanction_Application_ID);
+		ex.SanctionApplicationFileWrite();
+	}
+	
+	public static void Put_Sanction_Application_Approver_Level(int ApproverLevel) throws Exception {
+		Sanction_Application_Creation.getRow(12).createCell(1).setCellValue(ApproverLevel);
+		ex.SanctionApplicationFileWrite();
+	}
+	
+	public static void Put_Sanction_Application_Approver_ID(int RowNum, String ApproverLoginID) throws Exception {
+		Sanction_Application_Creation.getRow(RowNum+12).createCell(1).setCellValue(ApproverLoginID);
+		ex.SanctionApplicationFileWrite();
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 }

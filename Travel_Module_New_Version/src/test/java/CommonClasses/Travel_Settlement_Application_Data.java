@@ -39,13 +39,13 @@ public class Travel_Settlement_Application_Data {
 		Travel_Settlement_Application_Details.getRow(3).createCell(1).setCellValue(TravelApplicationID);
 		ex.TravelSettlementFileWrite();
 	}
-	
+
 	public static void put_Approved_Travel_Advance_Expense_Amount (double approverd_Advance_Amount) throws Exception {
 		SettlementApplication_User_Data.getRow(6).createCell(1).setCellValue(approverd_Advance_Amount);
 		ex.TravelSettlementFileWrite();
-		
+
 	}
-	
+
 	public static void put_Total_Travel_Settlement_Approvers_Count(int totalApprovers) throws Exception {
 		SettlementApplication_User_Data.getRow(7).createCell(4).setCellValue(totalApprovers);
 		ex.TravelSettlementFileWrite();
@@ -56,9 +56,9 @@ public class Travel_Settlement_Application_Data {
 		ex.TravelSettlementFileWrite();
 	}
 
-	
+
 	// Getting Application Details and Expense Details	
-	
+
 
 	public static double get_Settlement_Total_Self_Paid_Amount() throws Exception {
 		double Settlement_Self_Paid_Amount = 0;
@@ -89,7 +89,7 @@ public class Travel_Settlement_Application_Data {
 		Travel_Advance_Amount = SettlementApplication_User_Data.getRow(6).getCell(1).getNumericCellValue();
 		return Travel_Advance_Amount;
 	}
-	
+
 	public static String get_Travel_Settlement_Application_Approval(int row) throws Exception {
 		String Travel_Settlement_Application_Approval = null;
 		Travel_Settlement_Application_Approval = Travel_Settlement_Application_Details.getRow(row + 8).getCell(5).getStringCellValue();
@@ -101,15 +101,15 @@ public class Travel_Settlement_Application_Data {
 		Approve_As_Effect_In_Salary = SettlementApplication_User_Data.getRow(0).getCell(1).getBooleanCellValue();
 		return Approve_As_Effect_In_Salary;
 	}
-	
+
 	public static boolean get_Settlement_Approve_As_Per_Limit() throws Exception {
 		boolean Approve_As_Per_Limit = false;
 		Approve_As_Per_Limit = SettlementApplication_User_Data.getRow(1).getCell(1).getBooleanCellValue();
 		return Approve_As_Per_Limit;
 	}
 
-	
-	
+
+
 	///////////// Travel Settlement Expense Details
 	///
 
@@ -212,12 +212,6 @@ public class Travel_Settlement_Application_Data {
 		return value;
 	}
 
-	public static double get_Settlement_Expense_Diff_Amount(int row) throws Exception {
-		double value = 0;
-		value = Travel_Settlement_Application_Details.getRow(5 + row).getCell(Diff_Amount_Cell).getNumericCellValue();
-		return value;
-	}
-
 	public static boolean get_Settlement_Expense_Self_Pay(int row) throws Exception {
 		boolean value = false;
 		value = Travel_Settlement_Application_Details.getRow(5 + row).getCell(Self_Pay_Cell).getBooleanCellValue();
@@ -302,6 +296,139 @@ public class Travel_Settlement_Application_Data {
 		return value;
 	}
 
+	public static double get_Settlement_Expense_Diff_Amount(int row) throws Exception {
+		double value = 0;
+		value = Travel_Settlement_Application_Details.getRow(5 + row).getCell(Diff_Amount_Cell).getNumericCellValue();
+		return value;
+	}
+
+	//////////////////// Putting The Data
+
+	public static void put_Settlement_Total_Expenses_Records(int value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(4).createCell(1).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+	}
+
+	public static void put_Settlement_Expense_Type_ID(int row, int value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Expense_Type_ID_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+	}
+
+	public static void put_Settlement_Expense_Type(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Expense_Type_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+	}
+
+	public static void put_Settlement_Expense_City(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(City_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Travel_Mode_Fill_Up(int row, boolean value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Travel_Mode_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_For_Date(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(For_Date_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_From_Time(int row, LocalDateTime value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(From_Time_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_To_Time(int row, LocalDateTime value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(To_Time_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Duration(int row, LocalDateTime value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Duration_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_No_of_Days(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(No_of_Days_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Expense_KM(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Expense_KM_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Expense_Amount(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Expense_Amount_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Self_Pay(int row, boolean value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Self_Pay_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Comments(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Comments_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Receipt_Missing(int row, boolean value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Receipt_Missing_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Guest_Name_Available(int row, boolean value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Guest_Name_Available_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_Other_Employee_Available(int row, boolean value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Other_Employee_Available_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_Approval_Amount_Percentage(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Expense_Approval_Amount_Percentage_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_GST_Add(int row, boolean value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(GST_Add_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite(); 
+		}
+
+	public static void put_Settlement_Expense_GST_No(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(GST_No_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_SGST_Amount(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(SGST_Amount_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_CGST_Amount(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(CGST_Amount_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_IGST_Amount(int row, double value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(IGST_Amount_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_Guest_Name(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Guest_Name_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
+	public static void put_Settlement_Expense_Other_Employee(int row, String value) throws Exception {
+		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Other_Employee_Cell).setCellValue(value);
+		ex.TravelSettlementFileWrite();
+		}
+
 	public static void put_Settlement_Expense_Limit_Amount(int row,double ExpMaxLimitExpenseAmount) throws Exception {
 		Travel_Settlement_Application_Details.getRow(5 + row).createCell(Limit_Amount_Cell).setCellValue(ExpMaxLimitExpenseAmount);
 		ex.TravelSettlementFileWrite();
@@ -354,8 +481,8 @@ public class Travel_Settlement_Application_Data {
 		return value;
 	}
 
-	
-	
+
+
 	public static boolean get_Expense_Master_Show_From_Time_Setting(int MasterRowNo) {
 		boolean value = false;
 		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(1).getBooleanCellValue();

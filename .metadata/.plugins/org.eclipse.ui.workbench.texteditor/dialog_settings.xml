@@ -10,6 +10,9 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="ex.TravelSettlementFileWrite(); }"/>
+			<item value="ex.TravelSettlementFileWrite(); "/>
+			<item value="put_"/>
 			<item value=","/>
 			<item value="double priceRate"/>
 			<item value="Double."/>
@@ -22,26 +25,23 @@
 			<item value="&quot;;"/>
 			<item value="ID = "/>
 			<item value="(i);"/>
-			<item value="Travel_Application_Data.get_"/>
-			<item value="Travel_User_Details."/>
-			<item value="Travel_Application_Data.get_(i); "/>
 		</list>
 		<list key="findhistory">
+			<item value="User Data Not Matching with Expected Data"/>
+			<item value="}"/>
+			<item value="Expected_Expense_Amount :"/>
+			<item value="Expected_Expense_KM :"/>
+			<item value="Actual_Limit_Amount :"/>
+			<item value="Actual_Limit_Amount"/>
+			<item value="set_"/>
+			<item value="ctl00_ContentPlaceHolder3_txtAdjustAmt"/>
+			<item value="ctl00_ContentPlaceHolder3_Txt_Credit_Amount"/>
+			<item value="ctl00_ContentPlaceHolder3_Txt_Expense"/>
+			<item value="incurred"/>
 			<item value="Percent:"/>
 			<item value="MasterRowNo"/>
 			<item value="[RemoteTestNG] detected TestNG version 7.0.0"/>
 			<item value="button"/>
-			<item value="ok"/>
-			<item value="&#x09;"/>
-			<item value="boolean "/>
-			<item value=";"/>
-			<item value="int "/>
-			<item value="int priceRate"/>
-			<item value="Integer."/>
-			<item value="Grade Wise KM Rate"/>
-			<item value="getRow(7)"/>
-			<item value="SettlementApplication_User_Data.getRow(Expense"/>
-			<item value="SettlementApplication_User_Data.createRow("/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

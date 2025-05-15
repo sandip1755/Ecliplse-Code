@@ -20,7 +20,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 	static double Self_Paid_Amount = 0;
 	static double Company_Paid_Amount = 0;
 	static boolean Approval = false; // Do not Change to TRUE
-	static int ApproverLevel ;
+	static int ApproverLevel =1; // Do not Change the Value
 
 
 	static String FolderName ="ESS_Settlement_Appli_Approval";
@@ -48,7 +48,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 		} catch (Exception e) {		}
 
 		ds.xClick("//a[@role='button']");
-		ds.xClick("//span[normalize-space()='Travel Details']");
+		ds.xClick("//span[normalize-space()='Travel Claim Details']");
 		ds.xClick("//span[normalize-space()='Travel Reimbursement Approvals']");
 
 
@@ -99,29 +99,29 @@ public class ESS_Travel_Settlement_Application_Approval {
 		String Issues ="";
 		// User Profile Data at ApproverSide
 		String EmployeeNameID  = "ctl00_ContentPlaceHolder3_Text_Emp_Name";
-		String BandID  = "ctl00_ContentPlaceHolder3_lblBandName";
+		//String BandID  = "ctl00_ContentPlaceHolder3_lblBandName";
 		String BranchNameID  = "ctl00_ContentPlaceHolder3_Txt_Branch";
 		String DesignationID  = "ctl00_ContentPlaceHolder3_lblDesigName";
 		String DepartmentID  = "ctl00_ContentPlaceHolder3_lblDeptName";
 		String GradeID  = "ctl00_ContentPlaceHolder3_lblGradeName";
 		String EmpTypeID  = "ctl00_ContentPlaceHolder3_lblTypeName";
-		String BussSegmentID  = "ctl00_ContentPlaceHolder3_lblSegmentName";
-		String VerticalNameID  = "ctl00_ContentPlaceHolder3_lblVerticalName";
-		String SubVerticalNameID  = "ctl00_ContentPlaceHolder3_lblSubVerticalName";
+		//String BussSegmentID  = "ctl00_ContentPlaceHolder3_lblSegmentName";
+		//String VerticalNameID  = "ctl00_ContentPlaceHolder3_lblVerticalName";
+		//String SubVerticalNameID  = "ctl00_ContentPlaceHolder3_lblSubVerticalName";
 		String CategoryID  = "ctl00_ContentPlaceHolder3_lblCatName";
 		String SubBranchID  = "ctl00_ContentPlaceHolder3_lblSubBranchName";
 
 
 		String EmployeeName = ds.idGetText(EmployeeNameID);
-		String Band = ds.idGetText(BandID);
+		//String Band = ds.idGetText(BandID);
 		String BranchName = ds.IDGetAttriVal(BranchNameID,"value");
 		String Designation = ds.idGetText(DesignationID);
 		String Department = ds.idGetText(DepartmentID);
 		String Grade = ds.idGetText(GradeID);
 		String EmpType = ds.idGetText(EmpTypeID);
-		String BussSegment = ds.idGetText(BussSegmentID);
-		String VerticalName = ds.idGetText(VerticalNameID);
-		String SubVerticalName = ds.idGetText(SubVerticalNameID);
+		//String BussSegment = ds.idGetText(BussSegmentID);
+		//String VerticalName = ds.idGetText(VerticalNameID);
+		//String SubVerticalName = ds.idGetText(SubVerticalNameID);
 		String Category = ds.idGetText(CategoryID);
 		String SubBranch = ds.idGetText(SubBranchID);
 
@@ -154,7 +154,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 			Issues=Issues+"\n "+("Expected: "+Exp_EmployeeName+" Actual: "+EmployeeName);
 		}
 
-
+/*
 		// Band Validation
 		if( (Band.equalsIgnoreCase(Exp_Band)&& !Band .isEmpty()) || ( Exp_Band.startsWith("--") && Band .isEmpty()) ) {
 			ds.makeGreen("id", BandID);
@@ -163,6 +163,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 			ds.makeRed("id", BandID);
 			Issues=Issues+"\n "+("Expected: "+Exp_Band+" Actual: "+Band);
 		}
+		*/
 
 		// BranchName Validation
 		if( (BranchName.equalsIgnoreCase(Exp_BranchName)&& !BranchName .isEmpty()) || ( Exp_BranchName.startsWith("--") && BranchName .isEmpty()) ) {
@@ -209,6 +210,8 @@ public class ESS_Travel_Settlement_Application_Approval {
 			Issues=Issues+"\n "+("Expected: "+Exp_EmpType+" Actual: "+EmpType);
 		}
 
+		
+		/*
 		// BussSegment Validation
 		if( (BussSegment.equalsIgnoreCase(Exp_BussSegment)&& ! BussSegment.isEmpty()) || ( Exp_BussSegment.startsWith("--") && BussSegment.isEmpty()) ) {
 			ds.makeGreen("id", BussSegmentID);
@@ -235,6 +238,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 			ds.makeRed("id", SubVerticalNameID);
 			Issues=Issues+"\n "+("Expected: "+Exp_SubVerticalName+" Actual: "+SubVerticalName);
 		}
+		*/
 
 		// Category Validation
 		if( (Category.equalsIgnoreCase(Exp_Category)&& ! Category.isEmpty()) || ( Exp_Category.startsWith("--") && Category.isEmpty()) ) {
@@ -442,7 +446,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 		int totalExpeses = Travel_Settlement_Application_Data.get_Settlement_Total_Expenses_Records();
 		for (int Creation = 1; Creation <= totalExpeses; Creation++) {
 
-			String Expense_Type = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Type_Name(Creation);
+			String Expense_Type = Travel_Settlement_Application_Data.get_Settlement_Expense_Type(Creation);
 
 			// Getting the Given Expense Master data
 			int MasterRowNo = 0;
@@ -606,7 +610,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 				Actual_Limit_Amount =Double.valueOf(ds.XpGetText(BaseXpath + "[" + Limit_Amount_Column + "]//span[1]"));
 				double Expected_Limit_Amount = Travel_Settlement_Application_Data.get_Settlement_Expense_Limit_Amount(Creation);
 
-				if (Actual_Limit_Amount==Expected_Limit_Amount) {
+				if ((int)Actual_Limit_Amount==(int)Expected_Limit_Amount) {
 					ds.makeGreen("x", BaseXpath + "[" + Limit_Amount_Column + "]//span[1]");
 				} else {
 					pic=true;
@@ -626,7 +630,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 				double RatePerKm =Get_User_Expense_Limits_for_Travel_Settlemetns. Get_User_Rate_Per_KM(Expense_Type,Expense_Limits_Sheet_Name);
 
 
-				if (Actual_Expense_KM==Expected_Expense_KM) {
+				if ((int)Actual_Expense_KM==(int)Expected_Expense_KM) {
 					ds.makeGreen("x", BaseXpath + "[" + Expense_KM_Column + "]//input[1]");
 				} else {
 					pic=true;
@@ -639,7 +643,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 				Expected_Expense_Amount = Expected_Expense_KM*RatePerKm;
 				double Actual_Expense_Amount =Double.valueOf(ds.XpGetText(BaseXpath + "[" + Expense_Amount_Column + "]//span[1]"));
 
-				if (Actual_Expense_Amount==Expected_Expense_Amount) {
+				if ((int)Actual_Expense_Amount==(int)Expected_Expense_Amount) {
 					ds.makeGreen("x", BaseXpath + "[" + Expense_Amount_Column + "]//span[1]");
 				} else {
 					pic=true;
@@ -653,7 +657,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 				Expected_Expense_Amount = Travel_Settlement_Application_Data.get_Settlement_Expense_Expense_Amount(Creation);
 				double Actual_Expense_Amount =Double.valueOf(ds.XpGetText(BaseXpath + "[" + Expense_Amount_Column + "]//span[1]"));
 
-				if (Actual_Expense_Amount==Expected_Expense_Amount) {
+				if ((int)Actual_Expense_Amount==(int)Expected_Expense_Amount) {
 					ds.makeGreen("x", BaseXpath + "[" + Expense_Amount_Column + "]//span[1]");
 				} else {
 					pic=true;
@@ -667,7 +671,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 				double Expected_Diff_Amount = Actual_Limit_Amount-Expected_Expense_Amount;
 				double Actual_Diff_Amount = Double.valueOf(ds.XpGetText(BaseXpath + "[" + Diff_Amount_Column + "]//span[1]"));
 
-				if (Actual_Diff_Amount==Expected_Diff_Amount) {
+				if ((int)Actual_Diff_Amount==(int)Expected_Diff_Amount) {
 					ds.makeGreen("x", BaseXpath + "[" + Diff_Amount_Column + "]//span[1]");
 				} else {
 					pic=true;

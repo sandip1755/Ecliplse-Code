@@ -70,14 +70,18 @@ public class TravelExcelFIleHandler {
 	}
 
 	public Sheet TravelApplicationGetSheet(String SheetName) {
-		try {
-			if((ApplicationWorkBook==null)) {
-				TravelApplicationFileOpen();
-			}
-		} catch (Exception e) {		}
-		Sheet ApplicationSheet =ApplicationWorkBook.getSheet(SheetName);
-		return ApplicationSheet;
 
+		if((ApplicationWorkBook==null)) {
+			try {
+				TravelApplicationFileOpen();
+			} catch (Exception e) {		}
+			Sheet ApplicationSheet =ApplicationWorkBook.getSheet(SheetName);
+			return ApplicationSheet;
+		}else {
+
+			Sheet ApplicationSheet =ApplicationWorkBook.getSheet(SheetName);
+			return ApplicationSheet;
+		}
 	}
 
 	public void TravelApplicationFileWrite() throws Exception {
@@ -115,13 +119,18 @@ public class TravelExcelFIleHandler {
 	}
 
 	public Sheet TravelSettlementGetSheet(String SheetName) {
-		try {
-			if((SettlementWorkBook==null)) {
+
+		if((SettlementWorkBook==null)) {
+			try {
 				TravelSettlementFileOpen();
-			}
-		} catch (Exception e) {		}
-		Sheet ApplicationSheet =SettlementWorkBook.getSheet(SheetName);
-		return ApplicationSheet;
+			} catch (Exception e) {		}
+			Sheet ApplicationSheet =SettlementWorkBook.getSheet(SheetName);
+			return ApplicationSheet;
+		}else {
+
+			Sheet ApplicationSheet =SettlementWorkBook.getSheet(SheetName);
+			return ApplicationSheet;
+		}
 	}
 
 	public void TravelSettlementFileWrite() throws Exception {

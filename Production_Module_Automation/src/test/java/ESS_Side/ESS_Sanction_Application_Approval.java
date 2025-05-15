@@ -1,24 +1,21 @@
 package ESS_Side;
 
-import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
 import org.testng.TestNG;
 import org.testng.annotations.Test;
 
 import Admin_Side.Admin_Sanction_Application_Creation;
 import BaseSetup.DriverSetup;
-import CommonClasses.ProductionExcelFIleHandler;
 import CommonClasses.Sanction_Applicant_Details;
 
 public class ESS_Sanction_Application_Approval {
 
 	public static DriverSetup ds = new DriverSetup();
-	public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
 	static String FolderName = "ESS_Sanction_Application_Approval";
 
 	public static int Level;
 
-
+	
 
 	@Test(priority = 1)
 	public void ESS_Sanction_Application_Approver_Login() throws Exception {
@@ -27,11 +24,10 @@ public class ESS_Sanction_Application_Approval {
 
 		ds.getURL(URL);
 
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-		String Applicant_Login_ID = Sanction_Application_Creation.getRow(12+Level).getCell(1).getStringCellValue();
+		String Approver_Login_ID = Sanction_Applicant_Details.get_Approver_Login_ID(Level);
 
-		System.out.println("Logging in as: " + Applicant_Login_ID + " at level: " + Level);
-		ds.idSendkeys("txtusename", Applicant_Login_ID);
+		System.out.println("Logging in as: " + Approver_Login_ID + " at level: " + Level);
+		ds.idSendkeys("txtusename", Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
 		ds.ImpWait(2);
@@ -378,8 +374,7 @@ public class ESS_Sanction_Application_Approval {
 
 	@Test(priority = 3,dependsOnMethods = "ESS_Sanction_Approver_Side_Application_Finding")
 	public static void ESS_Sanction_Approver_Side_Application_Data_Validation_And_Approval() throws Exception {		
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-
+		
 		//Element ID Values
 		String monthID = "ctl00_ContentPlaceHolder2_ddlmonth";
 		String yearID = "ctl00_ContentPlaceHolder2_ddlYear_WhosOff";
@@ -603,7 +598,7 @@ public class ESS_Sanction_Application_Approval {
 
 
 			if(Add_New_Dates_Data==true) {
-				ExpectedStrengthRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(i).getNumericCellValue();
+				ExpectedStrengthRequiredForDate = Sanction_Applicant_Details.getSanction__Strent_Required_For_Date(i);
 			}else {
 				ExpectedStrengthRequiredForDate =Expected_SS_New;
 			}
@@ -1011,7 +1006,6 @@ public class ESS_Sanction_Application_Approval {
 
 	@Test(dependsOnMethods = "ESS_Sanction_Approver_Sid_Application_Finding_After_Approval")
 	public static void ESS_Sanction_Approver_Side_Application_Data_Validation_After_Approval() throws Exception {		
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
 		ds.ImpWait(5);
 		
 		
@@ -1240,7 +1234,7 @@ public class ESS_Sanction_Application_Approval {
 
 
 			if(Add_New_Dates_Data==true) {
-				ExpectedStrengthRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(i).getNumericCellValue();
+				ExpectedStrengthRequiredForDate = Sanction_Applicant_Details.getSanction__Strent_Required_For_Date(i);
 			}else {
 				ExpectedStrengthRequiredForDate =Expected_SS_New;
 			}

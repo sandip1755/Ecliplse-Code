@@ -13,21 +13,7 @@ public class Sanction_Applicant_Data_Gathering {
 	static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
 	static DriverSetup ds = new DriverSetup();
 
-	@BeforeClass
-	public static void FilesOpenBeforeClass() throws Exception {
-		ex.ProductionAdminFileOpen();
-		ex.SanctionApplicationFileOpen();
-		//ds.startRecording("Sanction_Applicant_Data_Gathering");
-	}	
-
-	@AfterClass
-	public static void FilesClosingAfterClass() throws Exception {
-		
-		ex.ProductionAdminFileClose();
-		ex.SanctionApplicationFileClose();
-		//ds.stopRecording();
-	}
-
+	
 	@Test(priority = 1)
 	public static void Production_Admin_Login() throws Exception {
 		ds.ImpWait(5);
@@ -111,6 +97,7 @@ public class Sanction_Applicant_Data_Gathering {
 					}
 
 					String UserName=(Initial+" "+FirstName+" "+MiddleName+" "+ThirdName).trim();
+					UserName=UserName.replace("  ", " ");
 					String BranchName= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBranch");
 					String Grade= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlGrade");
 					String DateOfJoining= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_wucdatejoining","Value");

@@ -1,36 +1,17 @@
 package Admin_Side;
 
-import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.Assert;
 import org.testng.TestNG;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-import org.testng.reporters.jq.Main;
 
 import BaseSetup.DriverSetup;
-import CommonClasses.ProductionExcelFIleHandler;
 import CommonClasses.Sanction_Applicant_Details;
 
 public class Admin_Sanction_Application_Approval {
 
 	public static DriverSetup ds = new DriverSetup();
-	public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
 	static String FolderName = "Admin_Sanction_Application_Approval";
 	
-	@BeforeClass
-	public static void All_Files_Open() throws Exception {
-		ex.ProductionAdminFileOpen();
-		//ds.startRecording(FolderName);
-	}
-
-	@AfterClass
-	public static void All_Files_close() throws Exception {
-		ex.ProductionAdminFileClose();
-		//ds.stopRecording();
-	}
-
-
 	
 	@Test(priority = 1)
 	public static void Sanction_Admin_Approval_Login() throws Exception {
@@ -381,8 +362,7 @@ public class Admin_Sanction_Application_Approval {
 	@Test(priority = 4,dependsOnMethods = "Admin_Sanction_Approval_Side_Application_Finding")
 	public static void Admin_Sanction_Approval_Application_Data_Validation() throws Exception {
 		ds.ImpWait(5);
-		Sheet Sanction_Application_Creation = ex.SanctionApplicationGetSheet("Sanction_Application_Creation");
-
+		
 		//Element ID Values
 		String monthID = "ctl00_ContentPlaceHolder2_ddlmonth";
 		String yearID = "ctl00_ContentPlaceHolder2_ddlYear_WhosOff";
@@ -603,7 +583,7 @@ public class Admin_Sanction_Application_Approval {
 
 
 			if(Add_New_Dates_Data==true) {
-				ExpectedStrentRequiredForDate = (int)Sanction_Application_Creation.getRow(8).getCell(i).getNumericCellValue();
+				ExpectedStrentRequiredForDate = Sanction_Applicant_Details.getSanction__Strent_Required_For_Date(i);
 			}else {
 				ExpectedStrentRequiredForDate =Expected_SS_New;
 			}

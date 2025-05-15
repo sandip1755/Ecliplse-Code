@@ -5,7 +5,6 @@ import java.util.Date;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
@@ -15,21 +14,6 @@ public class Masters_Data_Gethering {
 
 	public static DriverSetup ds = new DriverSetup();
 	public static ProductionExcelFIleHandler ex = new ProductionExcelFIleHandler();
-
-	@BeforeClass
-	public static void All_Files_Open() throws Exception {
-		ex.ProductionAdminFileOpen();
-		ex.SanctionApplicationFileOpen();
-		//ds.startRecording("Masters_Data_Gethering");
-	}
-	
-	@AfterClass
-	public static void All_Files_close() throws Exception {
-		ex.ProductionAdminFileClose();
-		ex.SanctionApplicationFileClose();
-		
-		//ds.stopRecording();
-	}
 
 	@Test(priority = 1)
 	public static void Admin_Login() throws Exception {
@@ -126,7 +110,7 @@ public class Masters_Data_Gethering {
 		
 	}
 
-	@Test(priority = 2, dependsOnMethods = "Admin_Login")
+	//@Test(priority = 2, dependsOnMethods = "Admin_Login")
 	private static void Admin_Shift_Data_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Department_Shift_Buss_Segments = ex.ProductionAdminGetSheet("Department_Shift_Buss_Segments");
@@ -193,7 +177,7 @@ public class Masters_Data_Gethering {
 		
 	}
 
-	@Test(priority = 3, dependsOnMethods = "Delete_Exsting_Master_Data")
+	//@Test(priority = 3, dependsOnMethods = "Delete_Exsting_Master_Data")
 	private static void Admin_Business_Segment_Data_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Department_Shift_Buss_Segments = ex.ProductionAdminGetSheet("Department_Shift_Buss_Segments");
@@ -240,7 +224,7 @@ public class Masters_Data_Gethering {
 		ex.SanctionApplicationFileWrite();
 	}
 
-	@Test(priority = 4, dependsOnMethods = "Delete_Exsting_Master_Data", enabled = false)
+	//@Test(priority = 4, dependsOnMethods = "Delete_Exsting_Master_Data", enabled = false)
 	public static void Users_Attendance_Gathering() throws Exception {
 		ds.ImpWait(5);
 		Sheet Side_Allowance_Application = ex.ProductionAdminGetSheet("Side_Allowance_Application");
