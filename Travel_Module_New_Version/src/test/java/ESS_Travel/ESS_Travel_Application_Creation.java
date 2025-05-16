@@ -1103,7 +1103,7 @@ public class ESS_Travel_Application_Creation {
 
 			String Tour_Agenda_Planned=Travel_Application_Data.get_Tour_Agenda_Planned();
 			String Business_Appointment_Planned=Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
-			String Tour_Appointment_Planned=Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
+			String Tour_Appointment_Planned=Travel_Application_Data.get_Tour_Appointment_Agenda_Planned();
 
 			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Tour_Agenda", Tour_Agenda_Planned);
 			ds.idSendkeys("ctl00_ContentPlaceHolder3_Txt_bus_app", Business_Appointment_Planned);

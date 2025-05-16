@@ -1160,6 +1160,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 		boolean Pic = false;
 
 		String TrcVocherNo = ds.idGetText("ctl00_ContentPlaceHolder3_lblVoucherNo");
+		Travel_Settlement_Application_Data.put_Settlement_TRC_Voucher_No(TrcVocherNo);
 
 		System.out.println("Vocher No: " + TrcVocherNo);
 

@@ -92,7 +92,7 @@ public class Travel_Settlement_Application_Data {
 
 	public static String get_Travel_Settlement_Application_Approval(int row) throws Exception {
 		String Travel_Settlement_Application_Approval = null;
-		Travel_Settlement_Application_Approval = Travel_Settlement_Application_Details.getRow(row + 8).getCell(5).getStringCellValue();
+		Travel_Settlement_Application_Approval = SettlementApplication_User_Data.getRow(row + 8).getCell(5).getStringCellValue();
 		return Travel_Settlement_Application_Approval;
 	}
 

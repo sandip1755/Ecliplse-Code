@@ -11,9 +11,10 @@ import CommonClasses.Sanction_Applicant_Details;
 public class ESS_Sanction_Application_Approval {
 
 	public static DriverSetup ds = new DriverSetup();
-	static String FolderName = "ESS_Sanction_Application_Approval";
-
 	public static int Level;
+	static String FolderName = "ESS_Sanction_Application_Approval//Approver"+Level;
+
+	
 
 	
 

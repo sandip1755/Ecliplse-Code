@@ -974,7 +974,7 @@ public class DriverSetup {
 
 		int i = 1;
 		if(locatorType.equalsIgnoreCase("id")) { i =1;}
-		if(locatorType.equalsIgnoreCase("xpath")) { i =2;}
+		if(locatorType.contains("x")) { i =2;}
 		if(locatorType.equalsIgnoreCase("linktext")) { i =3;}
 		switch(i) {
 		case 1:
@@ -1104,7 +1104,7 @@ public class DriverSetup {
 
 
 	public void xDropDownSelect(String xpath, String VisibleTextName) throws Exception {
-
+		DriverSetup.makeOrange("x", xpath);
 		Select a = new Select(driver.findElement(By.xpath(xpath)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 		try {

@@ -1,16 +1,16 @@
 package CommonClasses;
 
+import java.util.ArrayList;
+
 import BaseSetup.DriverSetup;
 
 public class Booking_Details_Creation_and_Validation {
 
 	static DriverSetup ds = new DriverSetup();
 	private static String test_File = System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\Testing Upload Files\\Test Upload File.PNG");
-
+	private static  ArrayList<Integer> TotalRecords = new ArrayList<>();
 
 	public static void Travel_Booking_Details_Validation(String UptoBookingTableXpath,int Travel_Record, String FolderName) throws Exception {
-
-
 		int i =Travel_Record;
 
 		// getting the total Booking details in the Applicant Excel File
@@ -18,8 +18,6 @@ public class Booking_Details_Creation_and_Validation {
 		boolean Booking_Details_Found = false;
 		String Issues = "";
 		boolean pic = false;
-
-		
 		
 		for (int a = 1; a <= totalBokingDetailsInExcelFile; a++) {
 			int TravelMap = (int) Travel_Application_Data.get_Travel_Booking_SNo_Map(a);
@@ -84,9 +82,19 @@ public class Booking_Details_Creation_and_Validation {
 				
 
 				String RecordsTableXpath = UptoBookingTableXpath+"/tbody/tr";
+				int totalRecordsInTable = ds.xTotalRecords(RecordsTableXpath);
+				
+				if(Travel_Record==1) {
+					for (int z = 2; z <= totalRecordsInTable; z++) {
+						 TotalRecords.add(i);
+				        }
+					//totalres(totalRecordsInTable);
+				}
+				
+				// list.remove(Integer.valueOf(valueToRemove));
 				 
 				// Finding the Xpath with matching details
-				for (int xfind = 2; xfind <= ds.xTotalRecords(RecordsTableXpath); xfind++) {
+				for (int xfind = TotalRecords.get(0); xfind < TotalRecords.size(); xfind++) {
 					ds.ImpWait(0);
 					try {
 						Xpath_Of_The_Record = RecordsTableXpath + "[" + (xfind) + "]";
@@ -141,7 +149,8 @@ public class Booking_Details_Creation_and_Validation {
 							
 							}
 						}
-						
+						TotalRecords.remove(Integer.valueOf(xfind));
+						TotalRecords.remove(Integer.valueOf(xfind+1));
 						break;
 					} else {
 						Booking_Details_Found = false;
@@ -1644,12 +1653,13 @@ public class Booking_Details_Creation_and_Validation {
 						}
 
 						}
+						if (pic == true) {
+							ds.TakeScreenshotOnImage("In " + i + " Travel records the booking details was showing Wrong  ",	Issues, FolderName);
+							pic = false;
+						}
 					}						
 				}
-				if (pic == true) {
-					ds.TakeScreenshotOnImage("In " + i + " Travel records the booking details was showing Wrong  ",	Issues, FolderName);
-					pic = false;
-				}
+				
 			}
 			
 		}
@@ -1658,7 +1668,13 @@ public class Booking_Details_Creation_and_Validation {
 
 	}
 
-	
+	private static void totalres(int total) {
+		
+		 for (int i = 2; i <= total; i++) {
+			 TotalRecords.add(i);
+	        }
+		
+	}
 
 	
 	

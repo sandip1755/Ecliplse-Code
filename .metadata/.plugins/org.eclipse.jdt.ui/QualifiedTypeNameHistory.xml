@@ -20,7 +20,6 @@
     <fullyQualifiedTypeName name="Admin_Side.Masters_Data_Gethering"/>
     <fullyQualifiedTypeName name="ESS_Side.ESS_Sanction_Application_Approval"/>
     <fullyQualifiedTypeName name="org.testng.annotations.AfterClass"/>
-    <fullyQualifiedTypeName name="BaseSetup.DriverSetup"/>
     <fullyQualifiedTypeName name="org.testng.annotations.BeforeClass"/>
     <fullyQualifiedTypeName name="Admin_Side.Admin_Sanction_Application_Creation"/>
     <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
@@ -36,5 +35,6 @@
     <fullyQualifiedTypeName name="org.openqa.selenium.By"/>
     <fullyQualifiedTypeName name="io.opentelemetry.semconv.SemanticAttributes.DbCassandraConsistencyLevelValues"/>
     <fullyQualifiedTypeName name="CommonClasses.Sanction_Applicant_Details"/>
+    <fullyQualifiedTypeName name="BaseSetup.DriverSetup"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Settlement_Application_Data"/>
 </qualifiedTypeNameHistroy>
