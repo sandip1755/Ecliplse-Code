@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Default test</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>6/3/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>8/1/0</td>
 </tr><tr>
-<td>Started on:</td><td>Fri May 16 17:12:09 IST 2025</td>
+<td>Started on:</td><td>Fri May 16 19:36:20 IST 2025</td>
 </tr>
-<tr><td>Total time:</td><td>184 seconds (184587 ms)</td>
+<tr><td>Total time:</td><td>196 seconds (196056 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -75,308 +75,34 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td><div><pre>org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
-Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [92c10a2964c2fad85291618e8830c9d6, findElement [value, using]]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59228}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59228/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 92c10a2964c2fad85291618e8830c9d6
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:546)
-	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
-	at BaseSetup.DriverSetup.makeOrange(DriverSetup.java:986)
-	at BaseSetup.DriverSetup.xClick(DriverSetup.java:369)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1210)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.io.UncheckedIOException: java.net.ConnectException
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute0(JdkHttpClient.java:442)
-	at org.openqa.selenium.remote.http.AddSeleniumUserAgent.lambda$apply$0(AddSeleniumUserAgent.java:42)
-	at org.openqa.selenium.remote.http.Filter.lambda$andFinally$1(Filter.java:55)
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute(JdkHttpClient.java:358)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:187)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	... 33 more
-Caused by: java.net.ConnectException
-	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1028)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
-	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
-	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
-	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.nio.channels.ClosedChannelException
-	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
-	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
-	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
-	... 9 more
-</pre></div><a href='#' onClick='toggleBox("stack-trace191304496", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace191304496'><pre>org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
-Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [92c10a2964c2fad85291618e8830c9d6, findElement [value, using]]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59228}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59228/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 92c10a2964c2fad85291618e8830c9d6
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:546)
-	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
-	at BaseSetup.DriverSetup.makeOrange(DriverSetup.java:986)
-	at BaseSetup.DriverSetup.xClick(DriverSetup.java:369)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1210)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.io.UncheckedIOException: java.net.ConnectException
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute0(JdkHttpClient.java:442)
-	at org.openqa.selenium.remote.http.AddSeleniumUserAgent.lambda$apply$0(AddSeleniumUserAgent.java:42)
-	at org.openqa.selenium.remote.http.Filter.lambda$andFinally$1(Filter.java:55)
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute(JdkHttpClient.java:358)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:187)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	... 33 more
-Caused by: java.net.ConnectException
-	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1028)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
-	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
-	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
-	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.nio.channels.ClosedChannelException
-	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
-	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
-	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
-	... 9 more
-</pre></div></td>
-<td>0</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Booking_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Booking_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td><div><pre>org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
-Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [92c10a2964c2fad85291618e8830c9d6, setTimeout [implicit]]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59228}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59228/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 92c10a2964c2fad85291618e8830c9d6
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:546)
-	at org.openqa.selenium.remote.RemoteWebDriver$RemoteWebDriverOptions$RemoteTimeouts.implicitlyWait(RemoteWebDriver.java:934)
-	at BaseSetup.DriverSetup.ImpWait(DriverSetup.java:673)
-	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:100)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Booking_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1177)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.io.UncheckedIOException: java.net.ConnectException
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute0(JdkHttpClient.java:442)
-	at org.openqa.selenium.remote.http.AddSeleniumUserAgent.lambda$apply$0(AddSeleniumUserAgent.java:42)
-	at org.openqa.selenium.remote.http.Filter.lambda$andFinally$1(Filter.java:55)
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute(JdkHttpClient.java:358)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:187)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	... 30 more
-Caused by: java.net.ConnectException
-	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1028)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
-	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
-	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
-	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.nio.channels.ClosedChannelException
-	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
-	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
-	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
-	... 9 more
-</pre></div><a href='#' onClick='toggleBox("stack-trace143296186", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace143296186'><pre>org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
-Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [92c10a2964c2fad85291618e8830c9d6, setTimeout [implicit]]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59228}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59228/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 92c10a2964c2fad85291618e8830c9d6
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:546)
-	at org.openqa.selenium.remote.RemoteWebDriver$RemoteWebDriverOptions$RemoteTimeouts.implicitlyWait(RemoteWebDriver.java:934)
-	at BaseSetup.DriverSetup.ImpWait(DriverSetup.java:673)
-	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:100)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Booking_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1177)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.io.UncheckedIOException: java.net.ConnectException
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute0(JdkHttpClient.java:442)
-	at org.openqa.selenium.remote.http.AddSeleniumUserAgent.lambda$apply$0(AddSeleniumUserAgent.java:42)
-	at org.openqa.selenium.remote.http.Filter.lambda$andFinally$1(Filter.java:55)
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute(JdkHttpClient.java:358)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:187)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	... 30 more
-Caused by: java.net.ConnectException
-	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1028)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
-	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
-	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
-	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.nio.channels.ClosedChannelException
-	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
-	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
-	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
-	... 9 more
-</pre></div></td>
-<td>94</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
 <td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission()'><b>ESS_Travel_Settlement_App_Approval_Submission</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td><div><pre>org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
+<td><div><pre>org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//td[normalize-space()=&apos;Expense Detail&apos;]&quot;}
+  (Session info: chrome=136.0.7103.114)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
 Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
 System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [92c10a2964c2fad85291618e8830c9d6, setTimeout [implicit]]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59228}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59228/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 92c10a2964c2fad85291618e8830c9d6
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:546)
-	at org.openqa.selenium.remote.RemoteWebDriver$RemoteWebDriverOptions$RemoteTimeouts.implicitlyWait(RemoteWebDriver.java:934)
-	at BaseSetup.DriverSetup.ImpWait(DriverSetup.java:673)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission(ESS_Travel_Settlement_Application_Approval.java:1298)
+Command: [31b595149d62c818413ceedf5b82957a, findElement {value=//td[normalize-space()=&apos;Expense Detail&apos;], using=xpath}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.114, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58658}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58658/devtoo..., se:cdpVersion: 136.0.7103.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 31b595149d62c818413ceedf5b82957a
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
+	at BaseSetup.DriverSetup.makeOrange(DriverSetup.java:986)
+	at BaseSetup.DriverSetup.xClick(DriverSetup.java:369)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Expense_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:508)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission(ESS_Travel_Settlement_Application_Approval.java:1341)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -403,48 +129,34 @@ Session ID: 92c10a2964c2fad85291618e8830c9d6
 	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.io.UncheckedIOException: java.net.ConnectException
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute0(JdkHttpClient.java:442)
-	at org.openqa.selenium.remote.http.AddSeleniumUserAgent.lambda$apply$0(AddSeleniumUserAgent.java:42)
-	at org.openqa.selenium.remote.http.Filter.lambda$andFinally$1(Filter.java:55)
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute(JdkHttpClient.java:358)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:187)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	... 29 more
-Caused by: java.net.ConnectException
-	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1028)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
-	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
-	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
-	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.nio.channels.ClosedChannelException
-	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
-	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
-	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
-	... 9 more
-</pre></div><a href='#' onClick='toggleBox("stack-trace924151675", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace924151675'><pre>org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
+</pre></div><a href='#' onClick='toggleBox("stack-trace723813024", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace723813024'><pre>org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//td[normalize-space()=&apos;Expense Detail&apos;]&quot;}
+  (Session info: chrome=136.0.7103.114)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
 Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
 System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [92c10a2964c2fad85291618e8830c9d6, setTimeout [implicit]]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59228}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59228/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 92c10a2964c2fad85291618e8830c9d6
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:546)
-	at org.openqa.selenium.remote.RemoteWebDriver$RemoteWebDriverOptions$RemoteTimeouts.implicitlyWait(RemoteWebDriver.java:934)
-	at BaseSetup.DriverSetup.ImpWait(DriverSetup.java:673)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission(ESS_Travel_Settlement_Application_Approval.java:1298)
+Command: [31b595149d62c818413ceedf5b82957a, findElement {value=//td[normalize-space()=&apos;Expense Detail&apos;], using=xpath}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.114, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58658}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58658/devtoo..., se:cdpVersion: 136.0.7103.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 31b595149d62c818413ceedf5b82957a
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
+	at BaseSetup.DriverSetup.makeOrange(DriverSetup.java:986)
+	at BaseSetup.DriverSetup.xClick(DriverSetup.java:369)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Expense_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:508)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission(ESS_Travel_Settlement_Application_Approval.java:1341)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -471,38 +183,8 @@ Session ID: 92c10a2964c2fad85291618e8830c9d6
 	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.io.UncheckedIOException: java.net.ConnectException
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute0(JdkHttpClient.java:442)
-	at org.openqa.selenium.remote.http.AddSeleniumUserAgent.lambda$apply$0(AddSeleniumUserAgent.java:42)
-	at org.openqa.selenium.remote.http.Filter.lambda$andFinally$1(Filter.java:55)
-	at org.openqa.selenium.remote.http.jdk.JdkHttpClient.execute(JdkHttpClient.java:358)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:187)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	... 29 more
-Caused by: java.net.ConnectException
-	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1028)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
-	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
-	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
-	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
-	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.nio.channels.ClosedChannelException
-	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
-	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
-	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
-	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
-	... 9 more
 </pre></div></td>
-<td>0</td>
+<td>33</td>
 <td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
 </table><p>
 <table width='100%' border='1' class='invocation-passed'>
@@ -513,50 +195,25 @@ Caused by: java.nio.channels.ClosedChannelException
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection()'><b>ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td></td>
-<td>1</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Expense_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Expense_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td></td>
-<td>35</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Travel_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Travel_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td></td>
-<td>4</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approver_Login()'><b>ESS_Travel_Settlement_App_Approver_Login</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td></td>
-<td>27</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Applicant_Profile_Validation()'><b>ESS_Travel_Settlement_Applicant_Profile_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
-<td></td>
-<td>4</td>
-<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
-<tr>
-<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation()'><b>ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval<br/>
-<a href="#Output-1730123852" onClick='toggleBox("Output-1730123852", this, "Show output", "Hide output");'>Show output</a>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval<br/>
+<a href="#Output-1965318045" onClick='toggleBox("Output-1965318045", this, "Show output", "Hide output");'>Show output</a>
 
-<a href="#Output-1730123852" onClick="toggleAllBoxes();">Show all outputs</a>
-<div class='log' id="Output-1730123852">
-ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: For Approve as per Limit amount true Condition, total Amount showing Wrong  Because Expected_Credit_Amount: 6991.25,, Actual_Credit_Amount: 22041.25<br/>
-ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Total Amount Showing Wrong in Settleement Approval In Approve_As_Per_Limit is true  Because  In Approve_As_Per_Limit is true 
- Expected_Total_Approved_SelfPay_Yes_Limit_Amount = 22041.25 
- Actual_Total_Expense_Amount = 22041.25 
- Total Approval Amount (Self Pay Yes and No)= 23800.5<br/>
-ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Adjust Amount showing wrong in Approver Level 1 Because Expected Adjust Amount = 6991.25 <br/>
-ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: In Buttom Page of Settlement approval side, Amounts Showing Wrong for Approve_As_Per_Limit  true in Approver Level 1 Because 
- Total_Expected_Credit_Amount :6991.25,, Buttom_Actual_Credit_Amoubt :11990.0<br/>
+<a href="#Output-1965318045" onClick="toggleAllBoxes();">Show all outputs</a>
+<div class='log' id="Output-1965318045">
+ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation failed due to: In settlement Approver side Planned Agenda Details was showing wrong  Because 
+ Expected_Tour_Appointment_Planned :Tour Appointment Planned 1,, Actual_Tour_Appointment_Planned :Business Appointment Planned 1 <br/>
+ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation failed due to: In settlement Apporover side Actual Agenda Details was showing wrong  Because 
+ Expected_Tour_Agenda_Actual :Tour Agenda Planned Settlement Application,, Tour_Agenda_Actual :
+ Expected_Business_Appointment_Actual :Business Appointment Planned Settlement Application,, Business_Appointment_Actual :
+ Expected_Tour_Appointment_Actual :Tour Appointment Planned Settlement Application,, Tour_Appointment_Actual :<br/>
 </div>
 </td>
-<td><div><pre>java.lang.Throwable: ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation: In Buttom Page of Settlement approval side, Amounts Showing Wrong for Approve_As_Per_Limit  true in Approver Level 1 due to 
- Total_Expected_Credit_Amount :6991.25,, Buttom_Actual_Credit_Amoubt :11990.0
+<td><div><pre>java.lang.Throwable: ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation: In settlement Apporover side Actual Agenda Details was showing wrong  due to 
+ Expected_Tour_Agenda_Actual :Tour Agenda Planned Settlement Application,, Tour_Agenda_Actual :
+ Expected_Business_Appointment_Actual :Business Appointment Planned Settlement Application,, Business_Appointment_Actual :
+ Expected_Tour_Appointment_Actual :Tour Appointment Planned Settlement Application,, Tour_Appointment_Actual :
 	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:933)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation(ESS_Travel_Settlement_Application_Approval.java:500)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1289)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -583,11 +240,13 @@ ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: In B
 	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-</pre></div><a href='#' onClick='toggleBox("stack-trace1730123852", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1730123852'><pre>java.lang.Throwable: ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation: In Buttom Page of Settlement approval side, Amounts Showing Wrong for Approve_As_Per_Limit  true in Approver Level 1 due to 
- Total_Expected_Credit_Amount :6991.25,, Buttom_Actual_Credit_Amoubt :11990.0
+</pre></div><a href='#' onClick='toggleBox("stack-trace1965318045", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1965318045'><pre>java.lang.Throwable: ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation: In settlement Apporover side Actual Agenda Details was showing wrong  due to 
+ Expected_Tour_Agenda_Actual :Tour Agenda Planned Settlement Application,, Tour_Agenda_Actual :
+ Expected_Business_Appointment_Actual :Business Appointment Planned Settlement Application,, Business_Appointment_Actual :
+ Expected_Tour_Appointment_Actual :Tour Appointment Planned Settlement Application,, Tour_Appointment_Actual :
 	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:933)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation(ESS_Travel_Settlement_Application_Approval.java:500)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1289)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -615,7 +274,220 @@ ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: In B
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 </pre></div></td>
-<td>15</td>
+<td>1</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Booking_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Booking_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval<br/>
+<a href="#Output-1013324133" onClick='toggleBox("Output-1013324133", this, "Show output", "Hide output");'>Show output</a>
+
+<a href="#Output-1013324133" onClick="toggleAllBoxes();">Show all outputs</a>
+<div class='log' id="Output-1013324133">
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
+ Not showing Related tab details for Cab Travel MOde in 1 Travel Record
+ In 1 Travel records the booking details for Cab was not showing Properly<br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
+ Expected Bus 1 2 Bus No, Actual Bus 1 2 Bus Name
+ In 1 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
+ Expected Train 1 3 Train No, Actual Train 1 3 Train Name
+ In 1 Travel records the booking details for Train was showing Wrong in Settlement Application Approval <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because In 1 Travel records the booking details for Auto was not showing Properly
+ 
+ Expected Auto 1 7 Auto No, Actual <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
+ Not showing Related tab details for Cab Travel MOde in 2 Travel Record
+ In 2 Travel records the booking details for Cab was not showing Properly<br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
+ Expected Train 2 3 Train No, Actual Train 2 3 Train Name
+ In 2 Travel records the booking details for Train was showing Wrong in Settlement Application Approval <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because In 2 Travel records the booking details for Auto was not showing Properly
+ 
+ Expected Auto 2 7 Auto No, Actual <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 3 Travel records the booking details was showing Wrong   Because 
+ Expected Bus 3 2 Bus No, Actual Bus 3 2 Bus Name
+ In 3 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong   Because 
+ Not showing Related tab details for Cab Travel MOde in 4 Travel Record
+ In 4 Travel records the booking details for Cab was not showing Properly<br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong   Because 
+ Expected Train 4 3 Train No, Actual Train 4 3 Train Name
+ In 4 Travel records the booking details for Train was showing Wrong in Settlement Application Approval <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong   Because In 4 Travel records the booking details for Auto was not showing Properly
+ 
+ Expected Auto 4 7 Auto No, Actual <br/>
+ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 5 Travel records the booking details was showing Wrong   Because 
+ Expected Bus 5 2 Bus No, Actual Bus 5 2 Bus Name
+ In 5 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval <br/>
+</div>
+</td>
+<td><div><pre>java.lang.Throwable: ESS_Travel_Settlement_App_Approval_Booking_Details_Validation: In 5 Travel records the booking details was showing Wrong   due to 
+ Expected Bus 5 2 Bus No, Actual Bus 5 2 Bus Name
+ In 5 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:933)
+	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:1672)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Booking_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1178)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1013324133", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1013324133'><pre>java.lang.Throwable: ESS_Travel_Settlement_App_Approval_Booking_Details_Validation: In 5 Travel records the booking details was showing Wrong   due to 
+ Expected Bus 5 2 Bus No, Actual Bus 5 2 Bus Name
+ In 5 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:933)
+	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:1672)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Booking_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:1178)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>71</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection()'><b>ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
+<td></td>
+<td>1</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Expense_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Expense_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
+<td></td>
+<td>38</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Travel_Details_Validation()'><b>ESS_Travel_Settlement_App_Approval_Travel_Details_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
+<td></td>
+<td>5</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approver_Login()'><b>ESS_Travel_Settlement_App_Approver_Login</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
+<td></td>
+<td>25</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Applicant_Profile_Validation()'><b>ESS_Travel_Settlement_Applicant_Profile_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval</td>
+<td></td>
+<td>4</td>
+<td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
+<tr>
+<td title='ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation()'><b>ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation</b><br>Test class: ESS_Travel.ESS_Travel_Settlement_Application_Approval<br/>
+<a href="#Output-722923499" onClick='toggleBox("Output-722923499", this, "Show output", "Hide output");'>Show output</a>
+
+<a href="#Output-722923499" onClick="toggleAllBoxes();">Show all outputs</a>
+<div class='log' id="Output-722923499">
+ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: For Approve as per Limit amount true Condition, total Amount showing Wrong  Because Expected_Credit_Amount: 6991.25,, Actual_Credit_Amount: 22041.25<br/>
+ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Total Amount Showing Wrong in Settleement Approval In Approve_As_Per_Limit is true  Because  In Approve_As_Per_Limit is true 
+ Expected_Total_Approved_SelfPay_Yes_Limit_Amount = 22041.25 
+ Actual_Total_Expense_Amount = 22041.25 
+ Total Approval Amount (Self Pay Yes and No)= 23800.5<br/>
+ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Adjust Amount showing wrong in Approver Level 2 Because Expected Adjust Amount = 6991.25 <br/>
+</div>
+</td>
+<td><div><pre>java.lang.Throwable: ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation: Adjust Amount showing wrong in Approver Level 2 due to Expected Adjust Amount = 6991.25 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:933)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation(ESS_Travel_Settlement_Application_Approval.java:470)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div><a href='#' onClick='toggleBox("stack-trace722923499", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace722923499'><pre>java.lang.Throwable: ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation: Adjust Amount showing wrong in Approver Level 2 due to Expected Adjust Amount = 6991.25 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:933)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation(ESS_Travel_Settlement_Application_Approval.java:470)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>13</td>
 <td>ESS_Travel.ESS_Travel_Settlement_Application_Approval@67dc6b48</td></tr>
 </table><p>
 </body>

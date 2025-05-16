@@ -4,7 +4,6 @@
     <fullyQualifiedTypeName name="ESS_Travel.ESS_Travel_Application_Creation"/>
     <fullyQualifiedTypeName name="java.util.List"/>
     <fullyQualifiedTypeName name="org.openqa.selenium.Keys"/>
-    <fullyQualifiedTypeName name="java.lang.Integer"/>
     <fullyQualifiedTypeName name="org.apache.poi.ss.formula.atp.Switch"/>
     <fullyQualifiedTypeName name="CommonClasses.TravelExcelFIleHandler"/>
     <fullyQualifiedTypeName name="Admin_Side.Admin_Travel_Appli_Approval"/>
@@ -30,11 +29,12 @@
     <fullyQualifiedTypeName name="java.lang.Thread"/>
     <fullyQualifiedTypeName name="CommonClasses.Booking_Details_Creation_and_Validation"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_User_Details"/>
-    <fullyQualifiedTypeName name="java.util.ArrayList"/>
     <fullyQualifiedTypeName name="ESS_Travel.Get_User_Expense_Limits_for_Travel_Settlemetns"/>
     <fullyQualifiedTypeName name="org.openqa.selenium.By"/>
     <fullyQualifiedTypeName name="io.opentelemetry.semconv.SemanticAttributes.DbCassandraConsistencyLevelValues"/>
     <fullyQualifiedTypeName name="CommonClasses.Sanction_Applicant_Details"/>
     <fullyQualifiedTypeName name="BaseSetup.DriverSetup"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Settlement_Application_Data"/>
+    <fullyQualifiedTypeName name="java.lang.Integer"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
 </qualifiedTypeNameHistroy>

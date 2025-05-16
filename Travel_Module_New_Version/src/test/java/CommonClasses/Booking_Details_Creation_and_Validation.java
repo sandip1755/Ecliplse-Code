@@ -8,10 +8,12 @@ public class Booking_Details_Creation_and_Validation {
 
 	static DriverSetup ds = new DriverSetup();
 	private static String test_File = System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\Testing Upload Files\\Test Upload File.PNG");
-	private static  ArrayList<Integer> TotalRecords = new ArrayList<>();
-
+	static ArrayList<Integer> Records = new ArrayList<Integer>();
+	
 	public static void Travel_Booking_Details_Validation(String UptoBookingTableXpath,int Travel_Record, String FolderName) throws Exception {
 		int i =Travel_Record;
+		
+		
 
 		// getting the total Booking details in the Applicant Excel File
 		int totalBokingDetailsInExcelFile = (int) Travel_Application_Data.get_Total_Travel_Booking_Records();
@@ -78,23 +80,21 @@ public class Booking_Details_Creation_and_Validation {
 						if (Header.contains("Booked by")) { Booked_by_Column = header; }
 						if (Header.contains("Booking Date")) { Booking_Date_Column = header; }
 
-					}
-				
+					}		
 
 				String RecordsTableXpath = UptoBookingTableXpath+"/tbody/tr";
 				int totalRecordsInTable = ds.xTotalRecords(RecordsTableXpath);
 				
 				if(Travel_Record==1) {
-					for (int z = 2; z <= totalRecordsInTable; z++) {
-						 TotalRecords.add(i);
-				        }
-					//totalres(totalRecordsInTable);
+					for(int recc =2;recc<=totalRecordsInTable;recc++) {
+						Records.add(recc);
+					}
 				}
 				
 				// list.remove(Integer.valueOf(valueToRemove));
 				 
 				// Finding the Xpath with matching details
-				for (int xfind = TotalRecords.get(0); xfind < TotalRecords.size(); xfind++) {
+				for (int xfind = Records.get(0); xfind <= totalRecordsInTable; xfind++) {
 					ds.ImpWait(0);
 					try {
 						Xpath_Of_The_Record = RecordsTableXpath + "[" + (xfind) + "]";
@@ -108,6 +108,16 @@ public class Booking_Details_Creation_and_Validation {
 						Booking_Details_Found = true;
 						ds.makeGreen("x", Xpath_Of_The_Record + "/td["+ModeColumn+"]");
 						ds.makeGreen("x", Xpath_Of_The_Record + "/td["+DescriptionOuterColumn+"]");
+						
+						for(int c=0;c<Records.size();c++) {
+							int k= Records.get(0);
+							if(k<=xfind) {
+								Records.remove(0);
+							}else {
+								break;
+							}							
+						}
+						
 						
 						// For Help desk approval
 						if(HelpDesk_Amount_Column_Visible ==true) {
@@ -144,15 +154,20 @@ public class Booking_Details_Creation_and_Validation {
 									ds.TakeScreenshotOnImage(Issues,"",FolderName);
 									Issues="";
 									pic=false;
-
-								}
-							
+								}							
 							}
 						}
-						TotalRecords.remove(Integer.valueOf(xfind));
-						TotalRecords.remove(Integer.valueOf(xfind+1));
+						
 						break;
 					} else {
+						for(int c=0;c<Records.size();c++) {
+							int k= Records.get(0);
+							if(k<=xfind) {
+								Records.remove(0);
+							}else {
+								break;
+							}							
+						}
 						Booking_Details_Found = false;
 					}
 				}
@@ -1666,14 +1681,6 @@ public class Booking_Details_Creation_and_Validation {
 
 
 
-	}
-
-	private static void totalres(int total) {
-		
-		 for (int i = 2; i <= total; i++) {
-			 TotalRecords.add(i);
-	        }
-		
 	}
 
 	

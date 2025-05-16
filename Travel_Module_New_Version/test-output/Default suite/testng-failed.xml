@@ -6,9 +6,7 @@
       <class name="ESS_Travel.ESS_Travel_Settlement_Application_Approval">
         <methods>
           <include name="ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection"/>
-          <include name="ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation"/>
           <include name="ESS_Travel_Settlement_App_Approval_Submission"/>
-          <include name="ESS_Travel_Settlement_App_Approval_Booking_Details_Validation"/>
           <include name="ESS_Travel_Settlement_App_Approver_Login"/>
         </methods>
       </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Approval -->

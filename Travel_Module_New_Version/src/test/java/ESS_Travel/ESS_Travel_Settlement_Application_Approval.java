@@ -20,7 +20,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 	static double Self_Paid_Amount = 0;
 	static double Company_Paid_Amount = 0;
 	static boolean Approval = false; // Do not Change to TRUE
-	static int ApproverLevel =1; // Do not Change the Value
+	static int ApproverLevel =2; // Do not Change the Value
 
 
 	static String FolderName ="ESS_Settlement_Appli_Approval//Approver"+ApproverLevel;
@@ -502,7 +502,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 2)
+@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 2)
 	public static void ESS_Travel_Settlement_App_Approval_Expense_Details_Validation() throws Exception {
 
 		ds.xClick("//td[normalize-space()='Expense Detail']");
@@ -1159,10 +1159,10 @@ public class ESS_Travel_Settlement_Application_Approval {
 				Booking_Detai_Column_No = i;
 			}
 		}
-
+		
+		
 		int Total_Travel_Details_In_Table = ds.xTotalRecords("(//table[@id='tblrp'])[1]//tr[@class='middle_table']");
 		for (int i = 1; i <= Total_Travel_Details_In_Table; i++) {
-
 			
 			// Closing the Existing opened Travel booking details window
 			try {
@@ -1170,9 +1170,10 @@ public class ESS_Travel_Settlement_Application_Approval {
 				Thread.sleep(250);
 			} catch (Exception e) {
 			}
+			
 
 			ds.xClick("(//table[@id='tblrp'])[1]//tr[@class='middle_table'][" + i + "]/td[" + Booking_Detai_Column_No + "]//img");
-			String BaseXpath = "//div[@id='ctl00_ContentPlaceHolder3_Travel_Othr_Details']//table[@id='tblrp']";
+			String BaseXpath = "//div[@id='ctl00_ContentPlaceHolder3_Travel_Othr_Details']//table[@id='tblrp']";			
 			
 			Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(BaseXpath, i, FolderName);
 

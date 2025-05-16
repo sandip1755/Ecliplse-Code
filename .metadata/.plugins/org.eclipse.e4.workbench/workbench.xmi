@@ -231,7 +231,7 @@
       <tags>categoryTag:Help</tags>
     </sharedElements>
     <sharedElements xsi:type="advanced:Area" xmi:id="_fJ8VBCo8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.editorss" selectedElement="_fJ8VBSo8EfCtTriJrcAjZQ">
-      <children xsi:type="basic:PartStack" xmi:id="_fJ8VBSo8EfCtTriJrcAjZQ" elementId="org.eclipse.e4.primaryDataStack" selectedElement="_qD6FgDJEEfC7c8NWurpzJA">
+      <children xsi:type="basic:PartStack" xmi:id="_fJ8VBSo8EfCtTriJrcAjZQ" elementId="org.eclipse.e4.primaryDataStack" selectedElement="_ZHH4QDIYEfC7c8NWurpzJA">
         <tags>EditorStack</tags>
         <tags>org.eclipse.e4.primaryDataStack</tags>
         <tags>active</tags>
@@ -242,10 +242,12 @@
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_ZHH4QDIYEfC7c8NWurpzJA" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="ESS_Travel_Settlement_Application_Approval.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;ESS_Travel_Settlement_Application_Approval.java&quot; partName=&quot;ESS_Travel_Settlement_Application_Approval.java&quot; title=&quot;ESS_Travel_Settlement_Application_Approval.java&quot; tooltip=&quot;Travel_Module_New_Version/src/test/java/ESS_Travel/ESS_Travel_Settlement_Application_Approval.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/Travel_Module_New_Version/src/test/java/ESS_Travel/ESS_Travel_Settlement_Application_Approval.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;57101&quot; selectionTopPixel=&quot;405&quot;/>&#xD;&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;ESS_Travel_Settlement_Application_Approval.java&quot; partName=&quot;ESS_Travel_Settlement_Application_Approval.java&quot; title=&quot;ESS_Travel_Settlement_Application_Approval.java&quot; tooltip=&quot;Travel_Module_New_Version/src/test/java/ESS_Travel/ESS_Travel_Settlement_Application_Approval.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/Travel_Module_New_Version/src/test/java/ESS_Travel/ESS_Travel_Settlement_Application_Approval.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;690&quot; selectionTopPixel=&quot;23&quot;/>&#xD;&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
+          <tags>active</tags>
+          <tags>activeOnClose</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_J51KsDJEEfC7c8NWurpzJA" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="Travel_Settlement_Application_Data.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
           <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Travel_Settlement_Application_Data.java&quot; partName=&quot;Travel_Settlement_Application_Data.java&quot; title=&quot;Travel_Settlement_Application_Data.java&quot; tooltip=&quot;Travel_Module_New_Version/src/test/java/CommonClasses/Travel_Settlement_Application_Data.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/Travel_Module_New_Version/src/test/java/CommonClasses/Travel_Settlement_Application_Data.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;29&quot; selectionOffset=&quot;1137&quot; selectionTopPixel=&quot;0&quot;/>&#xD;&#xA;&lt;/editor>"/>
@@ -254,12 +256,10 @@
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_qD6FgDJEEfC7c8NWurpzJA" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="Booking_Details_Creation_and_Validation.java" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/obj16/jcu_obj.png" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Booking_Details_Creation_and_Validation.java&quot; partName=&quot;Booking_Details_Creation_and_Validation.java&quot; title=&quot;Booking_Details_Creation_and_Validation.java&quot; tooltip=&quot;Travel_Module_New_Version/src/test/java/CommonClasses/Booking_Details_Creation_and_Validation.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/Travel_Module_New_Version/src/test/java/CommonClasses/Booking_Details_Creation_and_Validation.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;3773&quot; selectionTopPixel=&quot;1260&quot;/>&#xD;&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.jdt.ui.CompilationUnitEditor&quot; name=&quot;Booking_Details_Creation_and_Validation.java&quot; partName=&quot;Booking_Details_Creation_and_Validation.java&quot; title=&quot;Booking_Details_Creation_and_Validation.java&quot; tooltip=&quot;Travel_Module_New_Version/src/test/java/CommonClasses/Booking_Details_Creation_and_Validation.java&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/Travel_Module_New_Version/src/test/java/CommonClasses/Booking_Details_Creation_and_Validation.java&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;4471&quot; selectionTopPixel=&quot;1680&quot;/>&#xD;&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.jdt.ui.CompilationUnitEditor</tags>
-          <tags>active</tags>
-          <tags>activeOnClose</tags>
         </children>
       </children>
     </sharedElements>
@@ -445,7 +445,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_fJ8V6Co8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_J53V0DIWEfC7c8NWurpzJA" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_fJ-LYCo8EfCtTriJrcAjZQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_NQzIsDJTEfCCieSXp5wCZw" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_fJ-LYCo8EfCtTriJrcAjZQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_fJ8V9So8EfCtTriJrcAjZQ" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -453,8 +453,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_fJ8V9yo8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_J55LADIWEfC7c8NWurpzJA" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_fJ9m0Co8EfCtTriJrcAjZQ"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_J56ZIDIWEfC7c8NWurpzJA" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_fJ-KOCo8EfCtTriJrcAjZQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_NQ1k8DJTEfCCieSXp5wCZw" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_fJ9m0Co8EfCtTriJrcAjZQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_NQ2MADJTEfCCieSXp5wCZw" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_fJ-KOCo8EfCtTriJrcAjZQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_fJ8V-yo8EfCtTriJrcAjZQ" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -478,7 +478,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_fJ8WMio8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_J581YDIWEfC7c8NWurpzJA" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_fJ-LGyo8EfCtTriJrcAjZQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_NQ4BMDJTEfCCieSXp5wCZw" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_fJ-LGyo8EfCtTriJrcAjZQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_fJ8WPyo8EfCtTriJrcAjZQ" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -2495,7 +2495,7 @@
   <addons xmi:id="_fJ-Mbyo8EfCtTriJrcAjZQ" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_fJ-McCo8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_fJ-McSo8EfCtTriJrcAjZQ" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_JiZRADIWEfC7c8NWurpzJA" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_IYS0IKimEeS11vbz3f9ezw" elementId="org.eclipse.ui.ide.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_fJ-Mcyo8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_fJ-MdCo8EfCtTriJrcAjZQ" elementId="org.eclipse.team.ui.category.team" name="Version control (Team)" description="Actions that apply when working with a version control system"/>
   <categories xmi:id="_fJ-MdSo8EfCtTriJrcAjZQ" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>
