@@ -95,6 +95,13 @@ public class Travel_Application_Data {
 		return Travel_Approval_Leave_Type;
 	}
 
+	public static Date get_Last_Travel_Date() throws Exception {
+		int total_Records = get_Total_Travel_Application_Records();
+		Date Last_Travel_Date =null;
+		Last_Travel_Date = Travel_Application_Details.getRow(2+total_Records).getCell(14).getDateCellValue();
+		return Last_Travel_Date;
+	}
+
 
 
 	///////////////////writing Application Details 

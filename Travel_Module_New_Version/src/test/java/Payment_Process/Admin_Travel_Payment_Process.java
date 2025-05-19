@@ -1,0 +1,395 @@
+package Payment_Process;
+
+import java.util.Date;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import BaseSetup.DriverSetup;
+import CommonClasses.Payment_Process_Data;
+import CommonClasses.Travel_Application_Data;
+import CommonClasses.Travel_Settlement_Application_Data;
+import CommonClasses.Travel_User_Details;
+
+public class Admin_Travel_Payment_Process {
+
+	static DriverSetup ds = new DriverSetup();
+	static String Folder ="Admin_Travel_Payment_Process";
+
+
+	@Test
+	public static void Admin_Side_Travel_Payment_Approver_Login() throws Exception {
+
+		ds.ImpWait(4);
+		String URL = Travel_Application_Data.get_Travel_Application_URL();
+		String AdminLoginID = Payment_Process_Data.get_Travel_Amount_Payment_UserID();
+
+		ds.getURL(URL);
+		ds.idSendkeys("txtusename", AdminLoginID);
+		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
+		ds.idClick("btnlogin");
+
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+	}
+	
+	
+	public static void Admin_getting_Settlement_Approval_Code() throws Exception {
+		ds.ImpWait(5);
+		ds.xClick("//span[normalize-space()='Loan/Claim']");
+		ds.xClick("//span[normalize-space()='Travel']");
+		ds.xClick("//span[normalize-space()='Travel Reimbursement Approvals']");
+		Thread.sleep(3000);
+		ds.xClick("//label[normalize-space()='Sanctioned']");
+		
+
+
+		int travelApplicationCodeCol = 0, travelApprovalCodeCol = 0, settlementApprovalCodeCol = 0,approvalDateCol = 0, employeeCodeCol = 0, employeeNameCol = 0,advanceAmountCol = 0, 
+				expenseCol = 0, approvedExpenseCol = 0,statusCol = 0;
+
+		boolean travelApplicationCodeVisible = false, travelApprovalCodeVisible = false, settlementApprovalCodeVisible = false,		approvalDateVisible = false, employeeCodeVisible = false, employeeNameVisible = false,
+				advanceAmountVisible = false, expenseVisible = false, approvedExpenseVisible = false,	statusVisible = false;
+
+		int totalHeaders = ds.xTotalRecords("//table[@id='tblrp']//tr[1]/td");
+
+		for (int i = 1; i <= totalHeaders; i++) {
+			String header = ds.XpGetText("//table[@id='tblrp']//tr[1]/td{" + i + "]");
+			if (header.contains("Travel Application Code")) { travelApplicationCodeCol = i; travelApplicationCodeVisible = true; }
+			else if (header.contains("Travel Approval Code")) { travelApprovalCodeCol = i; travelApprovalCodeVisible = true; }
+			else if (header.contains("Settlement Approval Code")) { settlementApprovalCodeCol = i; settlementApprovalCodeVisible = true; }
+			else if (header.contains("Approval Date")) { approvalDateCol = i; approvalDateVisible = true; }
+			else if (header.contains("Employee Code")) { employeeCodeCol = i; employeeCodeVisible = true; }
+			else if (header.contains("Employee Name")) { employeeNameCol = i; employeeNameVisible = true; }
+			else if (header.contains("Advance Amount")) { advanceAmountCol = i; advanceAmountVisible = true; }
+			else if (header.contains("Expense")) { expenseCol = i; expenseVisible = true; }
+			else if (header.contains("Approved Expense")) { approvedExpenseCol = i; approvedExpenseVisible = true; }
+			else if (header.contains("Status")) { statusCol = i; statusVisible = true; }
+		}
+
+		String TravelApplicationCode = Travel_Application_Data.get_Travel_Application_ID();
+
+		String BaseXpath = "//table[@id='tblrp']//tr";
+		int totalRecords = ds.xTotalRecords(BaseXpath)-1;
+		
+		for(int i =1; i<=totalRecords;i++) {
+			
+			String ApplicationCode = ds.XpGetText(BaseXpath+"["+(i+1)+"]/td["+travelApplicationCodeCol+"]");
+
+
+
+
+
+
+
+
+
+
+
+
+		}
+
+
+
+
+	}
+
+	@Test(dependsOnMethods = "Admin_Side_Travel_Payment_Approver_Login")
+	public static void Admin_Side_Travel_Payment_Process_Approval() throws Exception {
+		String Applicant = Travel_User_Details.get_Applicant_User_ID();
+
+		ds.ImpWait(4);
+
+		ds.xClick("//span[normalize-space()='Salary Details']");
+		ds.xClick("//span[normalize-space()='Other Payment Process']");
+		ds.xClick("//span[normalize-space()='Payment Process']");
+		
+		ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");		
+
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlAddProcess", "Travel Amount");
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlEmp", Applicant);
+
+		double PaymentAmount = Travel_Settlement_Application_Data.get_Settlement_Total_Self_Paid_Amount()-Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
+		boolean pic =false;
+		String Issues = "";
+		ds.idClick("ctl00_ContentPlaceHolder2_btn_go_filter");
+
+		try {
+			String Message =ds.XpGetText("//h2[@id='swal2-title']");
+
+			if(Message.equalsIgnoreCase("No Pending Travel Amount exists for selected month.")) {
+				ds.TakeScreenshotOnImage("Approved Settlement Application was not showing In the Travle Amount Payment side ","",Folder);
+				ds.ClickOkButton();
+				Assert.assertTrue(false);
+			}
+
+
+		} catch (Exception e) {		}
+
+		{
+			int totalHeaders = ds.xTotalRecords("//table[@class='jsgrid-table']//th");
+
+			int Settlement_Approval_Code_Column_No = 0,Travel_Date_Column_No = 0,Employee_Name_Column_No = 0,Amount_Column_No = 0,Document_Status_Column_No = 0;
+			boolean Travel_Date_Visible = false,Employee_Name_Visible = false,Amount_Visible = false,Document_Status_Visible = false;
+
+			for(int i =1;i<=totalHeaders;i++) {
+				String Header = ds.XpGetText("//table[@class='jsgrid-table']//th["+i+"]");
+
+				if(Header.contains("Settlement Approval Code")) {Settlement_Approval_Code_Column_No=i;}
+				else if(Header.contains("Travel Date")) {Travel_Date_Column_No=i;Travel_Date_Visible = true;}
+				else if(Header.contains("Employee Name")) {Employee_Name_Column_No=i;Employee_Name_Visible = true;}
+				else if(Header.contains("Amount")) {Amount_Column_No=i;Amount_Visible = true;}
+				else if(Header.contains("Document Status")) {Document_Status_Column_No=i;Document_Status_Visible = true;}
+
+			}
+
+			String  Settlement_Approval_Code = "",Travel_Date = "",Employee_Name = "",Document_Status = "";
+			double Amount = 0;
+
+			String BaseXpath =("(//table[@class='jsgrid-table'])[2]/tbody//tr");
+			int totalRecords = ds.xTotalRecords(BaseXpath);
+
+			String Expected_Settlement_ApprovalCode = Travel_Settlement_Application_Data.get_Travel_Settlement_Approval_Code();
+			String ExpectedTravelDate =ds.DateToString(Travel_Application_Data.get_Last_Travel_Date());
+			String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
+			double Expected_Amount = PaymentAmount;
+			String Expected_Document_Status = "";
+
+
+
+
+
+			for(int i =1;i<=totalRecords;i++) {
+
+				Settlement_Approval_Code = ds.XpGetText(BaseXpath+"["+i+"]/td["+Settlement_Approval_Code_Column_No+"]");
+				if(Settlement_Approval_Code.equalsIgnoreCase(Expected_Settlement_ApprovalCode)) {
+
+					if(Travel_Date_Visible  == true ){
+						Travel_Date = ds.XpGetText(BaseXpath+"["+i+"]/td["+Travel_Date_Column_No+"]");
+						if(Travel_Date.equalsIgnoreCase(ExpectedTravelDate)) {
+							ds.makeGreen("x", (BaseXpath+"["+i+"]/td["+Travel_Date_Column_No+"]"));
+						}else {
+							ds.makeRed("x", (BaseXpath+"["+i+"]/td["+Travel_Date_Column_No+"]"));
+							pic =true;
+							Issues = Issues+"\n "+"Travel Date showing Wrong, Expected :"+ExpectedTravelDate+" , Actual: "+Travel_Date;
+						}
+					}
+					if(Employee_Name_Visible  == true ){
+						Employee_Name = ds.XpGetText(BaseXpath+"["+i+"]/td["+Employee_Name_Column_No+"]");
+
+						if(Employee_Name.equalsIgnoreCase(Expected_Employee_Name)) {
+							ds.makeGreen("x", (BaseXpath+"["+i+"]/td["+Employee_Name_Column_No+"]"));
+						}else {
+							ds.makeRed("x", (BaseXpath+"["+i+"]/td["+Employee_Name_Column_No+"]"));
+							pic =true;
+							Issues = Issues+"\n "+"Employee_Name showing Wrong, Expected :"+Expected_Employee_Name+" , Actual: "+Employee_Name;
+						}
+					}
+					if(Amount_Visible  == true ){
+						Amount = Double.valueOf(ds.XpGetText(BaseXpath+"["+i+"]/td["+Amount_Column_No+"]"));
+
+						if(Amount==(Expected_Amount)) {
+							ds.makeGreen("x", (BaseXpath+"["+i+"]/td["+Amount_Column_No+"]"));
+						}else {
+							ds.makeRed("x", (BaseXpath+"["+i+"]/td["+Amount_Column_No+"]"));
+							pic =true;
+							Issues = Issues+"\n "+"Amount showing Wrong, Expected :"+Expected_Amount+" , Actual: "+Amount;
+						}
+					}
+					if(Document_Status_Visible  == true ){
+						Document_Status = ds.XpGetText(BaseXpath+"["+i+"]/td["+Document_Status_Column_No+"]");
+
+						if(Document_Status.equalsIgnoreCase(Expected_Document_Status)) {
+							ds.makeGreen("x", (BaseXpath+"["+i+"]/td["+Document_Status_Column_No+"]"));
+						}else {
+							ds.makeRed("x", (BaseXpath+"["+i+"]/td["+Document_Status_Column_No+"]"));
+							pic =true;
+							Issues = Issues+"\n "+"Document_Status showing Wrong, Expected :"+Expected_Document_Status+" , Actual: "+Document_Status;
+						}
+					}
+					ds.xClick(BaseXpath+"["+i+"]/td["+2+"]//input");
+
+					break;
+				}
+				else if(i==totalRecords) {
+					ds.TakeScreenshotOnImage("Expected Travel Settlement Applciation code was not showing in the Travel payment Process ", "Expected Settlement Approval code :"+Expected_Settlement_ApprovalCode+" , Actual settlement approval code :"+Settlement_Approval_Code+" ",Folder);
+
+					Assert.assertTrue(false);
+
+				}
+
+			}
+
+			if(pic == true) {
+				ds.TakeScreenshotOnImage("Payment data showing wrong in the travel payment process ", Issues,Folder);
+				pic = false;
+				Issues = "";
+			}
+
+		}
+
+
+		ds.idClick("ctl00_ContentPlaceHolder2_btnNext");
+
+		{
+
+			int Emp_Code_Column_No = 0,Bank_Name_Column_No = 0,Account_No_Column_No = 0,Payment_Column_No = 0,Cheque_No_UTI_No_Column_no = 0,Payment_Date_Column_no = 0,Net_Salary_Column_No = 0,
+					Status_Column_No = 0,Process_Column_No = 0,Employee_Name_Column_No = 0;
+
+			boolean Bank_Name_Column_Visible = false,Account_No_Column_Visible = false,Payment_Column_Visible = false,Cheque_No_UTI_No_Column_Visible = false,
+					Payment_Date_Column_Visible = false,Net_Salary_Column_Visible = false,Status_Column_Visible = false,Process_Column_Visible = false,Employee_Name_Visible = false ;
+
+			int totalHeaders = ds.xTotalRecords("//table[@id='tblprocess']//th");
+
+			for(int i =1;i<=totalHeaders;i++) {
+				String Header = ds.XpGetText("//table[@id='tblprocess']//th["+i+"]");
+
+				if(Header.contains("Emp Code")) { Emp_Code_Column_No = i; }
+				else if(Header.contains("Employee Name")) { Employee_Name_Visible = true; Employee_Name_Column_No = i;}
+				else if(Header.contains("Bank Name")) { Bank_Name_Column_No = i; Bank_Name_Column_Visible = true; }
+				else if(Header.contains("A/C No.")) { Account_No_Column_No = i; Account_No_Column_Visible = true; }
+				else if(Header.contains("Payment")) { Payment_Column_No = i; Payment_Column_Visible = true; }
+				else if(Header.contains("Cheque No") || Header.contains("UTI No")) { Cheque_No_UTI_No_Column_no = i; Cheque_No_UTI_No_Column_Visible = true; }
+				else if(Header.contains("Payment Date")) { Payment_Date_Column_no = i; Payment_Date_Column_Visible = true; }
+				else if(Header.contains("Net Salary")) { Net_Salary_Column_No = i; Net_Salary_Column_Visible = true; }
+				else if(Header.contains("Status")) { Status_Column_No = i; Status_Column_Visible = true; }
+				else if(Header.contains("Process")) { Process_Column_No = i; Process_Column_Visible = true; }
+
+			}
+
+
+			String Expected_Emp_Code = Travel_User_Details.get_Applicant_User_ID();
+			String Expected_Bank_Name = Travel_User_Details.get_Bank_Name();
+			String Expected_Account_No = Travel_User_Details.get_Bank_Account_No();
+			String Expected_Payment = "Bank Transfer";
+			String Expected_Cheque_No_UTI_No = Payment_Process_Data.get_Travel_Amount_Payment_Approval_Cheque_No();
+			Date Expected_Payment_Date  = Travel_Application_Data.get_Today_Date();
+			double Expected_Net_Salary = PaymentAmount;
+			String Expected_Status = Payment_Process_Data.get_Advance_Payment_Approval_Status();
+			String Expected_Process = "Travel Amount";
+			String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
+
+			int totalRecords = ds.xTotalRecords("//table[@id='tblprocess']/tbody//tr");
+			for(int i =1;i<=totalRecords;i++) {
+				String Emp_Code = ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Emp_Code_Column_No+"]");
+				if(Emp_Code.equalsIgnoreCase(Expected_Emp_Code)) {
+
+
+					String Employee_Name = ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Employee_Name_Column_No+"]");
+					String Bank_Name = ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Bank_Name_Column_No+"]");
+					String Account_No = ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Account_No_Column_No+"]");
+					String Payment = ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Payment_Column_No+"]");
+					double Net_Salary =Double.valueOf(ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Net_Salary_Column_No+"]"));
+					String Process = ds.XpGetText("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Process_Column_No+"]");
+
+					if(Employee_Name_Visible) {
+						if(Employee_Name.contains(Expected_Employee_Name)) {
+							ds.makeGreen("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Employee_Name_Column_No+"]"));
+						}else {
+							ds.makeRed("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Employee_Name_Column_No+"]"));
+							pic =false;
+							Issues = Issues+"\n "+"Employee_Name showing wrong, Expected_Employee_Name :"+Expected_Employee_Name+" Actual Employee_Name :"+Employee_Name; 
+						}
+					}
+
+					if(Bank_Name_Column_Visible) {
+						if(Bank_Name.contains(Expected_Bank_Name)) {
+							ds.makeGreen("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Bank_Name_Column_No+"]"));
+						}else {
+							ds.makeRed("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Bank_Name_Column_No+"]"));
+							pic =false;
+							Issues = Issues+"\n "+"Bank_Name showing wrong, Expected_Bank_Name :"+Expected_Bank_Name+" Actual Bank_Name :"+Bank_Name; 
+						}
+					}
+
+					if(Account_No_Column_Visible) {
+						if(Account_No.contains(Expected_Account_No)) {
+							ds.makeGreen("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Account_No_Column_No+"]"));
+						}else {
+							ds.makeRed("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Account_No_Column_No+"]"));
+							pic =false;
+							Issues = Issues+"\n "+"Account_No showing wrong, Expected_Account_No :"+Expected_Account_No+" Actual Account_No :"+Account_No; 
+						}
+					}
+
+					if(Payment_Column_Visible) {
+						if(Payment.contains(Expected_Payment)) {
+							ds.makeGreen("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Payment_Column_No+"]"));
+						}else {
+							ds.makeRed("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Payment_Column_No+"]"));
+							pic =false;
+							Issues = Issues+"\n "+"Account_No showing wrong, Expected_Account_No :"+Expected_Payment+" Actual Account_No :"+Payment; 
+						}
+					}
+
+					if(Net_Salary_Column_Visible) {
+						if(Net_Salary==(Expected_Net_Salary)) {
+							ds.makeGreen("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Net_Salary_Column_No+"]"));
+						}else {
+							ds.makeRed("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Net_Salary_Column_No+"]"));
+							pic =false;
+							Issues = Issues+"\n "+"Net_Salary showing wrong, Expected_Net_Salary :"+Expected_Net_Salary+" Actual Net_Salary :"+Net_Salary; 
+						}
+					}
+
+					if(Process_Column_Visible) {
+						if(Process.contains(Expected_Process)) {
+							ds.makeGreen("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Process_Column_No+"]"));
+						}else {
+							ds.makeRed("x", ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Process_Column_No+"]"));
+							pic =false;
+							Issues = Issues+"\n "+"Process showing wrong, Expected_Process :"+Expected_Process+" Actual Process :"+Process; 
+						}
+					}
+
+					if(Cheque_No_UTI_No_Column_Visible) {
+						ds.xSendkeys("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Cheque_No_UTI_No_Column_no+"]//input",Expected_Cheque_No_UTI_No);					
+
+					}
+					if(Payment_Date_Column_Visible) {
+						ds.xSelectDate ("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Payment_Date_Column_no+"]/input",Expected_Payment_Date);
+
+					}
+					if(Status_Column_Visible) {
+						ds.xDropDownSelect("//table[@id='tblprocess']/tbody//tr["+i+"]/td["+Status_Column_No+"]/select",Expected_Status);
+
+					}
+					
+					ds.idClick("ctl00_ContentPlaceHolder2_btnFinish");
+					String message = ds.getPopUpMessage();
+					ds.ClickOkButton();
+
+
+
+				}
+
+
+
+			}
+
+		}
+
+
+	}
+
+	@Test
+	public static void Admin_Side_Approved_Travel_Payment_Validation() throws Exception {
+
+
+		ds.ImpWait(4);
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlSearchProcess", "Travel Amount");
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlstatus", "All");
+		ds.idClick("ctl00_ContentPlaceHolder2_btn_go");
+
+		Thread.sleep(5000);
+
+		int totalExistingPaymentProcessRecords ; //table[@id='tblrp']/tbody//tr
+	}
+
+
+
+
+
+
+
+
+
+}

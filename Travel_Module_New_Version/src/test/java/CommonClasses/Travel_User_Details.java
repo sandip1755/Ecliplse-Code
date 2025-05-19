@@ -188,6 +188,18 @@ public class Travel_User_Details {
 		return Sub_Vertical_Name;
 	}
 
+	public static String get_Bank_Name()throws Exception {				
+		String Bank_Name = null;
+		Bank_Name=  Application_User_Details.getRow(4).getCell(26).getStringCellValue();
+		return Bank_Name;
+	}
+
+	public static String get_Bank_Account_No()throws Exception {				
+		String Bank_Account_No = "";
+		Bank_Account_No=  Application_User_Details.getRow(4).getCell(27).getStringCellValue();
+		return Bank_Account_No;
+	}
+
 	public static String get_Applicant_Travel_Application_ID()throws Exception {	
 		String TravelApplicationID= null;
 		TravelApplicationID= Application_User_Details.getRow(6).getCell(1).getStringCellValue();

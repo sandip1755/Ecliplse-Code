@@ -1205,6 +1205,8 @@ public class Applicant_Data_Gathering {
 
 					ds.idClick("ctl00_ContentPlaceHolder2_btnSalary");
 
+					String Bank = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlbank");
+					String Accout_No = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtaccNo", "value");
 					String BussSegment=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBusinessSegment");
 					String VerticalName=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlVertical");
 					String SubVerticalName=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlSubVertical");
@@ -1237,7 +1239,9 @@ public class Applicant_Data_Gathering {
 					Application_User_Details.getRow(row).createCell(22).setCellValue(WorkPhoneNo);
 					Application_User_Details.getRow(row).createCell(23).setCellValue(PersonalPhoneNo);
 					Application_User_Details.getRow(row).createCell(24).setCellValue(AadharCardNumber);
-					Application_User_Details.getRow(row).createCell(25).setCellValue(PanCardNumber);
+					Application_User_Details.getRow(row).createCell(25).setCellValue(PanCardNumber); 
+					Application_User_Details.getRow(row).createCell(26).setCellValue(Bank);
+					Application_User_Details.getRow(row).createCell(27).setCellValue(Accout_No); 
 
 					// Storing in Settlement Application File
 					SettlementApplication_User_Data.createRow(row);
@@ -1267,6 +1271,8 @@ public class Applicant_Data_Gathering {
 					SettlementApplication_User_Data.getRow(row).createCell(23).setCellValue(PersonalPhoneNo);
 					SettlementApplication_User_Data.getRow(row).createCell(24).setCellValue(AadharCardNumber);
 					SettlementApplication_User_Data.getRow(row).createCell(25).setCellValue(PanCardNumber);
+					SettlementApplication_User_Data.getRow(row).createCell(26).setCellValue(Bank);
+					SettlementApplication_User_Data.getRow(row).createCell(27).setCellValue(Accout_No); 
 
 
 

@@ -49,7 +49,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Default_suite" class="navigator-link ">
-                    <span>C:\Users\Heli\AppData\Local\Temp\testng-eclipse--145928654\testng-customsuite.xml</span>
+                    <span>C:\Users\Heli\AppData\Local\Temp\testng-eclipse--2056731002\testng-customsuite.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -91,7 +91,7 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">9 methods, 1 failed,   8 passed</span>
+                    <span class="method-stats">8 methods, 1 failed,   7 passed</span>
                   </li>
                   <li>
                     <span class="method-list-title failed">Failed methods</span>
@@ -127,11 +127,6 @@
                       <span>
                         <img src="passed.png" width="3%"/>
                         <a href="#" panel-name="suite-Default_suite" title="ESS_Travel.ESS_Travel_Settlement_Application_Approval" class="method navigator-link" hash-for-method="ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection">ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Default_suite" title="ESS_Travel.ESS_Travel_Settlement_Application_Approval" class="method navigator-link" hash-for-method="ESS_Travel_Settlement_App_Approval_Expense_Details_Validation">ESS_Travel_Settlement_App_Approval_Expense_Details_Validation</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
@@ -177,15 +172,15 @@
                   <a name="ESS_Travel_Settlement_App_Approval_Submission">
                   </a> <!-- ESS_Travel_Settlement_App_Approval_Submission -->
                   <span class="method-name">ESS_Travel_Settlement_App_Approval_Submission</span>
-                  <div class="stack-trace">org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//td[normalize-space()=&apos;Expense Detail&apos;]&quot;}
+                  <div class="stack-trace">org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;(//table[@id=&apos;tblrp&apos;])[1]/tbody//tr[1]/td[2]/a&quot;}
   (Session info: chrome=136.0.7103.114)
 For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
 Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
 System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [31b595149d62c818413ceedf5b82957a, findElement {value=//td[normalize-space()=&apos;Expense Detail&apos;], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.114, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58658}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58658/devtoo..., se:cdpVersion: 136.0.7103.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 31b595149d62c818413ceedf5b82957a
+Command: [5c80db859ba0b4325dd1eafdf77c1783, findElement {using=xpath, value=(//table[@id=&apos;tblrp&apos;])[1]/tbody//tr[1]/td[2]/a}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.114, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59183}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59183/devtoo..., se:cdpVersion: 136.0.7103.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 5c80db859ba0b4325dd1eafdf77c1783
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -200,10 +195,8 @@ Session ID: 31b595149d62c818413ceedf5b82957a
 	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
 	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
 	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
-	at BaseSetup.DriverSetup.makeOrange(DriverSetup.java:986)
-	at BaseSetup.DriverSetup.xClick(DriverSetup.java:369)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Expense_Details_Validation(ESS_Travel_Settlement_Application_Approval.java:508)
-	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission(ESS_Travel_Settlement_Application_Approval.java:1341)
+	at BaseSetup.DriverSetup.XpGetText(DriverSetup.java:611)
+	at ESS_Travel.ESS_Travel_Settlement_Application_Approval.ESS_Travel_Settlement_App_Approval_Submission(ESS_Travel_Settlement_Application_Approval.java:1369)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -265,13 +258,6 @@ Session ID: 31b595149d62c818413ceedf5b82957a
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="ESS_Travel_Settlement_App_Approval_Expense_Details_Validation">
-                  </a> <!-- ESS_Travel_Settlement_App_Approval_Expense_Details_Validation -->
-                  <span class="method-name">ESS_Travel_Settlement_App_Approval_Expense_Details_Validation</span>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
                   <a name="ESS_Travel_Settlement_App_Approval_Travel_Details_Validation">
                   </a> <!-- ESS_Travel_Settlement_App_Approval_Travel_Details_Validation -->
                   <span class="method-name">ESS_Travel_Settlement_App_Approval_Travel_Details_Validation</span>
@@ -303,7 +289,7 @@ Session ID: 31b595149d62c818413ceedf5b82957a
         </div> <!-- panel Default_suite -->
         <div panel-name="test-xml-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\Heli\AppData\Local\Temp\testng-eclipse--145928654\testng-customsuite.xml</span>
+            <span class="header-content">C:\Users\Heli\AppData\Local\Temp\testng-eclipse--2056731002\testng-customsuite.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -352,43 +338,39 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(9);
+data.addRows(8);
 data.setCell(0, 0, 0)
 data.setCell(0, 1, 'ESS_Travel_Settlement_App_Approval_Booking_Details_Validation')
 data.setCell(0, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(0, 3, 71049);
+data.setCell(0, 3, 77323);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'ESS_Travel_Settlement_App_Approval_Expense_Details_Validation')
+data.setCell(1, 1, 'ESS_Travel_Settlement_App_Approval_Submission')
 data.setCell(1, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(1, 3, 38354);
+data.setCell(1, 3, 47456);
 data.setCell(2, 0, 2)
-data.setCell(2, 1, 'ESS_Travel_Settlement_App_Approval_Submission')
+data.setCell(2, 1, 'ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation')
 data.setCell(2, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(2, 3, 33903);
+data.setCell(2, 3, 27697);
 data.setCell(3, 0, 3)
 data.setCell(3, 1, 'ESS_Travel_Settlement_App_Approver_Login')
 data.setCell(3, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(3, 3, 25928);
+data.setCell(3, 3, 26997);
 data.setCell(4, 0, 4)
-data.setCell(4, 1, 'ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation')
+data.setCell(4, 1, 'ESS_Travel_Settlement_App_Approval_Travel_Details_Validation')
 data.setCell(4, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(4, 3, 13570);
+data.setCell(4, 3, 5121);
 data.setCell(5, 0, 5)
-data.setCell(5, 1, 'ESS_Travel_Settlement_App_Approval_Travel_Details_Validation')
+data.setCell(5, 1, 'ESS_Travel_Settlement_Applicant_Profile_Validation')
 data.setCell(5, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(5, 3, 5589);
+data.setCell(5, 3, 4329);
 data.setCell(6, 0, 6)
-data.setCell(6, 1, 'ESS_Travel_Settlement_Applicant_Profile_Validation')
+data.setCell(6, 1, 'ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation')
 data.setCell(6, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(6, 3, 4283);
+data.setCell(6, 3, 1720);
 data.setCell(7, 0, 7)
-data.setCell(7, 1, 'ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation')
+data.setCell(7, 1, 'ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection')
 data.setCell(7, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(7, 3, 1731);
-data.setCell(8, 0, 8)
-data.setCell(8, 1, 'ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection')
-data.setCell(8, 2, 'ESS_Travel.ESS_Travel_Settlement_Application_Approval')
-data.setCell(8, 3, 1425);
+data.setCell(7, 3, 1473);
 window.suiteTableData['Default_suite']= { tableData: data, tableDiv: 'times-div-Default_suite'}
 return data;
 }
@@ -407,42 +389,50 @@ return data;
             <div class="reporter-method-div">
               <span class="reporter-method-name">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation</span>
               <div class="reporter-method-output-div">
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Cab Booking Detail  Because 
  Not showing Related tab details for Cab Travel MOde in 1 Travel Record
  In 1 Travel records the booking details for Cab was not showing Properly</span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
  Expected Bus 1 2 Bus No, Actual Bus 1 2 Bus Name
  In 1 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
  Expected Train 1 3 Train No, Actual Train 1 3 Train Name
  In 1 Travel records the booking details for Train was showing Wrong in Settlement Application Approval </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong   Because In 1 Travel records the booking details for Auto was not showing Properly
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Auto Booking Detail  Because In 1 Travel records the booking details for Auto was not showing Properly
  
  Expected Auto 1 7 Auto No, Actual </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong for the Cab Booking Detail  Because 
  Not showing Related tab details for Cab Travel MOde in 2 Travel Record
  In 2 Travel records the booking details for Cab was not showing Properly</span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
  Expected Train 2 3 Train No, Actual Train 2 3 Train Name
  In 2 Travel records the booking details for Train was showing Wrong in Settlement Application Approval </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong   Because In 2 Travel records the booking details for Auto was not showing Properly
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong for the Auto Booking Detail  Because In 2 Travel records the booking details for Auto was not showing Properly
  
  Expected Auto 2 7 Auto No, Actual </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 3 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 3 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
  Expected Bus 3 2 Bus No, Actual Bus 3 2 Bus Name
  In 3 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong for the Cab Booking Detail  Because 
  Not showing Related tab details for Cab Travel MOde in 4 Travel Record
  In 4 Travel records the booking details for Cab was not showing Properly</span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
  Expected Train 4 3 Train No, Actual Train 4 3 Train Name
  In 4 Travel records the booking details for Train was showing Wrong in Settlement Application Approval </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong   Because In 4 Travel records the booking details for Auto was not showing Properly
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 4 Travel records the booking details was showing Wrong for the Auto Booking Detail  Because In 4 Travel records the booking details for Auto was not showing Properly
  
  Expected Auto 4 7 Auto No, Actual </span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 5 Travel records the booking details was showing Wrong   Because 
+                <span class="reporter-method-output">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation failed due to: In 5 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
  Expected Bus 5 2 Bus No, Actual Bus 5 2 Bus Name
  In 5 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval </span>
+              </div> <!-- reporter-method-output-div -->
+            </div> <!-- reporter-method-div -->
+            <div class="reporter-method-div">
+              <span class="reporter-method-name">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation</span>
+              <div class="reporter-method-output-div">
+                <span class="reporter-method-output">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Adjust Amount showing wrong in Approver Level 2 Because Expected Adjust Amount = 10119.5 </span>
+                <span class="reporter-method-output">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: In Buttom Page of Settlement approval side, Amounts Showing Wrong for Approve_As_Per_Limit  false in Approver Level 2 Because 
+ Total_Expected_Credit_Amount :10119.5,, Buttom_Actual_Credit_Amoubt :6991.25</span>
               </div> <!-- reporter-method-output-div -->
             </div> <!-- reporter-method-div -->
             <div class="reporter-method-div">
@@ -454,17 +444,6 @@ return data;
  Expected_Tour_Agenda_Actual :Tour Agenda Planned Settlement Application,, Tour_Agenda_Actual :
  Expected_Business_Appointment_Actual :Business Appointment Planned Settlement Application,, Business_Appointment_Actual :
  Expected_Tour_Appointment_Actual :Tour Appointment Planned Settlement Application,, Tour_Appointment_Actual :</span>
-              </div> <!-- reporter-method-output-div -->
-            </div> <!-- reporter-method-div -->
-            <div class="reporter-method-div">
-              <span class="reporter-method-name">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation</span>
-              <div class="reporter-method-output-div">
-                <span class="reporter-method-output">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: For Approve as per Limit amount true Condition, total Amount showing Wrong  Because Expected_Credit_Amount: 6991.25,, Actual_Credit_Amount: 22041.25</span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Total Amount Showing Wrong in Settleement Approval In Approve_As_Per_Limit is true  Because  In Approve_As_Per_Limit is true 
- Expected_Total_Approved_SelfPay_Yes_Limit_Amount = 22041.25 
- Actual_Total_Expense_Amount = 22041.25 
- Total Approval Amount (Self Pay Yes and No)= 23800.5</span>
-                <span class="reporter-method-output">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation failed due to: Adjust Amount showing wrong in Approver Level 2 Because Expected Adjust Amount = 6991.25 </span>
               </div> <!-- reporter-method-output-div -->
             </div> <!-- reporter-method-div -->
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -489,37 +468,33 @@ return data;
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection</span>
-                <span class="method-start">25935 ms</span>
+                <span class="method-start">27004 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">ESS_Travel_Settlement_Applicant_Profile_Validation</span>
-                <span class="method-start">27363 ms</span>
+                <span class="method-start">28481 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation</span>
-                <span class="method-start">31648 ms</span>
-              </div> <!-- test-method -->
-              <div class="test-method">
-                <span class="method-name">ESS_Travel_Settlement_App_Approval_Expense_Details_Validation</span>
-                <span class="method-start">45222 ms</span>
+                <span class="method-start">32812 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">ESS_Travel_Settlement_App_Approval_Travel_Details_Validation</span>
-                <span class="method-start">83578 ms</span>
+                <span class="method-start">60513 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">ESS_Travel_Settlement_App_Approval_Booking_Details_Validation</span>
-                <span class="method-start">89171 ms</span>
+                <span class="method-start">65638 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation</span>
-                <span class="method-start">160225 ms</span>
+                <span class="method-start">142967 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">ESS_Travel_Settlement_App_Approval_Submission</span>
-                <span class="method-start">161959 ms</span>
+                <span class="method-start">144690 ms</span>
               </div> <!-- test-method -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->

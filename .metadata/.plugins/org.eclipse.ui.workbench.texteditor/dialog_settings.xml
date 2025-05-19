@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="_"/>
+			<item value="Process"/>
+			<item value="Expected_Process"/>
+			<item value="Net_Salary"/>
+			<item value="Account_No"/>
+			<item value="Bank_Name"/>
+			<item value=";"/>
+			<item value="_Visible = false"/>
+			<item value="Column_Visible = false"/>
+			<item value="if("/>
+			<item value=" == true ){}"/>
+			<item value=" = &quot;&quot;;"/>
+			<item value="Visible = false"/>
 			<item value="ex.TravelSettlementFileWrite(); }"/>
 			<item value="ex.TravelSettlementFileWrite(); "/>
-			<item value="put_"/>
-			<item value=","/>
-			<item value="double priceRate"/>
-			<item value="Double."/>
-			<item value=")"/>
-			<item value="("/>
-			<item value="ID  = "/>
-			<item value="s"/>
-			<item value=");"/>
-			<item value="ID "/>
-			<item value="&quot;;"/>
-			<item value="ID = "/>
-			<item value="(i);"/>
 		</list>
 		<list key="findhistory">
+			<item value="&#x09;&#x09;"/>
+			<item value=" "/>
+			<item value="Employee_Name"/>
+			<item value="Expected_"/>
+			<item value="ctl00_ContentPlaceHolder2_btnSalary"/>
+			<item value="_Column_No = 0,"/>
+			<item value="_No = 0"/>
+			<item value="Column_No = 0"/>
+			<item value=","/>
+			<item value="= false"/>
+			<item value="_Column_No = 0"/>
+			<item value="Travel records the booking details was showing Wrong"/>
 			<item value="put_Settlement_TRC_Voucher_No"/>
 			<item value="trc"/>
 			<item value="Appointment"/>
-			<item value="For Approve as per Limit amount Condition"/>
-			<item value="+ApproverLevel"/>
-			<item value="Approved Amount"/>
-			<item value="int "/>
-			<item value="ctl00_ContentPlaceHolder3_txtAdjustAmt"/>
-			<item value="ctl00_ContentPlaceHolder3_GridView1_ctl10_lblAppTotal"/>
-			<item value="ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation"/>
-			<item value="User Data Not Matching with Expected Data"/>
-			<item value="}"/>
-			<item value="Expected_Expense_Amount :"/>
-			<item value="Expected_Expense_KM :"/>
-			<item value="Actual_Limit_Amount :"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

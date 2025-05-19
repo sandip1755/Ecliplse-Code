@@ -377,6 +377,10 @@ public class DriverSetup {
 		driver.findElement(By.xpath("//button[normalize-space()='OK']")).click();
 	}
 	
+	public String getPopUpMessage() {
+		return driver.findElement(By.xpath("//h2[@id='swal2-title']")).getText();
+	}
+	
 	public void ltClick(String LinkText) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.linkText(LinkText)));
 		DriverSetup.makeOrange("LinkText", LinkText);

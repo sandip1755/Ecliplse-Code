@@ -21,7 +21,7 @@ public class Travel_Settlement_Application_Data {
 	// Writing Application Details and Expense Details	
 
 	public static void put_Settlement_Total_Self_Paid_Amount(double amount) throws Exception {
-		Travel_Settlement_Application_Details.getRow(0).getCell(1).setCellValue(amount);
+		Travel_Settlement_Application_Details.getRow(0).createCell(1).setCellValue(amount);
 		ex.TravelSettlementFileWrite();
 	}
 
@@ -56,6 +56,36 @@ public class Travel_Settlement_Application_Data {
 		ex.TravelSettlementFileWrite();
 	}
 
+	public static void put_Travel_approverd_SelfPay_Yes_Amount (double approverd_SelfPay_Yes_Amount) throws Exception {
+		Travel_Settlement_Application_Details.getRow(0).createCell(3).setCellValue(approverd_SelfPay_Yes_Amount);
+		ex.TravelSettlementFileWrite();
+
+	}
+
+	public static void put_Travel_approverd_SelfPay_No_Amount (double approverd_SelfPay_No_Amount) throws Exception {
+		Travel_Settlement_Application_Details.getRow(1).createCell(3).setCellValue(approverd_SelfPay_No_Amount);
+		ex.TravelSettlementFileWrite();
+
+	}
+
+	public static void put_Travel_Settlement_Final_Level_Approval_Status(String Approval_Status) throws Exception {
+		SettlementApplication_User_Data.getRow(0).createCell(3).setCellValue(Approval_Status);
+		ex.TravelSettlementFileWrite();
+		
+	}
+	
+	public static void put_Travel_Settlement_Approval_Code(String Approval_Code) throws Exception {
+		SettlementApplication_User_Data.getRow(1).createCell(3).setCellValue(Approval_Code);
+		ex.TravelSettlementFileWrite();
+		
+	}
+	
+	public static void put_Travel_Approval_Code(String Approval_Code) throws Exception {
+		SettlementApplication_User_Data.getRow(2).createCell(3).setCellValue(Approval_Code);
+		ex.TravelSettlementFileWrite();
+		
+	}
+	
 
 	// Getting Application Details and Expense Details	
 
@@ -108,7 +138,26 @@ public class Travel_Settlement_Application_Data {
 		return Approve_As_Per_Limit;
 	}
 
+	public static int get_Total_Travel_Settlement_Approvers_Count() throws Exception {
+		int TotalApprovers = 0;
+		TotalApprovers =(int)SettlementApplication_User_Data.getRow(7).getCell(4).getNumericCellValue();
+		return TotalApprovers;
+	}
 
+	public static String get_Travel_Settlement_Approval_Code() throws Exception {
+		String Travel_Settlement_Approval_Code = null;
+		Travel_Settlement_Approval_Code = SettlementApplication_User_Data.getRow(1).getCell(3).getStringCellValue();
+		return Travel_Settlement_Approval_Code;
+		
+	}
+	
+	public static String get_Travel_Approval_Code() throws Exception {
+		String Travel_Approval_Code = null;
+		Travel_Approval_Code = SettlementApplication_User_Data.getRow(2).getCell(3).getStringCellValue();
+		return Travel_Approval_Code;
+		
+	}
+	
 
 	///////////// Travel Settlement Expense Details
 	///

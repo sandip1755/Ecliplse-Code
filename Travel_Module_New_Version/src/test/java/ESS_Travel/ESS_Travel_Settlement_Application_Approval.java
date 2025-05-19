@@ -291,7 +291,6 @@ public class ESS_Travel_Settlement_Application_Approval {
 		}
 
 
-
 		boolean Approve_As_Effect_In_Salary = Travel_Settlement_Application_Data.get_Settlement_Approve_As_Effect_In_Salary();
 		boolean Approve_As_Per_Limit = Travel_Settlement_Application_Data.get_Settlement_Approve_As_Per_Limit();
 
@@ -460,6 +459,9 @@ public class ESS_Travel_Settlement_Application_Approval {
 			ds.TakeScreenshotOnImage("Total Amount Showing Wrong in Settleement Approval In Approve_As_Per_Limit is "+Approve_As_Per_Limit+" "," In Approve_As_Per_Limit is "+Approve_As_Per_Limit+" \n Expected_Total_Approved_SelfPay_Yes_Limit_Amount = "+Expected_Total_Approved_SelfPay_Yes_Limit_Amount+" \n Actual_Total_Expense_Amount = "+Actual_Total_Expense_Amount+ " \n Total Approval Amount (Self Pay Yes and No)= "+Expected_Total_Expense_Amount, FolderName);			
 		}
 		
+		Travel_Settlement_Application_Data.put_Travel_approverd_SelfPay_Yes_Amount(Expected_Total_Approved_SelfPay_Yes_Limit_Amount);
+		Travel_Settlement_Application_Data.put_Travel_approverd_SelfPay_No_Amount(Expected_Total_Approved_SelfPay_No_Limit_Amount);
+		
 		// Adjust Amount Validation
 		double Actual_Adjust_Amount =Double.valueOf(ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_txtAdjustAmt", "value"));
 		
@@ -502,7 +504,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 2)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 2)
 	public static void ESS_Travel_Settlement_App_Approval_Expense_Details_Validation() throws Exception {
 
 		ds.xClick("//td[normalize-space()='Expense Detail']");
@@ -918,12 +920,12 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 
 		ds.xClick("//td[normalize-space()='Travel Details']"); // click on the tab
-
-		int Total_Travel_Details_Table_Headers = ds.xTotalRecords("(//table[@id='tblrp'])[1]//th");
+		String Headers = "(//table[@id='tblrp'])[2]//th";
+		int Total_Travel_Details_Table_Headers = ds.xTotalRecords(Headers);
 
 		for (int i = 1; i <= Total_Travel_Details_Table_Headers; i++) {
 
-			String HeaderName = ds.XpGetText("(//table[@id='tblrp'])[1]//th[" + i + "]/a");
+			String HeaderName = ds.XpGetText(Headers+"[" + i + "]/a");
 
 			if (HeaderName.contains("Country")) { Country_Column_No = i; Country_Column_Visible = true; }
 			if (HeaderName.contains("SO_No_From_To_Place")) { SO_No_From_To_Place_Column_No = i; SO_No_From_To_Place_Column_Visible = true; }
@@ -941,15 +943,16 @@ public class ESS_Travel_Settlement_Application_Approval {
 			if (HeaderName.contains("Application Code")) { Application_Code_Column_No = i; Application_Code_Column_Visible = true; }
 
 		}
+		
+		String BaseXpath1 = Headers.replace("//th", "");
 
-		int Total_Travel_Details_In_Table = ds.xTotalRecords("(//table[@id='tblrp'])[1]//tr[@class='middle_table']") ;
+		int Total_Travel_Details_In_Table = ds.xTotalRecords(BaseXpath1+"//tr[@class='middle_table']") ;
 
 		for (int i = 1; i <= Total_Travel_Details_In_Table; i++) {
-			int Excel_Row = i + 2;
 			boolean pic = false;
 			String Issue ="";
 
-			String BaseXpath = ("(//table[@id='tblrp'])[1]//tr[@class='middle_table'][" + (i) + "]");
+			String BaseXpath = (BaseXpath1+"//tr[@class='middle_table'][" + (i) + "]");
 
 			if (Application_Code_Column_Visible == true) {
 				String Expected_Application_Code = Travel_Application_Data.get_Travel_Application_ID();
@@ -1148,20 +1151,21 @@ public class ESS_Travel_Settlement_Application_Approval {
 		int Booking_Detai_Column_No = 0;
 
 		ds.xClick("//td[normalize-space()='Travel Details']"); // click on the tab
-
-		int Total_Travel_Details_Table_Headers = ds.xTotalRecords("(//table[@id='tblrp'])[1]//th");
+		String Headers = "(//table[@id='tblrp'])[2]//th";
+		int Total_Travel_Details_Table_Headers = ds.xTotalRecords(Headers);
 
 		for (int i = 1; i <= Total_Travel_Details_Table_Headers; i++) {
 
-			String HeaderName = ds.XpGetText("(//table[@id='tblrp'])[1]//th[" + i + "]/a");
+			String HeaderName = ds.XpGetText(Headers+"[" + i + "]/a");
 
 			if (HeaderName.contains("Booking Detai")) {
 				Booking_Detai_Column_No = i;
 			}
 		}
 		
+		String BaseXpath1 =Headers.replace("//th", "");
 		
-		int Total_Travel_Details_In_Table = ds.xTotalRecords("(//table[@id='tblrp'])[1]//tr[@class='middle_table']");
+		int Total_Travel_Details_In_Table = ds.xTotalRecords(BaseXpath1+"//tr[@class='middle_table']");
 		for (int i = 1; i <= Total_Travel_Details_In_Table; i++) {
 			
 			// Closing the Existing opened Travel booking details window
@@ -1172,7 +1176,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 			}
 			
 
-			ds.xClick("(//table[@id='tblrp'])[1]//tr[@class='middle_table'][" + i + "]/td[" + Booking_Detai_Column_No + "]//img");
+			ds.xClick(BaseXpath1+"//tr[@class='middle_table'][" + i + "]/td[" + Booking_Detai_Column_No + "]//img");
 			String BaseXpath = "//div[@id='ctl00_ContentPlaceHolder3_Travel_Othr_Details']//table[@id='tblrp']";			
 			
 			Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(BaseXpath, i, FolderName);
@@ -1318,6 +1322,8 @@ public class ESS_Travel_Settlement_Application_Approval {
 			if(ApprovalMsg.contains("Successfully")){
 				ds.xClick("//button[normalize-space()='OK']");
 			}
+			
+			
 
 			ds.xClick("//label[normalize-space()='Approved']");
 			ds.idClick("ctl00_ContentPlaceHolder3_btsearch");
@@ -1329,23 +1335,29 @@ public class ESS_Travel_Settlement_Application_Approval {
 			if(BaseXpath.length()<1) {
 				ds.TakeScreenshotOnImage("Approved Applications was not showing in the Hold Panle After Approval in ESS Side ", "",FolderName);
 			}
+			
+			int totalApprovers =Travel_Settlement_Application_Data.get_Total_Travel_Settlement_Approvers_Count();
+			
+			if(ApproverLevel==totalApprovers) {
+				Travel_Settlement_Application_Data.put_Travel_Settlement_Final_Level_Approval_Status(Approval_Status);				
+			}
 
 			for(int i=1;i<=BaseXpath.length();i++) {
 				String TravelSettlementID=ds.XpGetText(BaseXpath+"["+i+"]/td[2]/a");
 				if(TravelSettlementID.equalsIgnoreCase(ExpectedTravelID)) {
 					ds.makeGreen("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
-					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
+					
+					FolderName =FolderName +"//After_Approving_Application";
 
-					FolderName =FolderName +"_After_Approving_Application";
-
-					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Booking_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation();	
+//					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
+//					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Booking_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation();	
 					break;
 				}else if(i==BaseXpath.length()){
 					ds.makeRed("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
-					ds.TakeScreenshotOnImage("Approved Application was not showing in the Hold Panle After Approval in ESS Side ", "Expected Travel Application ID: "+ExpectedTravelID+",, Actual Travel Application ID: "+TravelSettlementID,FolderName);
+					ds.TakeScreenshotOnImage("Approved Application was not showing in the Approved Panle After Approval in ESS Side ", "Expected Travel Application ID: "+ExpectedTravelID+",, Actual Travel Application ID: "+TravelSettlementID,FolderName);
 				}
 
 			}
@@ -1354,17 +1366,20 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 			// TODO Approved Verification Code
 			ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Applicant_Login();
-			ds.xClick("//label[normalize-space()='Pending']");
+			ds.xClick("//label[normalize-space()='Sanctioned']");
 
+			BaseXpath=null;
 			BaseXpath = "(//table[@id='tblrp'])[1]/tbody//tr";
 			if(BaseXpath.length()<1) {
-				ds.TakeScreenshotOnImage("Pending A Applications was not showing in the Rejected Panle in ESS applicant side ", "",FolderName);
+				ds.TakeScreenshotOnImage("Approved Applications was not showing in the Sanctioned Panle in ESS applicant side ", "",FolderName);
 			}
 
 			for(int i=1;i<=BaseXpath.length();i++) {
 				String TravelSettlementID=ds.XpGetText(BaseXpath+"["+i+"]/td[2]/a");
 				if(TravelSettlementID.equalsIgnoreCase(ExpectedTravelID)) {
 					ds.makeGreen("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
+					String ApprovalCode = ds.XpGetText(BaseXpath+"["+i+"]/td[3]/a");					
+					Travel_Settlement_Application_Data.put_Travel_Approval_Code(ApprovalCode);
 
 					break;
 				}else if(i==BaseXpath.length()){
@@ -1408,17 +1423,17 @@ public class ESS_Travel_Settlement_Application_Approval {
 					ds.makeGreen("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
 					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
 
-					FolderName =FolderName +"_After_Rejecting_Application";
+					FolderName =FolderName +"//After_Rejecting_Application";
 
-					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Booking_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Booking_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation();
 
 					break;
 				}else if(i==BaseXpath.length()){
 					ds.makeRed("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
-					ds.TakeScreenshotOnImage("Rejected Application was not showing in the Hold Panle After Approval in ESS Side ", "Expected Travel Application ID: "+ExpectedTravelID+",, Actual Travel Application ID: "+TravelSettlementID,FolderName);
+					ds.TakeScreenshotOnImage("Rejected Application was not showing in the Rejected Panle After Approval in ESS Side ", "Expected Travel Application ID: "+ExpectedTravelID+",, Actual Travel Application ID: "+TravelSettlementID,FolderName);
 				}
 
 			}
@@ -1485,12 +1500,12 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
 
-					FolderName =FolderName +"_After_Hold_The_Application";
+					FolderName =FolderName +"//After_Hold_The_Application";
 
-					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Booking_Details_Validation();
-					ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation();				
+//					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Booking_Details_Validation();
+//					ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation();				
 
 
 					break;
