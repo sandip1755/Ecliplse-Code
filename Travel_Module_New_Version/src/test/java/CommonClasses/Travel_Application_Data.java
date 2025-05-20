@@ -20,6 +20,18 @@ public class Travel_Application_Data {
 
 
 	////////////////////Approvals Details
+	public static String get_Travel_Advance_Approver_Login_ID() throws Exception {
+		String Travel_Expenses_Amount = null;
+		Travel_Expenses_Amount = Application_User_Details.getRow(7).getCell(6).getStringCellValue(); 
+		return Travel_Expenses_Amount;
+	}
+
+	public static String get_Travel_Help_Desk_Approver_Login_ID() throws Exception {
+		String Travel_Help_Desk_Approval = null;
+		Travel_Help_Desk_Approval = Application_User_Details.getRow(7).getCell(8).getStringCellValue(); 
+		return Travel_Help_Desk_Approval;
+	}
+
 	public static String get_Travel_Advance_Approval() throws Exception {
 		String Travel_Expenses_Amount = null;
 		Travel_Expenses_Amount = Application_User_Details.getRow(8).getCell(6).getStringCellValue(); 
@@ -101,7 +113,12 @@ public class Travel_Application_Data {
 		Last_Travel_Date = Travel_Application_Details.getRow(2+total_Records).getCell(14).getDateCellValue();
 		return Last_Travel_Date;
 	}
-
+	
+	public static String get_Docuement_Recived_Status() throws Exception {
+		String Docuement_Recived_Status = null;
+		Docuement_Recived_Status = Application_User_Details.getRow(7).getCell(1).getStringCellValue();
+		return Docuement_Recived_Status;
+	}
 
 
 	///////////////////writing Application Details 
@@ -118,6 +135,11 @@ public class Travel_Application_Data {
 
 	public static void put_Approver_ID(int ApproverLevel,String ApproverID) throws Exception {
 		Application_User_Details.getRow(8+ApproverLevel).createCell(1).setCellValue(ApproverID);
+		ex.TravelApplicationFileWrite();
+	}
+
+	public static void put_Docuement_Recived_Status(String Status) throws Exception {
+		Application_User_Details.getRow(7).createCell(1).setCellValue(Status);
 		ex.TravelApplicationFileWrite();
 	}
 

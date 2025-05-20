@@ -16,8 +16,9 @@ public class ESS_Travel_Application_Approval {
 
 	static DriverSetup ds = new DriverSetup();
 
-	static String FolderName ="ESS_Travel_Appli_Approval";
+	
 	public static int ApproverLevel=2;
+	static String FolderName ="ESS_Travel_Appli_Approval//ApproverLevel "+ApproverLevel;
 
 
 	@Test(priority = 1)
@@ -93,7 +94,7 @@ public class ESS_Travel_Application_Approval {
 		// Define ID variables
 		String idEmpName = "ctl00_ContentPlaceHolder3_txtEmpName";
 		String idSupervisor = "ctl00_ContentPlaceHolder3_lblEmpSupervisor";
-		String idBand = "ctl00_ContentPlaceHolder3_ddlBranch";
+		String idBand = "ctl00_ContentPlaceHolder3_lblBandName";
 		String idBranch = "ctl00_ContentPlaceHolder3_ddlBranch";
 		String idDesig = "ctl00_ContentPlaceHolder3_ddlDesig";
 		String idDept = "ctl00_ContentPlaceHolder3_lblDeptName";
@@ -160,7 +161,7 @@ public class ESS_Travel_Application_Approval {
 		}
 
 		// Band Validation
-		if ((Band.equalsIgnoreCase(Exp_Band) && !Band.isEmpty()) || (Exp_Band.startsWith("--") && Band.isEmpty())) {
+		if ((Band.equalsIgnoreCase(Exp_Band) && !Band.isEmpty()) || (Exp_Band.startsWith("--") && (Band.isEmpty()||Band.startsWith("--")))) {
 			ds.makeGreen("id", idBand);
 		} else {
 			pic = true;
@@ -274,7 +275,7 @@ public class ESS_Travel_Application_Approval {
 
 	}
 
-	//@Test(priority = 2,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	@Test(priority = 2,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Records_Validation() throws Exception {
 		ds.ImpWait(4);
 
@@ -571,7 +572,7 @@ public class ESS_Travel_Application_Approval {
 		}
 	}
 
-	//@Test(priority = 3,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	@Test(priority = 3,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESSTravel_App_Approval_Booking_Details_Validation() throws Exception {
 
 		ds.ImpWait(4);
@@ -616,7 +617,7 @@ public class ESS_Travel_Application_Approval {
 		} catch (Exception e) {			}
 	}
 
-	//@Test(priority = 4,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	@Test(priority = 4,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Approval_Advance_Details_Validation() throws Exception {
 		ds.ImpWait(5);
 		
@@ -685,7 +686,7 @@ public class ESS_Travel_Application_Approval {
 		}
 	}
 
-	//@Test(priority = 5,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	@Test(priority = 5,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Approval_Agenda_Details_Validation() throws Exception {
 		ds.ImpWait(4);
 
@@ -696,7 +697,7 @@ public class ESS_Travel_Application_Approval {
 
 			String ExpectedTour_Agenda_Planned	= Travel_Application_Data.get_Tour_Agenda_Planned();
 			String ExpectedBusiness_Appointment_Planned	= Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
-			String ExpectedTour_Appointment_Planned	= Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
+			String ExpectedTour_Appointment_Planned	= Travel_Application_Data.get_Tour_Appointment_Agenda_Planned();
 
 			String ActualTour_Agenda_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_txt_Tour_Agenda");
 			String ActualBusiness_Appointment_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_Txt_bus_app");

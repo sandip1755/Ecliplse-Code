@@ -21,10 +21,10 @@ public class Admin_Travel_Advance_Approval {
 		ds.ImpWait(4);
 
 		String URL = Travel_Application_Data.get_Travel_Application_URL();
-		String AdminLoginID = Travel_Application_Data.get_Travel_Admin_LoginID();
+		String Advance_Approver_Login_ID = Travel_Application_Data.get_Travel_Advance_Approver_Login_ID();
 
 		ds.getURL(URL);
-		ds.idSendkeys("txtusename", AdminLoginID);
+		ds.idSendkeys("txtusename", Advance_Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
 
@@ -196,17 +196,16 @@ public class Admin_Travel_Advance_Approval {
 						Issues = Issues+"\n In "+i+" Travel Record Data showing Wrong,, "+("Actual_Status : "+Actual_Status+" Actual_Status: "+Actual_Status);
 					}
 					Assert.assertTrue(true);
+					
+					if(pic==true) {
+						ds.TakeScreenshotOnImage("Advance Details showing wrong in records table ",Issues,FolderName);
+					}
 
 					ds.xClick("//table[@id='tblrp']//tr["+i+"]/td["+Application_Code_Column+"]/a");
 					break;
 
 				}
-
 			}
-			if(pic==true) {
-				ds.TakeScreenshotOnImage("Advance Details showing wrong in records table ",Issues,FolderName);
-			}
-
 		}
 	}
 

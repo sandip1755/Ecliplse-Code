@@ -158,6 +158,19 @@ public class Travel_Settlement_Application_Data {
 		
 	}
 	
+	public static double get_Travel_approverd_SelfPay_Yes_Amount () throws Exception {
+		double Travel_approverd_SelfPay_Yes_Amount = 0;
+		Travel_approverd_SelfPay_Yes_Amount = Travel_Settlement_Application_Details.getRow(0).getCell(3).getNumericCellValue();
+		return Travel_approverd_SelfPay_Yes_Amount;
+	}
+
+	public static double get_Travel_approverd_SelfPay_No_Amount () throws Exception {
+		double Travel_approverd_SelfPay_No_Amount = 0;
+		Travel_approverd_SelfPay_No_Amount = Travel_Settlement_Application_Details.getRow(1).getCell(3).getNumericCellValue();
+		return Travel_approverd_SelfPay_No_Amount;
+
+	}
+
 
 	///////////// Travel Settlement Expense Details
 	///
@@ -623,6 +636,16 @@ public class Travel_Settlement_Application_Data {
 	}
 
 
+	public static double get_Total_Expense_Amount_Applied() throws Exception {
+		double value = 0;
+		for(int i=1;i<=get_Settlement_Total_Expenses_Records();i++) {
+		
+			double Ampunt =  Travel_Settlement_Application_Details.getRow(5+i).getCell(10).getNumericCellValue();
+			value = value+Ampunt;
+		
+		}
+		return value;
+	}
 
 
 

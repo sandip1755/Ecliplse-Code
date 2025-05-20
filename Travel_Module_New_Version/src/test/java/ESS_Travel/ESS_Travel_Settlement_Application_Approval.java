@@ -1309,6 +1309,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 		switch(Approval_Status) {
 
 		case("Approved"):{
+			FolderName =FolderName +"//After_Approving_Application";
 			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Sup_Comm", "ESS Travel Settlement Application Approved Through Automation");
 			ds.xClick("//label[normalize-space()='Approve']");
 			ds.idClick("ctl00_ContentPlaceHolder3_btn_Add");
@@ -1347,7 +1348,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 				if(TravelSettlementID.equalsIgnoreCase(ExpectedTravelID)) {
 					ds.makeGreen("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
 					
-					FolderName =FolderName +"//After_Approving_Application";
+					
 
 //					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
 //					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
@@ -1362,29 +1363,40 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 			}
 
-			ds.ESSLogOut();	
+			ds.ESSLogOut();
+			int Approvers_Count = Travel_Settlement_Application_Data.get_Total_Travel_Settlement_Approvers_Count();
 
 			// TODO Approved Verification Code
+			String Page ="";
 			ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Applicant_Login();
+			if(Approvers_Count==ApproverLevel) {
 			ds.xClick("//label[normalize-space()='Sanctioned']");
-
+			Page = "Sanctioned";
 			BaseXpath=null;
 			BaseXpath = "(//table[@id='tblrp'])[1]/tbody//tr";
 			if(BaseXpath.length()<1) {
-				ds.TakeScreenshotOnImage("Approved Applications was not showing in the Sanctioned Panle in ESS applicant side ", "",FolderName);
+				ds.TakeScreenshotOnImage("Final level Approved Applications was not showing in the Sanctioned Panle in ESS applicant side ", "",FolderName);
 			}
+			}else {
+				ds.xClick("//label[normalize-space()='Pending']");
+				BaseXpath=null;
+				Page = "Pending";
+				BaseXpath = "(//table[@id='tblrp'])[1]/tbody//tr";
+				if(BaseXpath.length()<1) {
+					ds.TakeScreenshotOnImage("Mid Level Approved Applications was not showing in the Pending Panle in ESS applicant side ", "",FolderName);
+				}
+			}
+			
 
 			for(int i=1;i<=BaseXpath.length();i++) {
 				String TravelSettlementID=ds.XpGetText(BaseXpath+"["+i+"]/td[2]/a");
 				if(TravelSettlementID.equalsIgnoreCase(ExpectedTravelID)) {
 					ds.makeGreen("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
-					String ApprovalCode = ds.XpGetText(BaseXpath+"["+i+"]/td[3]/a");					
-					Travel_Settlement_Application_Data.put_Travel_Approval_Code(ApprovalCode);
 
 					break;
 				}else if(i==BaseXpath.length()){
 					ds.makeRed("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
-					ds.TakeScreenshotOnImage("Hold Application was not showing in the Rejected Panle After Rejected in ESS applicant side  ", "Expected Travel Application ID: "+ExpectedTravelID+",, Actual Travel Application ID: "+TravelSettlementID,FolderName);
+					ds.TakeScreenshotOnImage(Page+" Application was not showing in the Panle After Approval in ESS applicant side  ", "Expected Travel Application ID: "+ExpectedTravelID+",, Actual Travel Application ID: "+TravelSettlementID,FolderName);
 				}
 			}
 			ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_ApplicantLogout();
@@ -1393,6 +1405,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 		}
 
 		case("Rejected"):{
+			FolderName =FolderName +"//After_Rejecting_Application";
 			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Sup_Comm", "ESS Travel Settlement Application Rejected Through Automation");
 			ds.xClick("//label[normalize-space()='Reject']");
 
@@ -1423,7 +1436,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 					ds.makeGreen("xpath", (BaseXpath+"["+i+"]/td[2]/a"));
 					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
 
-					FolderName =FolderName +"//After_Rejecting_Application";
+					
 
 //					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
 //					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();
@@ -1468,6 +1481,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 
 		case("Hold"):{
+			FolderName =FolderName +"//After_Hold_The_Application";
 			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Sup_Comm", "ESS Travel Settlement Application Hold Through Automation");
 			ds.xClick("//label[normalize-space()='Hold']");
 
@@ -1500,7 +1514,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 					ds.xClick(BaseXpath+"["+i+"]/td[2]/a");
 
-					FolderName =FolderName +"//After_Hold_The_Application";
+					
 
 //					ESS_Travel_Settlement_App_Approval_Expense_Details_Validation();
 //					ESS_Travel_Settlement_App_Approval_Travel_Details_Validation();

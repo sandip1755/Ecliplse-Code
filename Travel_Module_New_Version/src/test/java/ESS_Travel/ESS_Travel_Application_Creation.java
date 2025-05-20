@@ -48,6 +48,8 @@ public class ESS_Travel_Application_Creation {
 		ds.idSendkeys("txtusename",Applicant_LoginID);
 		ds.idSendkeys("txtpassword","ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		
+		Travel_Application_Data.put_Docuement_Recived_Status("Pending");
 
 		try {
 			ds.idClick("ctl00_lbtnEss");
@@ -1817,7 +1819,7 @@ public class ESS_Travel_Application_Creation {
 
 				String ExpectedTour_Agenda_Planned	= Travel_Application_Data.get_Tour_Agenda_Planned();
 				String ExpectedBusiness_Appointment_Planned	= Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
-				String ExpectedTour_Appointment_Planned	= Travel_Application_Data.get_Business_Appointment_Agenda_Planned();
+				String ExpectedTour_Appointment_Planned	= Travel_Application_Data.get_Tour_Appointment_Agenda_Planned();
 
 				String ActualTour_Agenda_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_txt_Tour_Agenda");
 				String ActualBusiness_Appointment_Planned = ds.idGetText("ctl00_ContentPlaceHolder3_Txt_bus_app");

@@ -576,7 +576,13 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 						MaxLimitExpenseAmount = Double.valueOf(ds.XpGetAttriVal(BaseXpath + "/td[" + Limit_Amount_Column + "]/input[2]", "value"));
 						ExpMaxLimitExpenseAmount = (int) Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
-
+						
+						double RatePerKM =  Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Rate_Per_KM(Expense_Type, Expense_Limits_Sheet_Name);
+						double ExpenseAmountForFuel = RatePerKM*Expense_KM;
+								
+						Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, ExpenseAmountForFuel);
+						
+						
 						if ((int)MaxLimitExpenseAmount == (int)ExpMaxLimitExpenseAmount) {
 							ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
 						} else {

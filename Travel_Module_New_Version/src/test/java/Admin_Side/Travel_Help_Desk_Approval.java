@@ -20,10 +20,10 @@ public class Travel_Help_Desk_Approval {
 		ds.ImpWait(4);
 
 		String URL = Travel_Application_Data.get_Travel_Application_URL();
-		String AdminLoginID = Travel_Application_Data.get_Travel_Admin_LoginID();
+		String Help_Desk_Approver_Login_ID = Travel_Application_Data.get_Travel_Help_Desk_Approver_Login_ID();
 
 		ds.getURL(URL);
-		ds.idSendkeys("txtusename", AdminLoginID);
+		ds.idSendkeys("txtusename", Help_Desk_Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
 
@@ -560,8 +560,7 @@ public class Travel_Help_Desk_Approval {
 
 	@Test(priority = 2, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Booking_Details_Validation() throws Exception {
-		ds.ImpWait(5);
-		
+		ds.ImpWait(5);		
 
 		int Booking_Detai_Column_No = 0;
 
@@ -599,6 +598,12 @@ public class Travel_Help_Desk_Approval {
 			ds.xClick("//span[@class='ui-button-icon ui-icon ui-icon-closethick']");
 			Thread.sleep(250);
 		} catch (Exception e) {		}
+		
+		
+		
+		
+		
+		
 	}
 
 
