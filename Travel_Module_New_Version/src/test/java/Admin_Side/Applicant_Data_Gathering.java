@@ -371,8 +371,14 @@ public class Applicant_Data_Gathering {
 	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void collectingExpenseTypeMasterData() throws Exception {
 		Sheet Expense_Type_Master = ex.TravelAdminGetSheet("Expense Type Master");
-
-		ds.ImpWait(1);
+		Delete_Exsting_Master_Data(1,"Grade Wise KM Rate");
+		Delete_Exsting_Master_Data(1,"Designation Wise KM Rate");
+		Delete_Exsting_Master_Data(1,"Desig City Wise Price Limit");
+		Delete_Exsting_Master_Data(1,"Grade City Wise Price Limit");
+		Delete_Exsting_Master_Data(1,"Grade Wise Country rates");
+		Delete_Exsting_Master_Data(1,"Designation Wise Country rates");
+		Delete_Exsting_Master_Data(1,"Grade Wise Country rates-City");
+		ds.ImpWait(3);
 			
 		try {
 			ds.xClick("//span[normalize-space()='Masters']");
@@ -1859,11 +1865,24 @@ public class Applicant_Data_Gathering {
 
 	}
 
+	public static void Delete_Exsting_Master_Data(int FromRow,String AdminFileSheetName) throws Exception {
+		Sheet sheetName = ex.TravelAdminGetSheet(AdminFileSheetName);
+		
+		int totalrecords=sheetName.getLastRowNum();
+		for(int i=FromRow;i<=totalrecords;i++) {
+			Row rowToDelete = sheetName.getRow(i);
+			if(!(rowToDelete==null)) {
+				sheetName.removeRow(rowToDelete);
+			}
+		}
+		ex.TravelAdminFileWrite();
+	}
+
+	
 	
 	public static void main(String[] args) throws Exception {
-		Travel_Admin_Login();
-		collectingExpenseTypeMasterData();
-		//User_Applicable_Travel_Expences();
+		//Delete_Exsting_Master_Data(1,"Grade Wise Country rates-City");
+		System.out.println("Done");
 	}
 
 }

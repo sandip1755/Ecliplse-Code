@@ -1368,7 +1368,32 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 			// TODO Approved Verification Code
 			String Page ="";
-			ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Applicant_Login();
+			String URL = Travel_Application_Data.get_Travel_Application_URL();
+			String Applicant_LoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
+			ds.getURL(URL);
+			ds.idSendkeys("txtusename", Applicant_LoginID);
+			ds.idSendkeys("txtpassword", "ultimatixh4m5#");
+			ds.idClick("btnlogin");
+
+			try {
+				ds.ImpWait(1);
+				ds.idClick("ctl00_lbtnEss");
+			} catch (Exception e) { 
+
+			}
+
+			// Closing the Change password pop up
+			try {
+				ds.ImpWait(1);
+				ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
+				ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
+			} catch (Exception e) {
+			}
+			ds.ImpWait(2);
+
+			ds.xClick("//a[@role='button']");
+			ds.xClick("//span[normalize-space()='Travel Claim Details']");
+			ds.xClick("//span[normalize-space()='Travel Reimbursement']");
 			if(Approvers_Count==ApproverLevel) {
 			ds.xClick("//label[normalize-space()='Sanctioned']");
 			Page = "Sanctioned";
@@ -1455,7 +1480,32 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 
 			// TODO Reject Verification Code
-			ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Applicant_Login();
+			String URL = Travel_Application_Data.get_Travel_Application_URL();
+			String Applicant_LoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
+			ds.getURL(URL);
+			ds.idSendkeys("txtusename", Applicant_LoginID);
+			ds.idSendkeys("txtpassword", "ultimatixh4m5#");
+			ds.idClick("btnlogin");
+
+			try {
+				ds.ImpWait(1);
+				ds.idClick("ctl00_lbtnEss");
+			} catch (Exception e) { 
+
+			}
+
+			// Closing the Change password pop up
+			try {
+				ds.ImpWait(1);
+				ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
+				ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
+			} catch (Exception e) {
+			}
+			ds.ImpWait(2);
+
+			ds.xClick("//a[@role='button']");
+			ds.xClick("//span[normalize-space()='Travel Claim Details']");
+			ds.xClick("//span[normalize-space()='Travel Reimbursement']");
 			ds.xClick("//label[normalize-space()='Rejected']");
 
 			BaseXpath = "(//table[@id='tblrp'])[1]/tbody//tr";
@@ -1533,7 +1583,32 @@ public class ESS_Travel_Settlement_Application_Approval {
 			ds.ESSLogOut();
 
 			// TODO Hold Verification Code
-			ESS_Travel_Settlement_Application_Creation.ESS_Travel_Settlement_Applicant_Login();
+			String URL = Travel_Application_Data.get_Travel_Application_URL();
+			String Applicant_LoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
+			ds.getURL(URL);
+			ds.idSendkeys("txtusename", Applicant_LoginID);
+			ds.idSendkeys("txtpassword", "ultimatixh4m5#");
+			ds.idClick("btnlogin");
+
+			try {
+				ds.ImpWait(1);
+				ds.idClick("ctl00_lbtnEss");
+			} catch (Exception e) { 
+
+			}
+
+			// Closing the Change password pop up
+			try {
+				ds.ImpWait(1);
+				ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
+				ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
+			} catch (Exception e) {
+			}
+			ds.ImpWait(2);
+
+			ds.xClick("//a[@role='button']");
+			ds.xClick("//span[normalize-space()='Travel Claim Details']");
+			ds.xClick("//span[normalize-space()='Travel Reimbursement']");
 			ds.xClick("//label[normalize-space()='Hold']");
 
 			BaseXpath = "(//table[@id='tblrp'])[1]/tbody//tr";

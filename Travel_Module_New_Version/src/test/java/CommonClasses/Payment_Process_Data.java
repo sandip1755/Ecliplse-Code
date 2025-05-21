@@ -5,7 +5,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 public class Payment_Process_Data {
 
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
-	static Sheet Payment_Processes = ex.TravelSettlementGetSheet("Payment_Processes");
+	static Sheet Payment_Processes = ex.TravelApplicationGetSheet("Payment_Processes");
 	
 	
 	
@@ -26,6 +26,19 @@ public class Payment_Process_Data {
 		Advance_Payment_Approval_Amount =(int) Payment_Processes.getRow(3).getCell(1).getNumericCellValue();
 		return Advance_Payment_Approval_Amount;
 	}
+	
+	public static String get_Advance_Payment_Approval_Status_Selection() throws Exception {
+		String Travel_Amount_Payment_Approval_Status_Selection = null;
+		Travel_Amount_Payment_Approval_Status_Selection = Payment_Processes.getRow(4).getCell(1).getStringCellValue();
+		return Travel_Amount_Payment_Approval_Status_Selection;
+	}
+	
+	public static String get_Advance_Payment_Approval_Cheque_No() throws Exception {
+		String Travel_Amount_Payment_Approval_Cheque_No = null;
+		Travel_Amount_Payment_Approval_Cheque_No = Payment_Processes.getRow(5).getCell(1).getStringCellValue();
+		return Travel_Amount_Payment_Approval_Cheque_No;
+	}
+
 	
 	
 	

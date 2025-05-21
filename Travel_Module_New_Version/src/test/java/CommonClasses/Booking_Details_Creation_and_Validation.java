@@ -185,7 +185,7 @@ public class Booking_Details_Creation_and_Validation {
 							BookingDetailsValidation = false;
 							Issues = Issues + "\n " + ("Not added the booking details in " + i
 									+ " travel record for " + Actual_Mode
-									+ " Travel Mode Details, but still showing the booking details In Settlement Application side ");
+									+ " Travel Mode Details, but still showing the booking details In the Application ");
 							pic =true;
 						} 
 					}
@@ -201,11 +201,16 @@ public class Booking_Details_Creation_and_Validation {
 							ds.makeRed("x", Xpath_Of_The_Record);
 							Issues = Issues + "\n " + ("added the booking details in " + i + " travel record for "
 									+ Actual_Mode
-									+ " Travel Mode Details, but Not showing the booking details in the Settlement Application side ");
+									+ " Travel Mode Details, but Not showing the booking details in the Application ");
 							pic =true;
 						}
 					}
 
+					if(pic ==true) {
+						ds.TakeScreenshotOnImage("In " + i + " Travel records the booking details Visiblity is Wrong for the "+ Actual_Mode +" ", Issues, FolderName);
+						pic = false;
+						Issues ="";
+					}
 
 
 
@@ -1684,6 +1689,37 @@ public class Booking_Details_Creation_and_Validation {
 	}
 
 
+	public static void Travel_Help_Desk_Records_Adding() {
+		ds.ImpWait(5);
+		String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']//tr[@align='center']";
+		int RecordNo =ds.xTotalRecords(BaseXpath);
+		
+		int TotalHeaders = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_Grv_Other']//th");
+		
+
+		int SrNo_Column_No =0,Mode_Column_No =0,Description_Column_No =0,HelpDesk_Amount_Column_No =0,Self_Book_Column_No =0,Upload_File_Column_No =0,
+				Status_Column_No =0,Booked_by_Column_No =0,Booking_Date_Column_No =0,Vendor_Name_Column_No =0,Add_Column_No =0;
+
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	}
+	
 
 }
 

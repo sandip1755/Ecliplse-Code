@@ -1,6 +1,7 @@
 package Payment_Process;
 
 import java.util.Date;
+import java.util.Set;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -32,7 +33,7 @@ public class Admin_Travel_Payment_Process {
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 	}
 
-	//@Test(dependsOnMethods = "Admin_Side_Travel_Payment_Approver_Login",priority = 1)
+	@Test(dependsOnMethods = "Admin_Side_Travel_Payment_Approver_Login",priority = 1)
 	public static void Admin_getting_Settlement_Approval_Code() throws Exception {
 		ds.ImpWait(5);
 		ds.xClick("//span[normalize-space()='Loan/Claim']");
@@ -368,8 +369,8 @@ public class Admin_Travel_Payment_Process {
 
 	}
 
-
 	@Test(priority = 3,dependsOnMethods = "Admin_Travel_Document_Status_Update")
+	//@Test(priority = 3,dependsOnMethods = "Admin_Side_Travel_Payment_Approver_Login")
 	public static void Admin_Side_Travel_Payment_Process_Approval() throws Exception {
 		String Applicant = Travel_User_Details.get_Applicant_User_ID();
 
@@ -638,35 +639,283 @@ public class Admin_Travel_Payment_Process {
 						ds.TakeScreenshotOnImage("Data showing wrong in the Payment Process ",Issues,Folder);
 					}
 
-					//					ds.idClick("ctl00_ContentPlaceHolder2_btnFinish");
-					//					String message = ds.getPopUpMessage();
-					//					if(message.contains("Success")) {
-					//					ds.ClickOkButton();
-					//				}
+					ds.idClick("ctl00_ContentPlaceHolder2_btnFinish");
+					String message = ds.getPopUpMessage();
+					if(message.contains("Success")) {
+						ds.ClickOkButton();
+					}
 				}
 			}
 		}
 	}
 
 	@Test(priority =1,dependsOnMethods = "Admin_Side_Travel_Payment_Process_Approval" )
+	//@Test(priority =2,dependsOnMethods = "Admin_Side_Travel_Payment_Approver_Login" )
 	public static void Admin_Side_Approved_Travel_Payment_Validation() throws Exception {
 
 
 		ds.ImpWait(4);
+		ds.xClick("//span[normalize-space()='Salary Details']");
+		ds.xClick("//span[normalize-space()='Other Payment Process']");
+		ds.xClick("//span[normalize-space()='Payment Process']");
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlSearchProcess", "Travel Amount");
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlstatus", "All");
 		ds.idClick("ctl00_ContentPlaceHolder2_btn_go");
 
 		Thread.sleep(5000);
+		
+		boolean pic =false;
+		String Issues = "";
 
-		int totalExistingPaymentProcessRecords ; //table[@id='tblrp']/tbody//tr
+		
+		
+		int Emp_Code_Column_No = 0, Employee_Name_Column_No = 0, Branch_Name_Column_No = 0, For_Date_Column_No = 0,
+			    Payment_Mode_Column_No = 0, Payment_Date_Column_No = 0, Claim_Name_Column_No = 0,
+			    Cheque_No_UTI_No_Column_No = 0, Net_Amount_Column_No = 0, Status_Column_No = 0, Process_Column_No = 0,Voucher_Column_No;
+
+			boolean Employee_Name_Visible = false, Branch_Name_Visible = false, For_Date_Visible = false,
+			    Payment_Mode_Visible = false, Payment_Date_Visible = false, Claim_Name_Visible = false,
+			    Cheque_No_UTI_No_Visible = false, Net_Amount_Visible = false, Status_Visible = false, Process_Visible = false;
+
+			int totalHeaders = ds.xTotalRecords("//table[@id='tblrp']//tr[1]/td");
+			Voucher_Column_No = totalHeaders;
+			for (int i = 1; i <= totalHeaders; i++) {
+			    String Header = ds.XpGetText("//table[@id='tblrp']//tr[1]/td[" + i + "]").trim();
+
+			    if (Header.contains("Employee Code")) Emp_Code_Column_No = i;
+			    else if (Header.contains("Employee Name")) { Employee_Name_Column_No = i; Employee_Name_Visible = true; }
+			    else if (Header.contains("Branch Name")) { Branch_Name_Column_No = i; Branch_Name_Visible = true; }
+			    else if (Header.contains("For Date")) { For_Date_Column_No = i; For_Date_Visible = true; }
+			    else if (Header.contains("Payment Mode")) { Payment_Mode_Column_No = i; Payment_Mode_Visible = true; }
+			    else if (Header.contains("Payment Date")) { Payment_Date_Column_No = i; Payment_Date_Visible = true; }
+			    else if (Header.contains("Claim Name")) { Claim_Name_Column_No = i; Claim_Name_Visible = true; }
+			    else if (Header.contains("Cheque No") || Header.contains("UTI No")) { Cheque_No_UTI_No_Column_No = i; Cheque_No_UTI_No_Visible = true; }
+			    else if (Header.contains("Net Amount")) { Net_Amount_Column_No = i; Net_Amount_Visible = true; }
+			    else if (Header.contains("Status")) { Status_Column_No = i; Status_Visible = true; }
+			    else if (Header.contains("Process")) { Process_Column_No = i; Process_Visible = true; }
+			}
+
+		
+		
+			String Expected_Emp_Code = Travel_User_Details.get_Applicant_User_ID();
+			String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
+			String Expected_Branch_Name = Travel_User_Details.get_Applicant_Branch_Name_();
+			String Expected_For_Date = ds.DateToString(Travel_Application_Data.get_Today_Date());
+			String Expected_Payment_Mode = "Bank Transfer";
+			String Expected_Payment_Date =ds.DateToString(Travel_Application_Data.get_Today_Date());
+			String Expected_Claim_Name = "";
+			String Expected_Cheque_No_UTI_No = Payment_Process_Data.get_Travel_Amount_Payment_Approval_Cheque_No();
+			double Expected_Net_Amount = Travel_Settlement_Application_Data.get_Travel_approverd_SelfPay_Yes_Amount()-Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
+			
+			String Expected_Status = Payment_Process_Data.get_Travel_Amount_Payment_Approval_Status_Selection();
+			String Expected_Process = "Travel Amount";
+
+		
+			String BaseXpath = "//table[@id='tblrp']//tr";
+			int totalRecords = ds.xTotalRecords(BaseXpath)-2;
+
+			for (int i = 1; i <= totalRecords; i++) {
+			    String Emp_Code = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Emp_Code_Column_No + "]");
+			    if (Emp_Code.equalsIgnoreCase(Expected_Emp_Code)) {
+
+			        if (Employee_Name_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Employee_Name_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Employee_Name)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Employee_Name_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Employee_Name_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Employee Name mismatch. Expected: " + Expected_Employee_Name + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Branch_Name_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Branch_Name_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Branch_Name)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Branch_Name_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Branch_Name_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Branch Name mismatch. Expected: " + Expected_Branch_Name + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (For_Date_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + For_Date_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_For_Date)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + For_Date_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + For_Date_Column_No + "]");
+			                pic = true;
+			                Issues += "\n For date mismatch. Expected: " + Expected_For_Date + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Payment_Mode_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Payment_Mode_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Payment_Mode)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Payment_Mode_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Payment_Mode_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Payment Mode mismatch. Expected: " + Expected_Payment_Mode + ", Actual: " + actual;
+			            }
+			        }
+			        
+			        if (Claim_Name_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Claim_Name_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Claim_Name)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Claim_Name_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Claim_Name_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Claim Name mismatch. Expected: " + Expected_Claim_Name + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Payment_Date_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Payment_Date_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Payment_Date)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Payment_Date_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Payment_Date_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Payment_Date mismatch. Expected: " + Expected_Payment_Date + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Cheque_No_UTI_No_Visible) {
+			             
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Cheque_No_UTI_No_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Cheque_No_UTI_No)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Cheque_No_UTI_No_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Cheque_No_UTI_No_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Cheque_No_UTI_No  mismatch. Expected: " + Expected_Cheque_No_UTI_No + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Net_Amount_Visible) {
+			            double actual = Double.parseDouble(ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Net_Amount_Column_No + "]"));
+			            if (actual == Expected_Net_Amount) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Net_Amount_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Net_Amount_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Net Amount mismatch. Expected: " + Expected_Net_Amount + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Status_Visible) {
+			            
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Status_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Status)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Status_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Status_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Status  mismatch. Expected: " + Expected_Status + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (Process_Visible) {
+			            String actual = ds.XpGetText(BaseXpath +"[" +(i+1) + "]/td[" + Process_Column_No + "]");
+			            if (actual.equalsIgnoreCase(Expected_Process)) {
+			                ds.makeGreen("x", BaseXpath +"[" +(i+1) + "]/td[" + Process_Column_No + "]");
+			            } else {
+			                ds.makeRed("x", BaseXpath +"[" +(i+1) + "]/td[" + Process_Column_No + "]");
+			                pic = true;
+			                Issues += "\n Process mismatch. Expected: " + Expected_Process + ", Actual: " + actual;
+			            }
+			        }
+
+			        if (pic) {
+			            ds.TakeScreenshotOnImage("Data mismatch in the Payment Process", Issues, Folder);
+			            pic =false;
+			            Issues ="";
+			        }
+			        
+			        String ParentWindow = ds.CurrentWindowID();
+			        
+			        // Validating Voucher
+			        ds.xClick(BaseXpath +"[" +(i+1) + "]/td[" + Voucher_Column_No + "]/a");			        
+			       Set<String> allWindows = ds.allWindowsID();
+			       
+			       //Switching To New Window
+			       for (String NewWindow : allWindows) {
+			    	   if(!NewWindow.equals(ParentWindow)) {
+			    		   ds.SwitchToWindow(NewWindow);
+			    		   break;
+			    	   }			    	   
+			       }
+			       
+			       String ApplicantNameXpath = ("//span[normalize-space()='Employee Name :']/parent::td[1]");
+			       String ProcessNameXpath = ("//span[normalize-space()='Process Name :']/parent::td[1]");
+			       String TravelAmountXpath = ("//td[normalize-space()='Travel Amount']/following-sibling::td[1]");
+			       String EarningAmountXpath = ("//td[normalize-space()='Earning Amount']/following-sibling::td[1]");
+			        
+			       
+			       String ApplicantName = ds.XpGetText(ApplicantNameXpath);
+			       String ProcessName = ds.XpGetText(ProcessNameXpath);
+			       double TravelAmount = Double.valueOf(ds.XpGetText(TravelAmountXpath));
+			       double EarningAmount = Double.valueOf(ds.XpGetText(EarningAmountXpath));
+			        
+			       
+			       if(ApplicantName.contains(Expected_Employee_Name)) {
+			    	   ds.makeGreen("x",ApplicantNameXpath );
+		            } else {
+		                ds.makeRed("x", ApplicantNameXpath);
+		                pic = true;
+		                Issues += "\n ApplicantName mismatch In Voucher page, Expected: " + Expected_Employee_Name + ", Actual: " + ApplicantName;		            
+			       }
+			       
+			       if(ProcessName.contains("Travel Amount")) {
+			    	   ds.makeGreen("x", ProcessNameXpath);
+		            } else {
+		                ds.makeRed("x", ProcessNameXpath);
+		                pic = true;
+		                Issues += "\n ProcessName mismatch In Voucher page, Expected: Travel Amount"  + ", Actual: " + ProcessName;		            
+			       }
+			       
+			       if((int)TravelAmount==((int)Expected_Net_Amount)) {
+			    	   ds.makeGreen("x", TravelAmountXpath);
+		            } else {
+		                ds.makeRed("x", TravelAmountXpath);
+		                pic = true;
+		                Issues += "\n TravelAmount mismatch In Voucher page, Expected: " + (int)Expected_Net_Amount + ", Actual: " + (int)TravelAmount;		            
+			       }
+			       
+			       if((int)EarningAmount==((int)Expected_Net_Amount)) {
+			    	   ds.makeGreen("x", EarningAmountXpath);
+		            } else {
+		                ds.makeRed("x", EarningAmountXpath);
+		                pic = true;
+		                Issues += "\n EarningAmount mismatch In Voucher page, Expected: " + (int)Expected_Net_Amount + ", Actual: " + (int)EarningAmount;		            
+			       }
+			        
+			       if (pic) {
+			            ds.TakeScreenshotOnImage("Data mismatch in the Payment Voucher window ", Issues, Folder);
+			            pic =false;
+			            Issues ="";
+			        }
+			       
+			       ds.SwitchToWindow(ParentWindow);
+			       
+			       ds.xClick( BaseXpath +"[" +(i+1) + "]/td[1]//input");			       
+			       ds.idClick("ctl00_ContentPlaceHolder2_btnEmailSS");
+			       
+			       String Message = ds.getPopUpMessage();
+			       if(Message.contains("Error")) {
+			    	   ds.TakeScreenshotOnImage("Unable to Send the Email to Employee after Payment Approval ", "",Folder);			    	  
+			       }
+			       ds.ClickOkButton();
+
+			        break; // Stop after the matching record
+			    }
+			}
+		
 	}
-
-
-
-
-
-
 
 
 

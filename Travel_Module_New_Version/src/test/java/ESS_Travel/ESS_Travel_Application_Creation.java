@@ -19,12 +19,9 @@ import CommonClasses.Travel_User_Details;
 
 public class ESS_Travel_Application_Creation {
 
-
 	private static String test_File =System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\Testing Upload Files\\Test Upload File.PNG");
-
 	static String FolderName="ESS_Travel_Application_Creation";
 	static DriverSetup ds = new DriverSetup();
-
 	public static List<String> totalExistingTravelRecordsID= new ArrayList<>();
 
 	@Test(priority = 1)
@@ -36,7 +33,6 @@ public class ESS_Travel_Application_Creation {
 			//Applicant_Data_Gathering.travelModeMasterDataCollection();
 			//Applicant_Data_Gathering.travelModesDesignationWise();
 			Applicant_Data_Gathering.Travel_Applicant_User_Details_Gathering();
-
 			Applicant_Data_Gathering.User_Applicable_Travel_Modes();
 			ds.AdminLogOut();				
 		} 

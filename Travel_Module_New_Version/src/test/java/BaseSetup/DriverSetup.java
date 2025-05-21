@@ -20,6 +20,7 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 import javax.imageio.ImageIO;
 
@@ -48,10 +49,10 @@ public class DriverSetup {
 
 	//private static String fileLocation=System.getProperty("user.dir")+("\\Travel_Files\\Travel_Issues_Pictures\\");
 	private static String fileLocation=ScreecnShotFollder()+("\\");
-	public static WebDriver driver=Driver();
+	public static WebDriver driver=ChromeDriver();
 
 	@BeforeClass
-	public static WebDriver Driver() {
+	public static WebDriver ChromeDriver() {
 
 		ChromeOptions options = new ChromeOptions();
 		//options.addArguments("--remote-allow-origins=*","--incognito");
@@ -660,6 +661,12 @@ public class DriverSetup {
 	public void idWaitVisible(int time, String id) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+	}
+	
+	public void idWaitInVisible(int time, String id) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id(id)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 	}
 
@@ -1515,7 +1522,24 @@ public class DriverSetup {
 		return output;
 	}
 
-
+	public String CurrentWindowID() {
+		String currentWindowId = driver.getWindowHandle();
+		return currentWindowId;
+		
+	}
+	
+	public Set<String> allWindowsID() {
+		Set<String> allWindowHandles = driver.getWindowHandles();
+		return allWindowHandles;
+		
+	}
+	
+	public void SwitchToWindow(String WindowID) {
+		driver.switchTo().window(WindowID);
+		driver.manage().window().maximize();
+	}
+	
+	
 
 
 

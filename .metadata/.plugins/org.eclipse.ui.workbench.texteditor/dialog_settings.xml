@@ -11,37 +11,37 @@
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
 			<item value="_"/>
+			<item value=" 3 +"/>
+			<item value="Travel_Help_Desk_Add_New_Recs"/>
+			<item value="1"/>
+			<item value=" "/>
+			<item value="BaseXpathSlip  + &quot;"/>
+			<item value="BaseXpath +&quot;"/>
+			<item value="Travel_Approval_Code"/>
+			<item value="Travel Advance Amount"/>
+			<item value="Payment_Date"/>
+			<item value="BaseXpath +&quot;[&quot; +(i+1)"/>
+			<item value="else if"/>
 			<item value="Process"/>
 			<item value="Expected_Process"/>
 			<item value="Net_Salary"/>
-			<item value="Account_No"/>
-			<item value="Bank_Name"/>
-			<item value=";"/>
-			<item value="_Visible = false"/>
-			<item value="Column_Visible = false"/>
-			<item value="if("/>
-			<item value=" == true ){}"/>
-			<item value=" = &quot;&quot;;"/>
-			<item value="Visible = false"/>
-			<item value="ex.TravelSettlementFileWrite(); }"/>
-			<item value="ex.TravelSettlementFileWrite(); "/>
 		</list>
 		<list key="findhistory">
-			<item value="&#x09;&#x09;"/>
+			<item value="&#x09;"/>
 			<item value=" "/>
-			<item value="Employee_Name"/>
-			<item value="Expected_"/>
-			<item value="ctl00_ContentPlaceHolder2_btnSalary"/>
-			<item value="_Column_No = 0,"/>
-			<item value="_No = 0"/>
-			<item value="Column_No = 0"/>
-			<item value=","/>
-			<item value="= false"/>
-			<item value="_Column_No = 0"/>
-			<item value="Travel records the booking details was showing Wrong"/>
-			<item value="put_Settlement_TRC_Voucher_No"/>
-			<item value="trc"/>
-			<item value="Appointment"/>
+			<item value="15 +"/>
+			<item value="Travel_Application_Details"/>
+			<item value="else if(totalRecords=="/>
+			<item value="2"/>
+			<item value="  "/>
+			<item value="&quot;//table[@id=&apos;tbl_SalStruct&apos;]/tbody/tr"/>
+			<item value="&quot;//table[@id=&apos;tbl_SalStruct&apos;]/tbody/tr&quot;"/>
+			<item value="&quot;//table[@id=&apos;tblrp&apos;]/tbody/tr"/>
+			<item value="ClaimExcelFIleHandler ex= new ClaimExcelFIleHandler();"/>
+			<item value="DriverSetup ds= new DriverSetup();"/>
+			<item value="DriverSetup ds = new DriverSetup();"/>
+			<item value="Settlement_Approval_Code"/>
+			<item value="Travel Advance Amount"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

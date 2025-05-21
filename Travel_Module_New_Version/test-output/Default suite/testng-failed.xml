@@ -3,14 +3,19 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Payment_Process.Admin_Travel_Payment_Process">
+      <class name="Admin_Side.Admin_Travel_Advance_Approval">
         <methods>
-          <include name="Admin_Travel_Document_Status_Update"/>
-          <include name="Admin_Side_Approved_Travel_Payment_Validation"/>
-          <include name="Admin_Side_Travel_Payment_Process_Approval"/>
-          <include name="Admin_Side_Travel_Payment_Approver_Login"/>
+          <include name="Admin_Travel_Advance_Navigate"/>
+          <include name="Admin_Travel_Advance_Applicant_Profile_Validation"/>
+          <include name="Admin_Travel_Advance_Details_Validation"/>
+          <include name="Admin_Travel_Advance_Details_Validation_And_Approval"/>
+          <include name="Admin_Travel_Advance_Application_Id_Finding"/>
+          <include name="Admin_Travel_Advance_Booking_Details_Validation"/>
+          <include name="Advance_Amount_Alocation"/>
+          <include name="Admin_Travel_Advance_Logout"/>
+          <include name="Travel_Advance_User_Login"/>
         </methods>
-      </class> <!-- Payment_Process.Admin_Travel_Payment_Process -->
+      </class> <!-- Admin_Side.Admin_Travel_Advance_Approval -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

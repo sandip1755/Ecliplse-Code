@@ -9,102 +9,31 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="7">Default suite</th></tr>
-<tr><td><a href="#t0">Default test</a></td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">47,338</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Default test</a></td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">97,501</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">Payment_Process.Admin_Travel_Payment_Process</td><td><a href="#m0">Admin_Side_Approved_Travel_Payment_Validation</a></td><td rowspan="1">1747743972228</td><td rowspan="1">4046</td></tr><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="3">Payment_Process.Admin_Travel_Payment_Process</td><td><a href="#m1">Admin_Side_Travel_Payment_Approver_Login</a></td><td rowspan="1">1747743929092</td><td rowspan="1">13998</td></tr><tr class="passedeven"><td><a href="#m2">Admin_Side_Travel_Payment_Process_Approval</a></td><td rowspan="1">1747743958137</td><td rowspan="1">14087</td></tr><tr class="passedeven"><td><a href="#m3">Admin_Travel_Document_Status_Update</a></td><td rowspan="1">1747743943098</td><td rowspan="1">15037</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="9">Admin_Side.Admin_Travel_Advance_Approval</td><td><a href="#m0">Admin_Travel_Advance_Applicant_Profile_Validation</a></td><td rowspan="1">1747833034390</td><td rowspan="1">1402</td></tr><tr class="passedeven"><td><a href="#m1">Admin_Travel_Advance_Application_Id_Finding</a></td><td rowspan="1">1747833031249</td><td rowspan="1">3135</td></tr><tr class="passedeven"><td><a href="#m2">Admin_Travel_Advance_Booking_Details_Validation</a></td><td rowspan="1">1747833037695</td><td rowspan="1">21901</td></tr><tr class="passedeven"><td><a href="#m3">Admin_Travel_Advance_Details_Validation</a></td><td rowspan="1">1747833035794</td><td rowspan="1">1899</td></tr><tr class="passedeven"><td><a href="#m4">Admin_Travel_Advance_Details_Validation_And_Approval</a></td><td rowspan="1">1747833059598</td><td rowspan="1">5687</td></tr><tr class="passedeven"><td><a href="#m5">Admin_Travel_Advance_Logout</a></td><td rowspan="1">1747833065287</td><td rowspan="1">108</td></tr><tr class="passedeven"><td><a href="#m6">Admin_Travel_Advance_Navigate</a></td><td rowspan="1">1747833027307</td><td rowspan="1">3940</td></tr><tr class="passedeven"><td><a href="#m7">Advance_Amount_Alocation</a></td><td rowspan="1">1747833065400</td><td rowspan="1">41824</td></tr><tr class="passedeven"><td><a href="#m8">Travel_Advance_User_Login</a></td><td rowspan="1">1747833009889</td><td rowspan="1">17408</td></tr></tbody>
 </table>
-<h2>Default test</h2><h3 id="m0">Payment_Process.Admin_Travel_Payment_Process#Admin_Side_Approved_Travel_Payment_Validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;css selector&quot;,&quot;selector&quot;:&quot;#ctl00_ContentPlaceHolder2_ddlSearchProcess&quot;}
-  (Session info: chrome=136.0.7103.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: &apos;4.17.0&apos;, revision: &apos;e52b1be057*&apos;
-System info: os.name: &apos;Windows 10&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.1&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [cd73f025391846bab521c54e7a094635, findElement {using=id, value=ctl00_ContentPlaceHolder2_ddlSearchProcess}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.114, chrome: {chromedriverVersion: 136.0.7103.94 (fa0be0b33deb..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60258}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60258/devtoo..., se:cdpVersion: 136.0.7103.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: cd73f025391846bab521c54e7a094635
-	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
-	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
-	at BaseSetup.DriverSetup.idDropDownSelect(DriverSetup.java:1085)
-	at Payment_Process.Admin_Travel_Payment_Process.Admin_Side_Approved_Travel_Payment_Validation(Admin_Travel_Payment_Process.java:656)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+<h2>Default test</h2><h3 id="m0">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Applicant_Profile_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Application_Id_Finding</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">Admin_Travel_Advance_Application_Id_Finding failed due to: Advance Details showing wrong in records table  Because 
+ In 2 Travel Record Data showing Wrong,, Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6</div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Admin_Travel_Advance_Application_Id_Finding: Advance Details showing wrong in records table  due to 
+ In 2 Travel Record Data showing Wrong,, Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
+	at Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Application_Id_Finding(Admin_Travel_Advance_Approval.java:204)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">Payment_Process.Admin_Travel_Payment_Process#Admin_Side_Travel_Payment_Approver_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m2">Payment_Process.Admin_Travel_Payment_Process#Admin_Side_Travel_Payment_Process_Approval</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">Admin_Side_Travel_Payment_Process_Approval failed due to: Payment data showing wrong in the travel Information in payment process  Because 
- Amount showing Wrong, Expected :10690.900000000001 , Actual: 16684.0
-  Approved Self Paid Amount id:25740.9 , Advance Amount is 15050.0
-  25740.9-15050.0= 10690.900000000001<br/>Admin_Side_Travel_Payment_Process_Approval failed due to: Data showing wrong in the Payment Process  Because 
- Net_Salary showing wrong, Expected_Net_Salary :10690.900000000001 Actual Net_Salary :16684.0
-  Approved Self Paid Amount id:25740.9 , Advance Amount is 15050.0
-  25740.9-15050.0= 10690.900000000001</div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Admin_Side_Travel_Payment_Process_Approval: Data showing wrong in the Payment Process  due to 
- Net_Salary showing wrong, Expected_Net_Salary :10690.900000000001 Actual Net_Salary :16684.0
-  Approved Self Paid Amount id:25740.9 , Advance Amount is 15050.0
-  25740.9-15050.0= 10690.900000000001
-	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:937)
-	at Payment_Process.Admin_Travel_Payment_Process.Admin_Side_Travel_Payment_Process_Approval(Admin_Travel_Payment_Process.java:638)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Booking_Details_Validation</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">Admin_Travel_Advance_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
+ Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application </div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Admin_Travel_Advance_Booking_Details_Validation: In 1 Travel records the booking details Visiblity is Wrong for the Other  due to 
+ Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
+	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:210)
+	at Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Booking_Details_Validation(Admin_Travel_Advance_Approval.java:609)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:770)
-	at org.testng.TestRunner.run(TestRunner.java:591)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-	at org.testng.TestNG.runSuites(TestNG.java:1032)
-	at org.testng.TestNG.run(TestNG.java:1000)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m3">Payment_Process.Admin_Travel_Payment_Process#Admin_Travel_Document_Status_Update</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Details_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Details_Validation_And_Approval</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Logout</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">Admin_Side.Admin_Travel_Advance_Approval#Admin_Travel_Advance_Navigate</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">Admin_Side.Admin_Travel_Advance_Approval#Advance_Amount_Alocation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m8">Admin_Side.Admin_Travel_Advance_Approval#Travel_Advance_User_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

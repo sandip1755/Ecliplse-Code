@@ -32,6 +32,12 @@ public class ESS_Travel_Settlement_Application_Creation {
 	public static void ESS_Travel_Settlement_Applicant_Login() throws Exception {
 		ds.ImpWait(4);
 
+		if(Travel_Application_Data.get_Masters_Data_Applicant_Data()==true) {
+			Applicant_Data_Gathering.Travel_Admin_Login();
+			Applicant_Data_Gathering.collectingExpenseTypeMasterData();			
+			ds.AdminLogOut();
+		} 
+		
 		Applicant_Data_Gathering.User_Applicable_Travel_Expences();
 
 

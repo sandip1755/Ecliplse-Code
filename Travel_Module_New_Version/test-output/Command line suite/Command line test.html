@@ -1,0 +1,233 @@
+<html>
+<head>
+<title>TestNG:  Command line test</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Command line test</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>3/0/0</td>
+</tr><tr>
+<td>Started on:</td><td>Wed May 21 18:41:05 IST 2025</td>
+</tr>
+<tr><td>Total time:</td><td>41 seconds (41648 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Approved_Travel_Advance_Payment_Validation()'><b>Admin_Side_Approved_Travel_Advance_Payment_Validation</b><br>Test class: Payment_Process.Admin_Advance_Payment_Process<br/>
+<a href="#Output-595308931" onClick='toggleBox("Output-595308931", this, "Show output", "Hide output");'>Show output</a>
+
+<a href="#Output-595308931" onClick="toggleAllBoxes();">Show all outputs</a>
+<div class='log' id="Output-595308931">
+Admin_Side_Approved_Travel_Advance_Payment_Validation failed due to: Data mismatch in the Payment Process Because 
+ For date mismatch. Expected: 21/05/2025, Actual: 31/05/2025<br/>
+Admin_Side_Approved_Travel_Advance_Payment_Validation failed due to: Unable to Send the Email to Employee after Payment Approval  Because <br/>
+</div>
+</td>
+<td><div><pre>java.lang.Throwable: Admin_Side_Approved_Travel_Advance_Payment_Validation: Unable to Send the Email to Employee after Payment Approval  due to 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
+	at Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Approved_Travel_Advance_Payment_Validation(Admin_Advance_Payment_Process.java:575)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at Admin_Side.Admin_Travel_Advance_Approval.Advance_Amount_Alocation(Admin_Travel_Advance_Approval.java:742)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 47 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace595308931", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace595308931'><pre>java.lang.Throwable: Admin_Side_Approved_Travel_Advance_Payment_Validation: Unable to Send the Email to Employee after Payment Approval  due to 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
+	at Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Approved_Travel_Advance_Payment_Validation(Admin_Advance_Payment_Process.java:575)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at Admin_Side.Admin_Travel_Advance_Approval.Advance_Amount_Alocation(Admin_Travel_Advance_Approval.java:742)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>12</td>
+<td>Payment_Process.Admin_Advance_Payment_Process@1c1b9f36</td></tr>
+<tr>
+<td title='Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Travel_Advance_Payment_Approver_Login()'><b>Admin_Side_Travel_Advance_Payment_Approver_Login</b><br>Test class: Payment_Process.Admin_Advance_Payment_Process</td>
+<td></td>
+<td>14</td>
+<td>Payment_Process.Admin_Advance_Payment_Process@1c1b9f36</td></tr>
+<tr>
+<td title='Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Travel_Advance_Payment_Process_Approval()'><b>Admin_Side_Travel_Advance_Payment_Process_Approval</b><br>Test class: Payment_Process.Admin_Advance_Payment_Process<br/>
+<a href="#Output-1310868976" onClick='toggleBox("Output-1310868976", this, "Show output", "Hide output");'>Show output</a>
+
+<a href="#Output-1310868976" onClick="toggleAllBoxes();">Show all outputs</a>
+<div class='log' id="Output-1310868976">
+Admin_Side_Travel_Advance_Payment_Process_Approval failed due to: Payment data showing wrong in the travel Information in payment process  Because 
+ Document_Status showing Wrong, Expected :Pending , Actual: <br/>
+</div>
+</td>
+<td><div><pre>java.lang.Throwable: Admin_Side_Travel_Advance_Payment_Process_Approval: Payment data showing wrong in the travel Information in payment process  due to 
+ Document_Status showing Wrong, Expected :Pending , Actual: 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
+	at Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Travel_Advance_Payment_Process_Approval(Admin_Advance_Payment_Process.java:163)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at Admin_Side.Admin_Travel_Advance_Approval.Advance_Amount_Alocation(Admin_Travel_Advance_Approval.java:742)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 47 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1310868976", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1310868976'><pre>java.lang.Throwable: Admin_Side_Travel_Advance_Payment_Process_Approval: Payment data showing wrong in the travel Information in payment process  due to 
+ Document_Status showing Wrong, Expected :Pending , Actual: 
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
+	at Payment_Process.Admin_Advance_Payment_Process.Admin_Side_Travel_Advance_Payment_Process_Approval(Admin_Advance_Payment_Process.java:163)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at Admin_Side.Admin_Travel_Advance_Approval.Advance_Amount_Alocation(Admin_Travel_Advance_Approval.java:742)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>14</td>
+<td>Payment_Process.Admin_Advance_Payment_Process@1c1b9f36</td></tr>
+</table><p>
+</body>
+</html>

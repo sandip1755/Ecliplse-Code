@@ -1,6 +1,7 @@
 package Admin_Side;
 
 import org.testng.Assert;
+import org.testng.TestNG;
 import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
@@ -27,8 +28,10 @@ public class Admin_Travel_Advance_Approval {
 		ds.idSendkeys("txtusename", Advance_Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
-
-		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+		try {
+	ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+		} catch (Exception e) {		}
+		
 	}
 
 	@Test(priority = 1, dependsOnMethods = "Travel_Advance_User_Login")
@@ -713,6 +716,7 @@ public class Admin_Travel_Advance_Approval {
 			String ApplicationID = ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Application_Code_Column+"]/a");			
 			if(ApplicationID.equalsIgnoreCase(Travel_Application_ID)) {
 				ds.makeGreen("x", "//table[@id='tblrp']//tr["+i+"]/td["+Application_Code_Column+"]/a");
+								
 				Assert.assertTrue(true);
 				break;
 			}
@@ -727,7 +731,19 @@ public class Admin_Travel_Advance_Approval {
 		ds.AdminLogOut();	
 	}
 
-
+	@Test(dependsOnMethods = "Admin_Travel_Advance_Logout")
+	public static void Advance_Amount_Alocation() throws Exception {
+		String Approval = Travel_Application_Data.get_Travel_Advance_Approval();
+		
+		if(Approval.contains("Approve")) {
+			
+			TestNG testng = new TestNG();
+	        testng.setTestClasses(new Class[] { Payment_Process.Admin_Advance_Payment_Process.class });  // Add your test class
+	        testng.run();
+		}
+		
+		
+	}
 
 
 

@@ -792,7 +792,8 @@ public class ESS_Travel_Application_Approval {
 			switch(Approval) {
 
 			case ("Approved"):{
-				ds.xClick("//label[normalize-space()='Approved']");
+				ds.xClick("//label[normalize-space()='Approved']");				
+								
 				break;
 			}
 
@@ -812,7 +813,7 @@ public class ESS_Travel_Application_Approval {
 			}
 			}
 
-			Thread.sleep(3000);
+			ds.idWaitInVisible(45, "ctl00_ContentPlaceHolder3_pnlProgress");
 			String TravelApplicationID= Travel_Application_Data.get_Travel_Application_ID();
 
 			int totalTableRecords= ds.xTotalRecords("//table[@id='tblrp']/tbody//tr");
