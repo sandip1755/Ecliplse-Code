@@ -1341,7 +1341,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 			
 			if(ApproverLevel==totalApprovers) {
 				Travel_Settlement_Application_Data.put_Travel_Settlement_Final_Level_Approval_Status(Approval_Status);				
-			}
+			} 
 
 			for(int i=1;i<=BaseXpath.length();i++) {
 				String TravelSettlementID=ds.XpGetText(BaseXpath+"["+i+"]/td[2]/a");

@@ -14,24 +14,29 @@ public class Travel_Help_Desk_Add_Records {
 
 	////////////////////Booking Details 
 
-	final static int Travel_SNo_MapCell = 0;
-	final static int ModeCell = 1;
-	final static int Outer_DescriptionCell = 2;
-	final static int Booking_Details_AvailabilityCell = 3;
-	final static int FromPlace_HotelCityCell = 4;
-	final static int ToPlace_HotelNameCell = 5;
-	final static int BookingDate_DepartureDate_HotelCheckInDateCell = 6;
-	final static int HotelCheckOutDateCell = 7;
-	final static int PickUpAddress_BusName_TrainName_AirlineName_BillNoCell = 8;
-	final static int DropAddress_BusNo_TrainNo_DescriptionCell = 9;
-	final static int NoOfpersonCell = 10;
-	final static int BookingRemarksCell = 11;
-	final static int HotelEarlyCheckInCell = 12;
-	final static int HotelEarlyCheckInTimeCell = 13;
-	final static int HotelEarlyCheckOutCell = 14;
-	final static int HotelEarlyCheckOutTimeCell = 15;
-	final static int Travel_Help_desk_Approval_Amount_Cell = 16;
-	final static int Travel_Help_desk_Self_Book_Cell = 17;
+	private final static int Travel_SNo_MapCell = 0;
+	private final static int ModeCell = 1;
+	private final static int Outer_DescriptionCell = 2;
+	private final static int Booking_Details_AvailabilityCell = 3;
+	private final static int FromPlace_HotelCityCell = 4;
+	private final static int ToPlace_HotelNameCell = 5;
+	private final static int BookingDate_DepartureDate_HotelCheckInDateCell = 6;
+	private final static int HotelCheckOutDateCell = 7;
+	private final static int PickUpAddress_BusName_TrainName_AirlineName_BillNoCell = 8;
+	private final static int DropAddress_BusNo_TrainNo_DescriptionCell = 9;
+	private final static int NoOfpersonCell = 10;
+	private final static int BookingRemarksCell = 11;
+	private final static int HotelEarlyCheckInCell = 12;
+	private final static int HotelEarlyCheckInTimeCell = 13;
+	private final static int HotelEarlyCheckOutCell = 14;
+	private final static int HotelEarlyCheckOutTimeCell = 15;
+	private final static int Travel_Help_desk_Approval_Amount_Cell = 16;
+	private final static int Travel_Help_desk_Self_Book_Cell = 17;
+	private final static int Travel_Help_desk_Vendor_Name_Cell = 18;
+	private final static int Travel_Help_desk_No_Attachment_Cell = 19;
+	
+	
+	
 
 
 	public static int get_Total_Travel_Booking_Records() throws Exception {
@@ -154,8 +159,17 @@ public class Travel_Help_Desk_Add_Records {
 		return Travel_Help_desk_Self_Book;
 	}
 
+	public static String get_Travel_Help_desk_Vendor_Name(int row) throws Exception {
+		String Travel_Help_desk_Vendor_Name = null;
+		Travel_Help_desk_Vendor_Name = Travel_Help_Desk_Add_New_Recs.getRow(3 + row).getCell(Travel_Help_desk_Vendor_Name_Cell).getStringCellValue();
+		return Travel_Help_desk_Vendor_Name;
+	}
 
-
+	public static boolean get_Travel_Help_desk_No_Attachment(int row) throws Exception {
+		boolean No_Attachment = false;
+		No_Attachment = Travel_Help_Desk_Add_New_Recs.getRow( 3 + row).getCell(Travel_Help_desk_No_Attachment_Cell).getBooleanCellValue();
+		return No_Attachment;
+	}
 
 
 

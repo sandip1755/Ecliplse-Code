@@ -177,14 +177,19 @@ public class Travel_User_Details {
 	}
 
 	public static String get_Applicant_Aadhar_Card_No()throws Exception {				
-		String Sub_Vertical_Name = null;
-		Sub_Vertical_Name=  Application_User_Details.getRow(4).getCell(24).getStringCellValue();
+		String Sub_Vertical_Name = "";
+		try {
+			Sub_Vertical_Name=  Application_User_Details.getRow(4).getCell(24).getStringCellValue();
+		} catch (Exception e) {		}
+		
 		return Sub_Vertical_Name;
 	}
 	
 	public static String get_Applicant_Pan_Card_No()throws Exception {				
-		String Sub_Vertical_Name = null;
-		Sub_Vertical_Name=  Application_User_Details.getRow(4).getCell(25).getStringCellValue();
+		String Sub_Vertical_Name = "";
+		try {
+			Sub_Vertical_Name=  Application_User_Details.getRow(4).getCell(25).getStringCellValue();
+		} catch (Exception e) {		}		
 		return Sub_Vertical_Name;
 	}
 

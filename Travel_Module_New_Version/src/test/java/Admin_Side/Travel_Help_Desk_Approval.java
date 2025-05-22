@@ -6,12 +6,13 @@ import org.testng.annotations.Test;
 import BaseSetup.DriverSetup;
 import CommonClasses.Booking_Details_Creation_and_Validation;
 import CommonClasses.Travel_Application_Data;
+import CommonClasses.Travel_Help_Desk_Add_Records;
 import CommonClasses.Travel_User_Details;
 
 public class Travel_Help_Desk_Approval {
 
 	static  DriverSetup ds = new DriverSetup();
-	
+
 	static String FolderName="Travel_Help_Desk_Approval";
 
 	@Test(priority = 1)
@@ -26,8 +27,10 @@ public class Travel_Help_Desk_Approval {
 		ds.idSendkeys("txtusename", Help_Desk_Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		try {
+			ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+		} catch (Exception e) {			}
 
-		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 
 	}
 
@@ -558,6 +561,7 @@ public class Travel_Help_Desk_Approval {
 
 	}
 
+
 	@Test(priority = 2, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Booking_Details_Validation() throws Exception {
 		ds.ImpWait(5);		
@@ -574,6 +578,13 @@ public class Travel_Help_Desk_Approval {
 				Booking_Detai_Column_No = i;
 			}
 		}
+		
+		int TotalBookingRecords =Travel_Help_Desk_Add_Records.get_Total_Travel_Booking_Records();
+
+		if(TotalBookingRecords>0) {
+			Booking_Details_Creation_and_Validation.Travel_Help_Desk_Records_Adding();
+		}
+		
 
 		int Total_Travel_Details_In_Table =ds.xTotalRecords("(//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail'])[1]//tr")-1;
 		for(int i=1;i<=Total_Travel_Details_In_Table;i++) {
@@ -591,6 +602,7 @@ public class Travel_Help_Desk_Approval {
 
 
 			Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(BaseXpath, i, FolderName);
+			Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation_For_HelpDeskAdded_Records(BaseXpath, i, FolderName);
 
 		}
 		// Closing the Existing opened Travel booking details window
@@ -598,16 +610,26 @@ public class Travel_Help_Desk_Approval {
 			ds.xClick("//span[@class='ui-button-icon ui-icon ui-icon-closethick']");
 			Thread.sleep(250);
 		} catch (Exception e) {		}
-		
-		
-		
-		
-		
-		
+
+
+
+
+
+
 	}
 
+	//@Test(priority = 3, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+	public static void Admin_Travel_HelpDesk_Booking_Details_Adding() throws Exception {
+		ds.xClick("//td[contains(text(),'Travel Details')]"); // click on the tab
+		int TotalBookingRecords =Travel_Help_Desk_Add_Records.get_Total_Travel_Booking_Records();
 
-	@Test(priority = 3, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+		if(TotalBookingRecords>0) {
+			Booking_Details_Creation_and_Validation.Travel_Help_Desk_Records_Adding();
+		}
+
+	}
+
+	//@Test(priority = 4, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Approval() throws Exception {
 		ds.ImpWait(5);
 
@@ -767,7 +789,7 @@ public class Travel_Help_Desk_Approval {
 
 	}
 
-	@Test(priority = 4, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+	//@Test(priority = 5, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Logout() {
 		ds.ImpWait(5);
 

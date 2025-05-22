@@ -10,6 +10,13 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="0"/>
+			<item value=","/>
+			<item value="Travel_Help_Desk_Add_Records"/>
+			<item value="aaaabbbb"/>
+			<item value="TravelRecords+&quot;"/>
+			<item value="= Travel_Help_Desk_Add_Records.get_"/>
+			<item value="Visible = false"/>
 			<item value="_"/>
 			<item value=" 3 +"/>
 			<item value="Travel_Help_Desk_Add_New_Recs"/>
@@ -18,30 +25,23 @@
 			<item value="BaseXpathSlip  + &quot;"/>
 			<item value="BaseXpath +&quot;"/>
 			<item value="Travel_Approval_Code"/>
-			<item value="Travel Advance Amount"/>
-			<item value="Payment_Date"/>
-			<item value="BaseXpath +&quot;[&quot; +(i+1)"/>
-			<item value="else if"/>
-			<item value="Process"/>
-			<item value="Expected_Process"/>
-			<item value="Net_Salary"/>
 		</list>
 		<list key="findhistory">
 			<item value="&#x09;"/>
+			<item value="1"/>
+			<item value="boolean "/>
+			<item value="int "/>
+			<item value=";"/>
+			<item value="aaaabbbb"/>
+			<item value="Travel_Application_Data"/>
+			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder3_grv_TravelDetail&apos;]//tr[@class=&apos;middle_table&apos;]"/>
+			<item value="_Column_No =0"/>
+			<item value="No =0"/>
 			<item value=" "/>
 			<item value="15 +"/>
 			<item value="Travel_Application_Details"/>
 			<item value="else if(totalRecords=="/>
 			<item value="2"/>
-			<item value="  "/>
-			<item value="&quot;//table[@id=&apos;tbl_SalStruct&apos;]/tbody/tr"/>
-			<item value="&quot;//table[@id=&apos;tbl_SalStruct&apos;]/tbody/tr&quot;"/>
-			<item value="&quot;//table[@id=&apos;tblrp&apos;]/tbody/tr"/>
-			<item value="ClaimExcelFIleHandler ex= new ClaimExcelFIleHandler();"/>
-			<item value="DriverSetup ds= new DriverSetup();"/>
-			<item value="DriverSetup ds = new DriverSetup();"/>
-			<item value="Settlement_Approval_Code"/>
-			<item value="Travel Advance Amount"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

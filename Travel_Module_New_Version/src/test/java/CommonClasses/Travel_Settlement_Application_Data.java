@@ -175,32 +175,32 @@ public class Travel_Settlement_Application_Data {
 	///////////// Travel Settlement Expense Details
 	///
 
-	final static int Expense_Type_ID_Cell = 0;
-	final static int Expense_Type_Cell = 1;
-	final static int City_Cell = 2;
-	final static int Travel_Mode_Cell = 3;
-	final static int For_Date_Cell = 4;
-	final static int From_Time_Cell = 5;
-	final static int To_Time_Cell = 6;
-	final static int Duration_Cell = 7;
-	final static int No_of_Days_Cell = 8;
-	final static int Expense_KM_Cell = 9;
-	final static int Expense_Amount_Cell = 10;
-	final static int Diff_Amount_Cell = 11;
-	final static int Self_Pay_Cell = 12;
-	final static int Comments_Cell = 13;
-	final static int Receipt_Missing_Cell = 14;
-	final static int Guest_Name_Available_Cell = 15;
-	final static int Other_Employee_Available_Cell = 16;
-	final static int Expense_Approval_Amount_Percentage_Cell = 17;
-	final static int GST_Add_Cell = 18;
-	final static int GST_No_Cell = 19;
-	final static int SGST_Amount_Cell = 20;
-	final static int CGST_Amount_Cell = 21;
-	final static int IGST_Amount_Cell = 22;
-	final static int Guest_Name_Cell = 23;
-	final static int Other_Employee_Cell = 24;
-	final static int Limit_Amount_Cell = 25;
+	private final static int Expense_Type_ID_Cell = 0;
+	private final static int Expense_Type_Cell = 1;
+	private final static int City_Cell = 2;
+	private final static int Travel_Mode_Cell = 3;
+	private final static int For_Date_Cell = 4;
+	private final static int From_Time_Cell = 5;
+	private final static int To_Time_Cell = 6;
+	private final static int Duration_Cell = 7;
+	private final static int No_of_Days_Cell = 8;
+	private final static int Expense_KM_Cell = 9;
+	private final static int Expense_Amount_Cell = 10;
+	private final static int Diff_Amount_Cell = 11;
+	private final static int Self_Pay_Cell = 12;
+	private final static int Comments_Cell = 13;
+	private final static int Receipt_Missing_Cell = 14;
+	private final static int Guest_Name_Available_Cell = 15;
+	private final static int Other_Employee_Available_Cell = 16;
+	private final static int Expense_Approval_Amount_Percentage_Cell = 17;
+	private final static int GST_Add_Cell = 18;
+	private final static int GST_No_Cell = 19;
+	private final static int SGST_Amount_Cell = 20;
+	private final static int CGST_Amount_Cell = 21;
+	private final static int IGST_Amount_Cell = 22;
+	private final static int Guest_Name_Cell = 23;
+	private final static int Other_Employee_Cell = 24;
+	private final static int Limit_Amount_Cell = 25;
 
 	public static int get_Settlement_Total_Expenses_Records() throws Exception {
 		int Settlement_Total_Expense_Records = 0;
@@ -539,7 +539,7 @@ public class Travel_Settlement_Application_Data {
 	}
 	public static String get_Expense_Master_Expense_Type_Name(int MasterRowNo) {
 		String value = null;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(0).getStringCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(0).getStringCellValue();
 		return value;
 	}
 
@@ -547,91 +547,91 @@ public class Travel_Settlement_Application_Data {
 
 	public static boolean get_Expense_Master_Show_From_Time_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(1).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(1).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_City_Category_Wise_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(2).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(2).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Expense_Amount_Grade_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(3).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(3).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Expense_Amount_Designation_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(4).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(4).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Add_to_Overlimit_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(5).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(5).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Pre_Post_Date_disable_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(6).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(6).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Fuel_Rate_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(7).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(7).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Paid_Percentage_When_Receipt_Missing_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(8).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(8).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Display_Travel_Mode_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(9).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(9).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_GST_Applicable_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(10).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(10).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_No_of_Days_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(11).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(11).getBooleanCellValue();
 		return value;
 	}
 
 	public static boolean get_Expense_Master_Guest_Name_Setting(int MasterRowNo) {
 		boolean value = false;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(12).getBooleanCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(12).getBooleanCellValue();
 		return value;
 	}
 
 	public static String get_Expense_Master_Effective_date_Setting(int MasterRowNo) {
 		String value = null;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(13).getStringCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(13).getStringCellValue();
 		return value;
 	}
 
 	public static String get_Expense_Master_Expense_Limits_Sheet_Name(int MasterRowNo) {
 		String value = null;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(14).getStringCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(14).getStringCellValue();
 		return value;
 	}
 
 	public static double get_Expense_Master_Paid_Percentage_Value(int MasterRowNo) {
 		double value = 0;
-		value =  Expense_Type_Master.getRow(MasterRowNo).getCell(15).getNumericCellValue();
+		value = Expense_Type_Master.getRow(MasterRowNo).getCell(15).getNumericCellValue();
 		return value;
 	}
 

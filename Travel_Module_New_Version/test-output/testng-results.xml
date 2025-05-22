@@ -1,50 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="9" passed="9" failed="0" skipped="0">
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
   <reporter-output>
     <line>
-      <![CDATA[Admin_Travel_Advance_Application_Id_Finding failed due to: Advance Details showing wrong in records table  Because 
- In 2 Travel Record Data showing Wrong,, Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6]]>
+      <![CDATA[Admin_Travel_HelpDesk_Application_Id_Finding failed due to: Travel Help Desk Records showing wrong in records table  Because 
+ Actual_Approval_Date : 21/05/2025 17:29 Expected_Approval_Date: 22/05/2025
+ Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6]]>
     </line>
     <line>
-      <![CDATA[Admin_Travel_Advance_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
+      <![CDATA[Admin_Travel_HelpDesk_Applicant_Profile_Validation failed due to: User Profile data in Admin travel Help Desk side was not matching with Actual data  Because 
+ Expected:  Actual: 
+ Expected:  Actual: 
+ Expected: 22/5/2025 Actual: 21/5/2025]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the Booking date with Present date In 1 booking details  Bus Mode  Because Expected Booking Deatils: 22/05/2025 Actual Date:  In 1 booking details  Bus Mode ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
+ Expected Bus 1 2 Bus No, Actual 1
+ In 1 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the Booking date with Present date In 1 booking details  Train Mode  Because Expected Booking Deatils: 22/05/2025 Actual Date:  In 1 booking details  Train Mode ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
+ Expected Train 1 3 Train No, Actual 1
+ In 1 Travel records the booking details for Train was showing Wrong in Settlement Application Approval ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
  Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application ]]>
     </line>
     <line>
-      <![CDATA[Admin_Side_Travel_Advance_Payment_Process_Approval failed due to: Payment data showing wrong in the travel Information in payment process  Because 
- Document_Status showing Wrong, Expected :Pending , Actual: ]]>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Hotel Booking Detail  Because 
+ Expected 10:05, Actual 00:00
+ In 1 Travel records the booking details for Hotel was showing Wrong in Settlement Application Approval ]]>
     </line>
     <line>
-      <![CDATA[Admin_Side_Approved_Travel_Advance_Payment_Validation failed due to: Data mismatch in the Payment Process Because 
- For date mismatch. Expected: 21/05/2025, Actual: 31/05/2025]]>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the status as Booked In 1 booking details  Auto Mode  Because ]]>
     </line>
     <line>
-      <![CDATA[Admin_Side_Approved_Travel_Advance_Payment_Validation failed due to: Unable to Send the Email to Employee after Payment Approval  Because ]]>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the status as Booked In 1 booking details  Car Mode  Because ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
+ Expected HelpDesk Added Bus 1 2 Bus No, Actual 1
+ In 1 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the status as Booked In 1 booking details  Train Mode  Because ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
+ Expected HelpDesk Added Train 1 3 Train No, Actual 1
+ In 1 Travel records the booking details for Train was showing Wrong in Settlement Application Approval ]]>
+    </line>
+    <line>
+      <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
+ Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application ]]>
     </line>
   </reporter-output>
-  <suite started-at="2025-05-21T18:40:09 IST" name="Default suite" finished-at="2025-05-21T18:41:47 IST" duration-ms="97501">
+  <suite started-at="2025-05-22T17:58:39 IST" name="Default suite" finished-at="2025-05-22T18:01:01 IST" duration-ms="141862">
     <groups>
     </groups>
-    <test started-at="2025-05-21T18:40:09 IST" name="Default test" finished-at="2025-05-21T18:41:47 IST" duration-ms="97501">
-      <class name="Admin_Side.Admin_Travel_Advance_Approval">
-        <test-method signature="Travel_Advance_User_Login()[pri:1, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:09 IST" name="Travel_Advance_User_Login" finished-at="2025-05-21T18:40:27 IST" duration-ms="17408" status="PASS">
+    <test started-at="2025-05-22T17:58:39 IST" name="Default test" finished-at="2025-05-22T18:01:01 IST" duration-ms="141862">
+      <class name="Admin_Side.Travel_Help_Desk_Approval">
+        <test-method signature="Travel_HelpDesk_User_Login()[pri:1, instance:Admin_Side.Travel_Help_Desk_Approval@66b6873f]" started-at="2025-05-22T17:58:39 IST" name="Travel_HelpDesk_User_Login" finished-at="2025-05-22T17:58:58 IST" duration-ms="19103" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- Travel_Advance_User_Login -->
-        <test-method signature="Admin_Travel_Advance_Navigate()[pri:1, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:27 IST" name="Admin_Travel_Advance_Navigate" finished-at="2025-05-21T18:40:31 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Travel_Advance_User_Login" duration-ms="3940" status="PASS">
+        </test-method> <!-- Travel_HelpDesk_User_Login -->
+        <test-method signature="Admin_Travel_HelpDesk_Navigate()[pri:1, instance:Admin_Side.Travel_Help_Desk_Approval@66b6873f]" started-at="2025-05-22T17:58:58 IST" name="Admin_Travel_HelpDesk_Navigate" finished-at="2025-05-22T17:59:03 IST" depends-on-methods="Admin_Side.Travel_Help_Desk_Approval.Travel_HelpDesk_User_Login" duration-ms="4460" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Navigate -->
-        <test-method signature="Admin_Travel_Advance_Application_Id_Finding()[pri:1, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:31 IST" name="Admin_Travel_Advance_Application_Id_Finding" finished-at="2025-05-21T18:40:34 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Navigate" duration-ms="3135" status="PASS">
+        </test-method> <!-- Admin_Travel_HelpDesk_Navigate -->
+        <test-method signature="Admin_Travel_HelpDesk_Application_Id_Finding()[pri:1, instance:Admin_Side.Travel_Help_Desk_Approval@66b6873f]" started-at="2025-05-22T17:59:03 IST" name="Admin_Travel_HelpDesk_Application_Id_Finding" finished-at="2025-05-22T17:59:06 IST" depends-on-methods="Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Navigate" duration-ms="3225" status="PASS">
           <exception class="java.lang.Throwable">
             <message>
-              <![CDATA[Admin_Travel_Advance_Application_Id_Finding: Advance Details showing wrong in records table  due to 
- In 2 Travel Record Data showing Wrong,, Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6]]>
+              <![CDATA[Admin_Travel_HelpDesk_Application_Id_Finding: Travel Help Desk Records showing wrong in records table  due to 
+ Actual_Approval_Date : 21/05/2025 17:29 Expected_Approval_Date: 22/05/2025
+ Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6]]>
             </message>
             <full-stacktrace>
-              <![CDATA[java.lang.Throwable: Admin_Travel_Advance_Application_Id_Finding: Advance Details showing wrong in records table  due to 
- In 2 Travel Record Data showing Wrong,, Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6
-at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
-at Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Application_Id_Finding(Admin_Travel_Advance_Approval.java:204)
+              <![CDATA[java.lang.Throwable: Admin_Travel_HelpDesk_Application_Id_Finding: Travel Help Desk Records showing wrong in records table  due to 
+ Actual_Approval_Date : 21/05/2025 17:29 Expected_Approval_Date: 22/05/2025
+ Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:949)
+at Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Application_Id_Finding(Travel_Help_Desk_Approval.java:185)
 at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -76,31 +118,81 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
           </exception> <!-- java.lang.Throwable -->
           <reporter-output>
             <line>
-              <![CDATA[Admin_Travel_Advance_Application_Id_Finding failed due to: Advance Details showing wrong in records table  Because 
- In 2 Travel Record Data showing Wrong,, Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6]]>
+              <![CDATA[Admin_Travel_HelpDesk_Application_Id_Finding failed due to: Travel Help Desk Records showing wrong in records table  Because 
+ Actual_Approval_Date : 21/05/2025 17:29 Expected_Approval_Date: 22/05/2025
+ Actual_Manager : Mr. Test Employee 5 Expected_Manager: Test Employee 6]]>
             </line>
           </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Application_Id_Finding -->
-        <test-method signature="Admin_Travel_Advance_Applicant_Profile_Validation()[pri:1, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:34 IST" name="Admin_Travel_Advance_Applicant_Profile_Validation" finished-at="2025-05-21T18:40:35 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Application_Id_Finding" duration-ms="1402" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Applicant_Profile_Validation -->
-        <test-method signature="Admin_Travel_Advance_Details_Validation()[pri:1, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:35 IST" name="Admin_Travel_Advance_Details_Validation" finished-at="2025-05-21T18:40:37 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Application_Id_Finding" duration-ms="1899" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Details_Validation -->
-        <test-method signature="Admin_Travel_Advance_Booking_Details_Validation()[pri:2, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:37 IST" name="Admin_Travel_Advance_Booking_Details_Validation" finished-at="2025-05-21T18:40:59 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Application_Id_Finding" duration-ms="21901" status="PASS">
+        </test-method> <!-- Admin_Travel_HelpDesk_Application_Id_Finding -->
+        <test-method signature="Admin_Travel_HelpDesk_Applicant_Profile_Validation()[pri:1, instance:Admin_Side.Travel_Help_Desk_Approval@66b6873f]" started-at="2025-05-22T17:59:06 IST" name="Admin_Travel_HelpDesk_Applicant_Profile_Validation" finished-at="2025-05-22T17:59:08 IST" depends-on-methods="Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Application_Id_Finding" duration-ms="1927" status="PASS">
           <exception class="java.lang.Throwable">
             <message>
-              <![CDATA[Admin_Travel_Advance_Booking_Details_Validation: In 1 Travel records the booking details Visiblity is Wrong for the Other  due to 
+              <![CDATA[Admin_Travel_HelpDesk_Applicant_Profile_Validation: User Profile data in Admin travel Help Desk side was not matching with Actual data  due to 
+ Expected:  Actual: 
+ Expected:  Actual: 
+ Expected: 22/5/2025 Actual: 21/5/2025]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Throwable: Admin_Travel_HelpDesk_Applicant_Profile_Validation: User Profile data in Admin travel Help Desk side was not matching with Actual data  due to 
+ Expected:  Actual: 
+ Expected:  Actual: 
+ Expected: 22/5/2025 Actual: 21/5/2025
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:949)
+at Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Applicant_Profile_Validation(Travel_Help_Desk_Approval.java:313)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:770)
+at org.testng.TestRunner.run(TestRunner.java:591)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+at org.testng.TestNG.runSuites(TestNG.java:1032)
+at org.testng.TestNG.run(TestNG.java:1000)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Throwable -->
+          <reporter-output>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Applicant_Profile_Validation failed due to: User Profile data in Admin travel Help Desk side was not matching with Actual data  Because 
+ Expected:  Actual: 
+ Expected:  Actual: 
+ Expected: 22/5/2025 Actual: 21/5/2025]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_HelpDesk_Applicant_Profile_Validation -->
+        <test-method signature="Admin_Travel_HelpDesk_Details_Validation()[pri:1, instance:Admin_Side.Travel_Help_Desk_Approval@66b6873f]" started-at="2025-05-22T17:59:08 IST" name="Admin_Travel_HelpDesk_Details_Validation" finished-at="2025-05-22T17:59:10 IST" depends-on-methods="Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Application_Id_Finding" duration-ms="2019" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_HelpDesk_Details_Validation -->
+        <test-method signature="Admin_Travel_HelpDesk_Booking_Details_Validation()[pri:2, instance:Admin_Side.Travel_Help_Desk_Approval@66b6873f]" started-at="2025-05-22T17:59:10 IST" name="Admin_Travel_HelpDesk_Booking_Details_Validation" finished-at="2025-05-22T18:01:01 IST" depends-on-methods="Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Application_Id_Finding" duration-ms="110953" status="PASS">
+          <exception class="java.lang.Throwable">
+            <message>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation: In 1 Travel records the booking details Visiblity is Wrong for the Other  due to 
  Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application ]]>
             </message>
             <full-stacktrace>
-              <![CDATA[java.lang.Throwable: Admin_Travel_Advance_Booking_Details_Validation: In 1 Travel records the booking details Visiblity is Wrong for the Other  due to 
+              <![CDATA[java.lang.Throwable: Admin_Travel_HelpDesk_Booking_Details_Validation: In 1 Travel records the booking details Visiblity is Wrong for the Other  due to 
  Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application 
-at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:944)
-at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:210)
-at Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Booking_Details_Validation(Admin_Travel_Advance_Approval.java:609)
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:949)
+at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation_For_HelpDeskAdded_Records(Booking_Details_Creation_and_Validation.java:2007)
+at Admin_Side.Travel_Help_Desk_Approval.Admin_Travel_HelpDesk_Booking_Details_Validation(Travel_Help_Desk_Approval.java:605)
 at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -132,24 +224,56 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
           </exception> <!-- java.lang.Throwable -->
           <reporter-output>
             <line>
-              <![CDATA[Admin_Travel_Advance_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the Booking date with Present date In 1 booking details  Bus Mode  Because Expected Booking Deatils: 22/05/2025 Actual Date:  In 1 booking details  Bus Mode ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
+ Expected Bus 1 2 Bus No, Actual 1
+ In 1 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the Booking date with Present date In 1 booking details  Train Mode  Because Expected Booking Deatils: 22/05/2025 Actual Date:  In 1 booking details  Train Mode ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
+ Expected Train 1 3 Train No, Actual 1
+ In 1 Travel records the booking details for Train was showing Wrong in Settlement Application Approval ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
+ Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Hotel Booking Detail  Because 
+ Expected 10:05, Actual 00:00
+ In 1 Travel records the booking details for Hotel was showing Wrong in Settlement Application Approval ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the status as Booked In 1 booking details  Auto Mode  Because ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the status as Booked In 1 booking details  Car Mode  Because ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Bus Booking Detail  Because 
+ Expected HelpDesk Added Bus 1 2 Bus No, Actual 1
+ In 1 Travel records the booking details for Bus was showing Wrong in Settlement Application Approval ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In Travel Help Desk after adding the booking attachment not showing the status as Booked In 1 booking details  Train Mode  Because ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details was showing Wrong for the Train Booking Detail  Because 
+ Expected HelpDesk Added Train 1 3 Train No, Actual 1
+ In 1 Travel records the booking details for Train was showing Wrong in Settlement Application Approval ]]>
+            </line>
+            <line>
+              <![CDATA[Admin_Travel_HelpDesk_Booking_Details_Validation failed due to: In 1 Travel records the booking details Visiblity is Wrong for the Other  Because 
  Not added the booking details in 1 travel record for Other Travel Mode Details, but still showing the booking details In the Application ]]>
             </line>
           </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Booking_Details_Validation -->
-        <test-method signature="Admin_Travel_Advance_Details_Validation_And_Approval()[pri:3, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:40:59 IST" name="Admin_Travel_Advance_Details_Validation_And_Approval" finished-at="2025-05-21T18:41:05 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Application_Id_Finding" duration-ms="5687" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Details_Validation_And_Approval -->
-        <test-method signature="Admin_Travel_Advance_Logout()[pri:4, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:41:05 IST" name="Admin_Travel_Advance_Logout" finished-at="2025-05-21T18:41:05 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Details_Validation_And_Approval" duration-ms="108" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Admin_Travel_Advance_Logout -->
-        <test-method signature="Advance_Amount_Alocation()[pri:0, instance:Admin_Side.Admin_Travel_Advance_Approval@15e5246]" started-at="2025-05-21T18:41:05 IST" name="Advance_Amount_Alocation" finished-at="2025-05-21T18:41:47 IST" depends-on-methods="Admin_Side.Admin_Travel_Advance_Approval.Admin_Travel_Advance_Logout" duration-ms="41824" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Advance_Amount_Alocation -->
-      </class> <!-- Admin_Side.Admin_Travel_Advance_Approval -->
+        </test-method> <!-- Admin_Travel_HelpDesk_Booking_Details_Validation -->
+      </class> <!-- Admin_Side.Travel_Help_Desk_Approval -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

@@ -23,7 +23,6 @@
     <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
     <fullyQualifiedTypeName name="java.lang.Exception"/>
     <fullyQualifiedTypeName name="java.lang.AssertionError"/>
-    <fullyQualifiedTypeName name="CommonClasses.Booking_Details_Creation_and_Validation"/>
     <fullyQualifiedTypeName name="ESS_Travel.Get_User_Expense_Limits_for_Travel_Settlemetns"/>
     <fullyQualifiedTypeName name="org.openqa.selenium.By"/>
     <fullyQualifiedTypeName name="io.opentelemetry.semconv.SemanticAttributes.DbCassandraConsistencyLevelValues"/>
@@ -43,5 +42,7 @@
     <fullyQualifiedTypeName name="CommonClasses.Travel_Settlement_Application_Data"/>
     <fullyQualifiedTypeName name="net.bytebuddy.pool.TypePool.Default.LazyTypeDescription.GenericTypeToken.ForParameterizedType.Nested"/>
     <fullyQualifiedTypeName name="Payment_Process.Admin_Advance_Payment_Process"/>
+    <fullyQualifiedTypeName name="CommonClasses.Booking_Details_Creation_and_Validation"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Help_Desk_Add_Records"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data"/>
 </qualifiedTypeNameHistroy>

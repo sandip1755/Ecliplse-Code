@@ -598,10 +598,15 @@ public class DriverSetup {
 
 
 	public void xSendFile(String xpath,String FileLocationDetails) throws Exception {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		WebElement uploadInput = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 		DriverSetup.makeOrange("xpath", xpath);
-		Thread.sleep(500);
-		driver.findElement(By.xpath(xpath)).sendKeys(FileLocationDetails);
+		uploadInput.sendKeys(FileLocationDetails);
+
+//		
+//		Thread.sleep(500);
+//		driver.findElement(By.xpath(xpath)).sendKeys(FileLocationDetails);
 
 	}
 

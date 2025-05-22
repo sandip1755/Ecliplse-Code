@@ -150,20 +150,20 @@ public class Travel_Application_Data {
 	////////////////////Application Details
 
 
-	final static int Country_Cell = 1;
-	final static int From_To_Place_Cell = 2;
-	final static int From_State_Cell = 3;
-	final static int From_City_Cell = 4;
-	final static int To_State_Cell = 5;
-	final static int To_City_Cell = 6;
-	final static int Reason_Cell = 7;
-	final static int Project_Cell = 8;		
-	final static int Purpose_Cell = 9;
-	final static int Instruct_By_Cell=10;
-	final static int From_Departure_Date_Cell = 11;
-	final static int Period_Cell = 12;
-	final static int Remarks_Cell = 13;
-	final static int To_Date_Cell = 14;
+	private final static int Country_Cell = 1;
+	private final static int From_To_Place_Cell = 2;
+	private final static int From_State_Cell = 3;
+	private final static int From_City_Cell = 4;
+	private final static int To_State_Cell = 5;
+	private final static int To_City_Cell = 6;
+	private final static int Reason_Cell = 7;
+	private final static int Project_Cell = 8;		
+	private final static int Purpose_Cell = 9;
+	private final static int Instruct_By_Cell=10;
+	private final static int From_Departure_Date_Cell = 11;
+	private final static int Period_Cell = 12;
+	private final static int Remarks_Cell = 13;
+	private final static int To_Date_Cell = 14;
 
 	public static int get_Total_Travel_Application_Records() throws Exception {
 		int Travel_Application_Period = 0;
@@ -292,24 +292,29 @@ public class Travel_Application_Data {
 
 	//////////////////// Booking Details 
 
-	final static int Travel_SNo_MapCell = 0;
-	final static int ModeCell = 1;
-	final static int Outer_DescriptionCell = 2;
-	final static int Booking_Details_AvailabilityCell = 3;
-	final static int FromPlace_HotelCityCell = 4;
-	final static int ToPlace_HotelNameCell = 5;
-	final static int BookingDate_DepartureDate_HotelCheckInDateCell = 6;
-	final static int HotelCheckOutDateCell = 7;
-	final static int PickUpAddress_BusName_TrainName_AirlineName_BillNoCell = 8;
-	final static int DropAddress_BusNo_TrainNo_DescriptionCell = 9;
-	final static int NoOfpersonCell = 10;
-	final static int BookingRemarksCell = 11;
-	final static int HotelEarlyCheckInCell = 12;
-	final static int HotelEarlyCheckInTimeCell = 13;
-	final static int HotelEarlyCheckOutCell = 14;
-	final static int HotelEarlyCheckOutTimeCell = 15;
-	final static int Travel_Help_desk_Approval_Amount_Cell = 16;
-	final static int Travel_Help_desk_Self_Book_Cell = 17;
+	private final static int Travel_SNo_MapCell = 0;
+	private final static int ModeCell = 1;
+	private final static int Outer_DescriptionCell = 2;
+	private final static int Booking_Details_AvailabilityCell = 3;
+	private final static int FromPlace_HotelCityCell = 4;
+	private final static int ToPlace_HotelNameCell = 5;
+	private final static int BookingDate_DepartureDate_HotelCheckInDateCell = 6;
+	private final static int HotelCheckOutDateCell = 7;
+	private final static int PickUpAddress_BusName_TrainName_AirlineName_BillNoCell = 8;
+	private final static int DropAddress_BusNo_TrainNo_DescriptionCell = 9;
+	private final static int NoOfpersonCell = 10;
+	private final static int BookingRemarksCell = 11;
+	private final static int HotelEarlyCheckInCell = 12;
+	private final static int HotelEarlyCheckInTimeCell = 13;
+	private final static int HotelEarlyCheckOutCell = 14;
+	private final static int HotelEarlyCheckOutTimeCell = 15;
+	private final static int Travel_Help_desk_Approval_Amount_Cell = 16;
+	private final static int Travel_Help_desk_Self_Book_Cell = 17;
+	private final static int Travel_Help_desk_Vendor_Name_Cell = 18;
+	private final static int Travel_Help_desk_No_Attachment_Cell = 19;
+	
+	
+	
 
 	public static int get_Current_Travel_Booking_Record(int row) throws Exception {
 		int Current_Travel_Booking_Record = 0;
@@ -430,6 +435,19 @@ public class Travel_Application_Data {
 		Travel_Help_desk_Self_Book = Travel_Application_Details.getRow(15 + row).getCell(Travel_Help_desk_Self_Book_Cell).getBooleanCellValue();
 		return Travel_Help_desk_Self_Book;
 	}
+
+	public static String get_Travel_Help_desk_Vendor_Name(int row) throws Exception {
+		String Travel_Help_desk_Vendor_Name = null;
+		Travel_Help_desk_Vendor_Name = Travel_Application_Details.getRow(15 + row).getCell(Travel_Help_desk_Vendor_Name_Cell).getStringCellValue();
+		return Travel_Help_desk_Vendor_Name;
+	}
+
+	public static boolean get_Travel_Help_desk_No_Attachment(int row) throws Exception {
+		boolean No_Attachment = false;
+		No_Attachment = Travel_Application_Details.getRow( 15 + row).getCell(Travel_Help_desk_No_Attachment_Cell).getBooleanCellValue();
+		return No_Attachment;
+	}
+
 
 	////////////////////Agenda Details
 
