@@ -10,6 +10,9 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value=" "/>
+			<item value="private final "/>
+			<item value="private final"/>
 			<item value="0"/>
 			<item value=","/>
 			<item value="Travel_Help_Desk_Add_Records"/>
@@ -21,12 +24,11 @@
 			<item value=" 3 +"/>
 			<item value="Travel_Help_Desk_Add_New_Recs"/>
 			<item value="1"/>
-			<item value=" "/>
 			<item value="BaseXpathSlip  + &quot;"/>
-			<item value="BaseXpath +&quot;"/>
-			<item value="Travel_Approval_Code"/>
 		</list>
 		<list key="findhistory">
+			<item value="  "/>
+			<item value="final"/>
 			<item value="&#x09;"/>
 			<item value="1"/>
 			<item value="boolean "/>
@@ -40,8 +42,6 @@
 			<item value=" "/>
 			<item value="15 +"/>
 			<item value="Travel_Application_Details"/>
-			<item value="else if(totalRecords=="/>
-			<item value="2"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
