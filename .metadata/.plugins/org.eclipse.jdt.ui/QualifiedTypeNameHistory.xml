@@ -34,8 +34,6 @@
     <fullyQualifiedTypeName name="net.bytebuddy.asm.Advice.AssignReturned.ToReturned"/>
     <fullyQualifiedTypeName name="CommonClasses.Payment_Process_Data"/>
     <fullyQualifiedTypeName name="com.fasterxml.jackson.databind.cfg.ContextAttributes.Impl"/>
-    <fullyQualifiedTypeName name="java.lang.Thread"/>
-    <fullyQualifiedTypeName name="org.testng.annotations.Test"/>
     <fullyQualifiedTypeName name="java.lang.Double"/>
     <fullyQualifiedTypeName name="java.lang.MatchException"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_User_Details"/>
@@ -45,4 +43,10 @@
     <fullyQualifiedTypeName name="CommonClasses.Booking_Details_Creation_and_Validation"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Help_Desk_Add_Records"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data"/>
+    <fullyQualifiedTypeName name="org.testng.annotations.Test"/>
+    <fullyQualifiedTypeName name="java.lang.Thread"/>
+    <fullyQualifiedTypeName name="org.apache.hc.client5.http.entity.mime.Header"/>
+    <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data"/>
+    <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Login_Data"/>
+    <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Colony_master"/>
 </qualifiedTypeNameHistroy>

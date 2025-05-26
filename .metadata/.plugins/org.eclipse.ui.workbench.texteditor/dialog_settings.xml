@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
-			<item value=" "/>
-			<item value="private final "/>
-			<item value="private final"/>
-			<item value="0"/>
-			<item value=","/>
-			<item value="Travel_Help_Desk_Add_Records"/>
-			<item value="aaaabbbb"/>
-			<item value="TravelRecords+&quot;"/>
-			<item value="= Travel_Help_Desk_Add_Records.get_"/>
-			<item value="Visible = false"/>
 			<item value="_"/>
-			<item value=" 3 +"/>
-			<item value="Travel_Help_Desk_Add_New_Recs"/>
-			<item value="1"/>
-			<item value="BaseXpathSlip  + &quot;"/>
+			<item value="private static "/>
+			<item value="public static "/>
+			<item value="get"/>
+			<item value="_Room_"/>
+			<item value="void put"/>
+			<item value="createCell(put"/>
+			<item value="getRow(2 + i)"/>
+			<item value="null;"/>
+			<item value="String "/>
+			<item value="(int i){}"/>
+			<item value="put"/>
+			<item value="getRow"/>
+			<item value="(put"/>
+			<item value=".create"/>
 		</list>
 		<list key="findhistory">
-			<item value="  "/>
-			<item value="final"/>
-			<item value="&#x09;"/>
-			<item value="1"/>
-			<item value="boolean "/>
-			<item value="int "/>
-			<item value=";"/>
-			<item value="aaaabbbb"/>
-			<item value="Travel_Application_Data"/>
-			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder3_grv_TravelDetail&apos;]//tr[@class=&apos;middle_table&apos;]"/>
-			<item value="_Column_No =0"/>
-			<item value="No =0"/>
 			<item value=" "/>
-			<item value="15 +"/>
-			<item value="Travel_Application_Details"/>
+			<item value="private "/>
+			<item value="public "/>
+			<item value="put"/>
+			<item value="public void  put"/>
+			<item value="public void put"/>
+			<item value="_Room_Room_"/>
+			<item value="void get"/>
+			<item value="getCell(get"/>
+			<item value="getRow(1)"/>
+			<item value="(int)"/>
+			<item value="0;"/>
+			<item value="int "/>
+			<item value="_Column = "/>
+			<item value="get"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

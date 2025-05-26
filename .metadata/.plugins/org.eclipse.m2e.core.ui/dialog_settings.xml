@@ -2,6 +2,7 @@
 <section name="Workbench">
 	<section name="MavenProjectWizardLocationPage">
 		<list key="location">
+			<item value="C:\Users\Heli\eclipse-workspace\Production_Module_Automation"/>
 			<item value="C:\Users\Heli\eclipse-workspace"/>
 		</list>
 		<list key="projectNameTemplate">
@@ -45,12 +46,14 @@
 	</section>
 	<section name="MavenProjectWizardArtifactPage">
 		<list key="groupId">
+			<item value="Colony_Module_Automation"/>
 			<item value="Production_Module_Automation"/>
 			<item value="Side_Allowance_Setlej"/>
 			<item value="Side_Allowance"/>
 			<item value="Travel_Module_New_Version"/>
 		</list>
 		<list key="name">
+			<item value="Colony_Module_Automation"/>
 			<item value="Production_Module_Automation"/>
 			<item value="Side Allowance Setlej"/>
 			<item value="Side_Allowance_Setlej"/>
@@ -58,6 +61,7 @@
 			<item value="Travel_Module_New_Version"/>
 		</list>
 		<list key="artifactId">
+			<item value="Colony_Module_Automation"/>
 			<item value="Production_Module_Automation"/>
 			<item value="Side_Allowance"/>
 			<item value="Side_Allowance_Setlej"/>

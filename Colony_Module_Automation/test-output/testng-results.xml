@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-05-26T18:10:44 IST" name="Default suite" finished-at="2025-05-26T18:11:24 IST" duration-ms="40172">
+    <groups>
+    </groups>
+    <test started-at="2025-05-26T18:10:44 IST" name="Default test" finished-at="2025-05-26T18:11:24 IST" duration-ms="40172">
+      <class name="Masters_Creation.Colony_Master_Creation">
+        <test-method signature="Admin_Login()[pri:1, instance:Masters_Creation.Colony_Master_Creation@8af1c49]" started-at="2025-05-26T18:10:44 IST" name="Admin_Login" finished-at="2025-05-26T18:10:59 IST" duration-ms="15514" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Login -->
+        <test-method signature="Employee_Master_Details_Gethering()[pri:0, instance:Masters_Creation.Colony_Master_Creation@8af1c49]" started-at="2025-05-26T18:10:59 IST" name="Employee_Master_Details_Gethering" finished-at="2025-05-26T18:11:24 IST" depends-on-methods="Masters_Creation.Colony_Master_Creation.Admin_Login" duration-ms="24508" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Employee_Master_Details_Gethering -->
+      </class> <!-- Masters_Creation.Colony_Master_Creation -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
