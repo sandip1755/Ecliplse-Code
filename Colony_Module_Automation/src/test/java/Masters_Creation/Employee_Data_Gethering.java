@@ -4,6 +4,8 @@ import org.testng.annotations.Test;
 
 import BaseSetup.DriverSetup;
 import Colony_data.Colony_Module_Master_Creation_Data;
+import Colony_data.Colony_Module_Master_Creation_Data.All_Employee_Details;
+import Colony_data.Colony_Module_Master_Creation_Data.Login_Data;
 
 public class Employee_Data_Gethering {
 	
@@ -14,15 +16,15 @@ public class Employee_Data_Gethering {
 		
 		ds.ImpWait(4);
 
-		String URL = Colony_Module_Master_Creation_Data.get_URL();
-		String AdminLoginID = Colony_Module_Master_Creation_Data.get_Admin_Login_ID();
+		String URL = Login_Data.get_URL();
+		String AdminLoginID = Login_Data.get_Admin_Login_ID();
 
 		ds.getURL(URL);
 		ds.idSendkeys("txtusename", AdminLoginID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
 
-		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+		ds.idDropDownSelectByText("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 
 		
 	}
@@ -39,15 +41,15 @@ public class Employee_Data_Gethering {
 		
 		Thread.sleep(4000);
 		
-		Colony_Module_Master_Creation_Data.Delete_Emp_Details();		
+		All_Employee_Details.Delete_Emp_Details();		
 		
 		for(int i=1;i<=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;i++) {
 
 			String EmpId=ds.XpGetText("//table[@id='tblrp']/tbody/tr["+(i+1)+"]/td[3]/a");
 			String EmpName=ds.XpGetText("//table[@id='tblrp']/tbody/tr["+(i+1)+"]/td[4]/a");
 			
-			Colony_Module_Master_Creation_Data.put_Emp_Id(i, EmpId);
-			Colony_Module_Master_Creation_Data.put_Emp_Name(i, EmpName);
+			All_Employee_Details.put_Emp_Id(i, EmpId);
+			All_Employee_Details.put_Emp_Name(i, EmpName);
 					
 		}		
 	

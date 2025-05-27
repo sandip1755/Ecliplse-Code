@@ -5,7 +5,7 @@
     <classes>
       <class name="Masters_Creation.Colony_Master_Creation">
         <methods>
-          <include name="Employee_Master_Details_Gethering"/>
+          <include name="Block_Room_Master_Creation"/>
           <include name="Admin_Login"/>
         </methods>
       </class> <!-- Masters_Creation.Colony_Master_Creation -->

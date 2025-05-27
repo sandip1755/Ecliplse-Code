@@ -3,14 +3,16 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Admin_Side.Travel_Help_Desk_Approval">
+      <class name="ESS_Travel.ESS_Travel_Application_Approval">
         <methods>
-          <include name="Admin_Travel_HelpDesk_Navigate"/>
-          <include name="Admin_Travel_HelpDesk_Booking_Details_Validation"/>
-          <include name="Admin_Travel_HelpDesk_Application_Id_Finding"/>
-          <include name="Travel_HelpDesk_User_Login"/>
+          <include name="ESS_Travel_App_Approval_Advance_Details_Validation"/>
+          <include name="ESS_Travel_App_Approval"/>
+          <include name="ESS_Travel_App_Approval_Agenda_Details_Validation"/>
+          <include name="ESS_Travel_App_Duplication_Validation_and_Application_Selection"/>
+          <include name="ESSTravel_App_Approval_Booking_Details_Validation"/>
+          <include name="ESS_Travel_App_Approver_Login"/>
         </methods>
-      </class> <!-- Admin_Side.Travel_Help_Desk_Approval -->
+      </class> <!-- ESS_Travel.ESS_Travel_Application_Approval -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

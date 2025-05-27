@@ -6,6 +6,11 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
+import java.awt.HeadlessException;
+import java.awt.Toolkit;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.StringSelection;
+import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -31,6 +36,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.firefox.FirefoxProfile;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -117,22 +123,22 @@ public class DriverSetup {
 		String folderName = sdf.format(currentDate)+" Screen Shots";
 
 		// Create a File object with the folder name
-		File folder = new File(System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName);
-		String folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") ;
+		File folder = new File(System.getProperty("user.dir")+("\\Colony_Module_Files\\Colony_Issues_Pictures\\") +folderName);
+		String folderPath=System.getProperty("user.dir")+("\\Colony_Module_Files\\Colony_Issues_Pictures\\") ;
 
 		// Check if the folder already exists
 		if (!folder.exists()) {
 			// Try to create the folder
 			boolean created = folder.mkdirs(); // mkdirs() creates the directory and any necessary parent directories
 			if (created) {
-				folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName;
+				folderPath=System.getProperty("user.dir")+("\\Colony_Module_Files\\Colony_Issues_Pictures\\") +folderName;
 				System.out.println("Folder '" + folderName+ "' created successfully.");
 				return folderPath;
 			} else {
 				System.out.println("Failed to create folder '" + folderName + "'.");
 			}
 		} else {            
-			folderPath=System.getProperty("user.dir")+("\\Production_Module_Files\\Production_Issues_Pictures\\") +folderName;
+			folderPath=System.getProperty("user.dir")+("\\Colony_Module_Files\\Colony_Issues_Pictures\\") +folderName;
 			System.out.println("Folder '" + folderName + "' already exists.");
 			return folderPath;
 		}
@@ -184,7 +190,6 @@ public class DriverSetup {
 
 	////////////////// ID Locator Related Creation
 
-	//////////////////ID Related
 	public boolean idDisplayed(String id) {
 		boolean displayed=false;
 		try {
@@ -424,7 +429,7 @@ public class DriverSetup {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 	}
 
-	public void idDropDownSelect(String id, String VisibleTextName) throws Exception {
+	public void idDropDownSelectByText(String id, String VisibleTextName) throws Exception {
 		DriverSetup ds = new DriverSetup();
 		ds.idWaitClickable(3, id);
 		Select a = new Select(driver.findElement(By.id(id)));
@@ -432,13 +437,13 @@ public class DriverSetup {
 		a.selectByVisibleText(VisibleTextName);
 	}
 
-	public void idDropDownSelect(String id, int VisibleTextName) throws Exception {
+	public void idDropDownSelectByTextInt(String id, int VisibleTextName) throws Exception {
 		Select a = new Select(driver.findElement(By.id(id)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		a.selectByVisibleText(String.valueOf(VisibleTextName));
 	}
 
-	public void idDropDownSelectWithValue(String id, String Value) throws Exception {
+	public void idDropDownSelectByValue(String id, String Value) throws Exception {
 		Select a = new Select(driver.findElement(By.id(id)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		a.selectByValue(Value);
@@ -791,14 +796,20 @@ public class DriverSetup {
 	}
 
 
-	////////////////// General 
-
 	//////////////////General
 	public String getCurrentURL() {
 		String url=driver.getCurrentUrl();
 		return url;
 	}
 
+	public void ClickOkButton() {
+		driver.findElement(By.xpath("//button[normalize-space()='OK']")).click();
+	}
+
+	public String getPopUpMessage() {
+		return driver.findElement(By.xpath("//h2[@id='swal2-title']")).getText();
+	}
+	
 	public void getURL(String URL) {
 		driver.get(URL);
 
@@ -1480,5 +1491,51 @@ public class DriverSetup {
 
 	}
 
+	
+	//// Mouse Hover Actions
+				
+	public String getTextInsideTextBox(String id) throws Exception {
+		Actions a = new Actions(driver);
+		
+		StringSelection empty = new StringSelection("");
+	    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(empty, null);
+
+		WebElement e = driver.findElement(By.id(id));
+		a.moveToElement(e).doubleClick().keyDown(Keys.CONTROL).sendKeys("c").keyUp(Keys.CONTROL).perform();
+		Thread.sleep(1000);
+
+		// Get clipboard content (requires java.awt)
+		Toolkit toolkit = Toolkit.getDefaultToolkit();
+		String CopiedText = (String) toolkit.getSystemClipboard().getData(DataFlavor.stringFlavor);
+
+		return CopiedText;
+
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 }

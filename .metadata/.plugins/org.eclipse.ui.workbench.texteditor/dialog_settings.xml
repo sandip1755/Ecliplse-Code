@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="try{}catch(){ ex.ColonyModuleAdminFileWrite();}"/>
+			<item value="lastAddedRecordsCount,"/>
+			<item value="_Xpath =&quot;&quot;;"/>
+			<item value="_Xpath =&quot;&quot;; String "/>
 			<item value="_"/>
-			<item value="private static "/>
-			<item value="public static "/>
-			<item value="get"/>
-			<item value="_Room_"/>
-			<item value="void put"/>
-			<item value="createCell(put"/>
-			<item value="getRow(2 + i)"/>
-			<item value="null;"/>
+			<item value="Green"/>
+			<item value=" ="/>
+			<item value=" ds.XpGetText(BaseXpath+&quot;[&quot;+i+&quot;]//td[&quot;+Block_ID_No+&quot;]&quot;)"/>
+			<item value=";"/>
 			<item value="String "/>
-			<item value="(int i){}"/>
-			<item value="put"/>
-			<item value="getRow"/>
-			<item value="(put"/>
-			<item value=".create"/>
+			<item value="Block_Room_Master"/>
+			<item value="Colony_Block_Master"/>
+			<item value="Block"/>
+			<item value="Colony"/>
+			<item value="private static "/>
 		</list>
 		<list key="findhistory">
+			<item value="ex.ColonyModuleAdminFileWrite();"/>
+			<item value="i,"/>
+			<item value="&#x09;"/>
 			<item value=" "/>
+			<item value="Red"/>
+			<item value="_No="/>
+			<item value="Effective_Date_No"/>
+			<item value="0"/>
+			<item value=","/>
+			<item value="Colony_Block_Master"/>
+			<item value="Colony_Master"/>
+			<item value="Colony"/>
+			<item value="Delete_Emp_Details"/>
+			<item value="Production"/>
 			<item value="private "/>
-			<item value="public "/>
-			<item value="put"/>
-			<item value="public void  put"/>
-			<item value="public void put"/>
-			<item value="_Room_Room_"/>
-			<item value="void get"/>
-			<item value="getCell(get"/>
-			<item value="getRow(1)"/>
-			<item value="(int)"/>
-			<item value="0;"/>
-			<item value="int "/>
-			<item value="_Column = "/>
-			<item value="get"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
