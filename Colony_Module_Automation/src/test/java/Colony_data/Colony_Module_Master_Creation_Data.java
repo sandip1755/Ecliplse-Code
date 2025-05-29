@@ -181,11 +181,11 @@ public class Colony_Module_Master_Creation_Data {
 
 
 		// Putters
-		private static int put_Colony_Block_Master_Colony_Name_Column = 4;
-		private static int put_Colony_Block_Master_Block_Name_Column = 4;
-		private static int put_Colony_Block_Master_Block_Code_Column = 5;
-		private static int put_Colony_Block_Master_Block_ID_Column = 6;
-		private static int put_Colony_Block_Master_Block_Created_Date_Column = 7;
+		private static int put_Colony_Block_Master_Colony_Name_Column = 5;
+		private static int put_Colony_Block_Master_Block_Name_Column = 6;
+		private static int put_Colony_Block_Master_Block_Code_Column = 7;
+		private static int put_Colony_Block_Master_Block_ID_Column = 8;
+		private static int put_Colony_Block_Master_Block_Created_Date_Column = 9;
 
 
 		public static void put_Colony_Block_Master_Existing_Records(int totalrecords) throws Exception {		
