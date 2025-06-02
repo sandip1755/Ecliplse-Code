@@ -17,7 +17,8 @@ public class ESS_Travel_Application_Approval {
 	static DriverSetup ds = new DriverSetup();
 
 	
-	public static int ApproverLevel=3;
+	public static int ApproverLevel=3
+			;
 	static String FolderName ="ESS_Travel_Appli_Approval//ApproverLevel "+ApproverLevel;
 
 
@@ -813,7 +814,9 @@ public class ESS_Travel_Application_Approval {
 			}
 			}
 
-			ds.idWaitInVisible(45, "ctl00_ContentPlaceHolder3_pnlProgress");
+			ds.XpWaitVisible(20, "//td[normalize-space()='Loading...']");
+			
+			ds.XpWaitInVisible(60, "//td[normalize-space()='Loading...']");
 			String TravelApplicationID= Travel_Application_Data.get_Travel_Application_ID();
 
 			int totalTableRecords= ds.xTotalRecords("//table[@id='tblrp']/tbody//tr");

@@ -19,7 +19,9 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 
@@ -550,6 +552,19 @@ public class DriverSetup {
 
 	}
 
+	
+	public List<String> IdGetAllDropDownValues(String id) {
+		List<String> Options = new ArrayList<String>();
+		
+		 WebElement dropdownElement = driver.findElement(By.id(id));
+	        Select dropdown = new Select(dropdownElement);
+
+	        List<WebElement> allOptions = dropdown.getOptions();
+	        for (WebElement option : allOptions) {
+	            Options.add(option.getText());	            
+	        }
+	        return Options;
+	}
 
 
 

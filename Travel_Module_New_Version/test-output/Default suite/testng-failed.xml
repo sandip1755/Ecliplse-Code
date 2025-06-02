@@ -3,16 +3,17 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="ESS_Travel.ESS_Travel_Application_Approval">
+      <class name="ESS_Travel.ESS_Travel_Settlement_Application_Creation">
         <methods>
-          <include name="ESS_Travel_App_Approval_Advance_Details_Validation"/>
-          <include name="ESS_Travel_App_Approval"/>
-          <include name="ESS_Travel_App_Approval_Agenda_Details_Validation"/>
-          <include name="ESS_Travel_App_Duplication_Validation_and_Application_Selection"/>
-          <include name="ESSTravel_App_Approval_Booking_Details_Validation"/>
-          <include name="ESS_Travel_App_Approver_Login"/>
+          <include name="ESS_Travel_Settlement_Expense_Details_Adding"/>
+          <include name="ESS_Travel_Settlement_Travel_Booking_Details_Validation"/>
+          <include name="ESS_Travel_Settlement_Application_Submittion"/>
+          <include name="ESS_Travel_Settlement_Agenda_Details_Validation"/>
+          <include name="ESS_Travel_Settlement_ApplicantLogout"/>
+          <include name="ESS_Travel_Settlement_Pending_Side_Validation"/>
+          <include name="ESS_Travel_Settlement_Applicant_Login"/>
         </methods>
-      </class> <!-- ESS_Travel.ESS_Travel_Application_Approval -->
+      </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Creation -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

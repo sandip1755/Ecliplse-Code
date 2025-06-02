@@ -571,6 +571,8 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 			// Fuel_Rate_Setting
 			if (Expense_KM_Column_Visibile) {
+				ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]",String.valueOf(Expense_Amount));
+				
 				Expense_Amount_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]");
 				Expense_KM_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Expense_KM_Column + "]//input[1]");
 				if (Fuel_Rate_Setting == true) {
@@ -603,7 +605,8 @@ public class ESS_Travel_Settlement_Application_Creation {
 						ds.makeRed("x", BaseXpath + "/td[" + Expense_KM_Column + "]/input");
 					}
 				}
-				if (Fuel_Rate_Setting == false) {
+				else {
+					
 					if (Expense_KM_Column_Enabled == false && Expense_Amount_Column_Enabled == true) {
 						ds.makeGreen("x", BaseXpath + "/td[" + Expense_KM_Column + "]");
 						ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
@@ -612,7 +615,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 						ds.makeRed("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
 					}
 
-					ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]",String.valueOf(Expense_Amount));
+					
 				}
 			}
 
@@ -662,7 +665,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 						}
 						int Percentage = ds.GetNumBeforeSpecialChar(ExpectedPercentagee);
 
-						ExpMaxLimitExpenseAmount = (ExpMaxLimitExpenseAmount / 100) * Percentage;
+						Expense_Amount = (Expense_Amount / 100) * Percentage;
 
 						System.out.println("Alert Message: " + ExpectedPercentagee);
 						if (!(Percentage == Paid_Percentage_Value)) {
@@ -743,7 +746,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 							ds.xSendkeys(BaseXpath + "/td[" + Expense_KM_Column + "]/input", String.valueOf(newKM));
 							
 							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_KM(Creation, newKM);
-							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, ExpMaxLimitExpenseAmount);
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, Expense_Amount);
 							
 							
 						}

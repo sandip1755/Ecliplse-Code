@@ -655,6 +655,7 @@ public class DriverSetup {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		makeOrange("x", xpath);
 	}
 
 	public void XpWaitClicable(int time, String xpath) {
@@ -673,6 +674,13 @@ public class DriverSetup {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id(id)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+	}
+	
+	public void XpWaitInVisible(int time, String xpath) {
+		XpWaitVisible(time,xpath);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(xpath)));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 	}
 
 	public void idWaitClickable(int time, String id) {

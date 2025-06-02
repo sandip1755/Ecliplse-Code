@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="_ID)"/>
+			<item value="_ID,"/>
+			<item value="_ID ="/>
+			<item value="xxxxx"/>
+			<item value="ex.ColonyModuleAdminFileWrite(); 1"/>
+			<item value="}ex.ColonyModuleAdminFileWrite();"/>
+			<item value=" ex.ColonyModuleAdminFileWrite();  } catch (Exception e) {"/>
+			<item value="+&quot; &quot;+"/>
+			<item value="(Creation)"/>
+			<item value=" : &quot;++&quot;, "/>
+			<item value=" : &quot;++&quot;"/>
+			<item value="&quot;++&quot;"/>
+			<item value="+k+"/>
 			<item value="try{}catch(){ ex.ColonyModuleAdminFileWrite();}"/>
 			<item value="lastAddedRecordsCount,"/>
-			<item value="_Xpath =&quot;&quot;;"/>
-			<item value="_Xpath =&quot;&quot;; String "/>
-			<item value="_"/>
-			<item value="Green"/>
-			<item value=" ="/>
-			<item value=" ds.XpGetText(BaseXpath+&quot;[&quot;+i+&quot;]//td[&quot;+Block_ID_No+&quot;]&quot;)"/>
-			<item value=";"/>
-			<item value="String "/>
-			<item value="Block_Room_Master"/>
-			<item value="Colony_Block_Master"/>
-			<item value="Block"/>
-			<item value="Colony"/>
-			<item value="private static "/>
 		</list>
 		<list key="findhistory">
+			<item value="_Xpath)"/>
+			<item value="_Xpath,"/>
+			<item value="_Xpath ="/>
+			<item value="xxxxx"/>
+			<item value="ex.ColonyModuleAdminFileWrite(); 1"/>
 			<item value="ex.ColonyModuleAdminFileWrite();"/>
+			<item value=" } catch (Exception e) {"/>
+			<item value="+"/>
+			<item value="(i)"/>
+			<item value="+Colony_Name+Block_Name+Effective_Date+Room_Capacity+Room_Rent_Perhead+Total_Room_Ren"/>
+			<item value="Act_"/>
+			<item value="+i+"/>
 			<item value="i,"/>
 			<item value="&#x09;"/>
 			<item value=" "/>
-			<item value="Red"/>
-			<item value="_No="/>
-			<item value="Effective_Date_No"/>
-			<item value="0"/>
-			<item value=","/>
-			<item value="Colony_Block_Master"/>
-			<item value="Colony_Master"/>
-			<item value="Colony"/>
-			<item value="Delete_Emp_Details"/>
-			<item value="Production"/>
-			<item value="private "/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
