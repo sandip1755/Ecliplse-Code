@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <qualifiedTypeNameHistroy>
-    <fullyQualifiedTypeName name="Admin_Side_Pre_Configurations.Applicant_Data_Gathering"/>
-    <fullyQualifiedTypeName name="ESS_Travel.ESS_Travel_Application_Creation"/>
-    <fullyQualifiedTypeName name="java.util.List"/>
     <fullyQualifiedTypeName name="org.apache.poi.ss.formula.atp.Switch"/>
     <fullyQualifiedTypeName name="CommonClasses.TravelExcelFIleHandler"/>
     <fullyQualifiedTypeName name="Admin_Side.Admin_Travel_Appli_Approval"/>
@@ -16,7 +13,6 @@
     <fullyQualifiedTypeName name="CommonClasses.Sanction_Data_Providers"/>
     <fullyQualifiedTypeName name="Admin_Side.Masters_Data_Gethering"/>
     <fullyQualifiedTypeName name="ESS_Side.ESS_Sanction_Application_Approval"/>
-    <fullyQualifiedTypeName name="org.testng.annotations.AfterClass"/>
     <fullyQualifiedTypeName name="org.testng.annotations.BeforeClass"/>
     <fullyQualifiedTypeName name="Admin_Side.Admin_Sanction_Application_Creation"/>
     <fullyQualifiedTypeName name="java.time.LocalDateTime"/>
@@ -38,7 +34,6 @@
     <fullyQualifiedTypeName name="Payment_Process.Admin_Advance_Payment_Process"/>
     <fullyQualifiedTypeName name="CommonClasses.Booking_Details_Creation_and_Validation"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Help_Desk_Add_Records"/>
-    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data"/>
     <fullyQualifiedTypeName name="org.testng.annotations.Test"/>
     <fullyQualifiedTypeName name="org.apache.hc.client5.http.entity.mime.Header"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data"/>
@@ -48,9 +43,21 @@
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Colony_Block_Master"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Block_Room_Master"/>
     <fullyQualifiedTypeName name="java.lang.Exception"/>
-    <fullyQualifiedTypeName name="java.lang.Thread"/>
     <fullyQualifiedTypeName name="org.openqa.selenium.Keys"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Exsiting_Colony_Block_Master_Records"/>
-    <fullyQualifiedTypeName name="java.util.ArrayList"/>
     <fullyQualifiedTypeName name="java.util.Collections"/>
+    <fullyQualifiedTypeName name="java.util.Map"/>
+    <fullyQualifiedTypeName name="java.util.HashMap"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.TravelApplicationDetails"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.TravelBookingDetails"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.TravelAdvanceDetails"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.TravelAgendaDetails"/>
+    <fullyQualifiedTypeName name="org.testng.annotations.AfterClass"/>
+    <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.Travel_Help_Desk_Add_Records"/>
+    <fullyQualifiedTypeName name="java.lang.Thread"/>
+    <fullyQualifiedTypeName name="All_Travel_Module_Creation_Data_Classes.Travel_User_Details"/>
+    <fullyQualifiedTypeName name="All_Travel_Module_Creation_Data_Classes.Travel_Settlement_Application_Data.GetTravel_Settlement_Details"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
 </qualifiedTypeNameHistroy>

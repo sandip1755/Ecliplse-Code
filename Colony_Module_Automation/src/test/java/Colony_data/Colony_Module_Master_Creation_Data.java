@@ -653,4 +653,49 @@ public class Colony_Module_Master_Creation_Data {
 
 	}	
 
+	public static class Electricity_Unit_Rate_Master{
+		
+		static Sheet Electricity_Unit_Rate_Master = ex.ColonyModuleAdminGetSheet("Electricity_Unit_Rate_Master");
+
+		//// TODO Colony_Master data 
+
+		private static int Branch_Name_Column = 0;
+		private static int Active_Status_Column = 1;
+
+		public static void get_Total_Branches_Count(int records) throws Exception {
+			Electricity_Unit_Rate_Master.getRow(1).createCell(1).setCellValue(records);
+			ex.ColonyModuleAdminFileWrite(); 
+		}
+		
+		public static void put_Branch_Name(int i, String BranchName) throws Exception {			
+			try {
+				Electricity_Unit_Rate_Master.getRow(i+2).createCell(Branch_Name_Column).setCellValue(BranchName);
+			} catch (Exception e) {
+				Electricity_Unit_Rate_Master.createRow(i+2);
+				Electricity_Unit_Rate_Master.getRow(i+2).createCell(Branch_Name_Column).setCellValue(BranchName);
+			}			
+			ex.ColonyModuleAdminFileWrite(); 
+		}
+		
+		public static void put_Branch_Status(int i, boolean BranchStatus) throws Exception {			
+			try {
+				Electricity_Unit_Rate_Master.getRow(i+2).createCell(Active_Status_Column).setCellValue(BranchStatus);
+			} catch (Exception e) {
+				Electricity_Unit_Rate_Master.createRow(i+2);
+				Electricity_Unit_Rate_Master.getRow(i+2).createCell(Active_Status_Column).setCellValue(BranchStatus);
+			}			
+			ex.ColonyModuleAdminFileWrite(); 
+		}
+
+		
+		
+
+
+		
+		
+		
+		
+	}
+	
+	
 }

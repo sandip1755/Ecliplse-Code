@@ -45,7 +45,7 @@ public class Colony_Master_Creation {
 		ds.ImpWait(5);
 
 		ds.xClick("//span[normalize-space()='Masters']");
-		ds.xClick("//span[normalize-space()='Job Master']");
+		ds.xClick("//span[normalize-space()='Colony Master']");
 		ds.xClick("//span[normalize-space()='Colony Master']");
 		List<String> ExistingColonyIDs = new ArrayList<String>();
 		List<String> ExistingColonyNames = new ArrayList<String>();
@@ -275,7 +275,7 @@ public class Colony_Master_Creation {
 		int lastAddedRecordsCount =0;
 		boolean duplicateValidation = false;
 		ds.xClick("//span[normalize-space()='Masters']");
-		ds.xClick("//span[normalize-space()='Job Master']");
+		ds.xClick("//span[normalize-space()='Colony Master']");
 		ds.xClick("//span[normalize-space()='Colony Block Master']");	
 
 
@@ -532,7 +532,7 @@ public class Colony_Master_Creation {
 		int lastAddedRecordsCount =0;
 		boolean duplicateValidation = false;
 		ds.xClick("//span[normalize-space()='Masters']");
-		ds.xClick("//span[normalize-space()='Job Master']");
+		ds.xClick("//span[normalize-space()='Colony Master']");
 		ds.xClick("//span[normalize-space()='Block Room Master']");	
 
 
@@ -787,9 +787,13 @@ public class Colony_Master_Creation {
 
 
 				if (colonyBlockMap.containsKey(Colony_Name) && colonyBlockMap.get(Colony_Name).contains(Block_Name)) {
+					try {
+						ds.ImpWait(0);
+						ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");
+						ds.ImpWait(3);
+					} catch (Exception e) {			}
 
-
-					ds.idSendkeys(Room_Capacity_ID, Room_Capacity);					
+					ds.idSendkeys(Room_Capacity_ID, Room_Capacity);				
 					ds.idSendkeys(Room_Rent_Perhead_ID, Room_Rent_Perhead);
 					ds.idSendkeys(Total_Room_Rent_ID, Total_Room_Rent);
 					Thread.sleep(1100);
@@ -1009,13 +1013,28 @@ public class Colony_Master_Creation {
 	}
 
 
-
-
-
 	public static void Assign_Block_Room() {
 
 	}
 
+	
+	public static void Electricity_Unit_Rate_Master_Creation() throws Exception {
+		ds.xClick("//span[normalize-space()='Masters']");
+		ds.xClick("//span[normalize-space()='Colony Master']");
+		ds.xClick("//span[normalize-space()='Unit Rate Master']");	
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	}
 
 
 

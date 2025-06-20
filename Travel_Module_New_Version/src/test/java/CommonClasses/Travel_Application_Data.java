@@ -120,6 +120,12 @@ public class Travel_Application_Data {
 		return Docuement_Recived_Status;
 	}
 
+	public static int get_Total_Travel_Approvers_count() throws Exception {
+		int TotalApprovers =0;
+		TotalApprovers =(int) Application_User_Details.getRow(8).getCell(2).getNumericCellValue();
+		return TotalApprovers;
+	}
+
 
 	///////////////////writing Application Details 
 

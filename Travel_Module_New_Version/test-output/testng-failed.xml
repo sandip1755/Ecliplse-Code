@@ -3,17 +3,26 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="ESS_Travel.ESS_Travel_Settlement_Application_Creation">
+      <class name="ESS_Travel.ESS_Travel_Application_Creation">
         <methods>
-          <include name="ESS_Travel_Settlement_Expense_Details_Adding"/>
-          <include name="ESS_Travel_Settlement_Travel_Booking_Details_Validation"/>
-          <include name="ESS_Travel_Settlement_Application_Submittion"/>
-          <include name="ESS_Travel_Settlement_Agenda_Details_Validation"/>
-          <include name="ESS_Travel_Settlement_ApplicantLogout"/>
-          <include name="ESS_Travel_Settlement_Pending_Side_Validation"/>
-          <include name="ESS_Travel_Settlement_Applicant_Login"/>
+          <include name="ESS_Advance_Agenda_Details_Creation"/>
+          <include name="ESS_Booking_Details_Creation"/>
+          <include name="Admin_side_Travel_Advance_Agenda_Details_Validation"/>
+          <include name="Admin_Travel_Application_Navigation"/>
+          <include name="ESS_Applicant_Profile_Data_Validation"/>
+          <include name="Admin_side_Travel_Records_Validation"/>
+          <include name="Existing_Tavel_Tickets_Storing"/>
+          <include name="Admin_Logout"/>
+          <include name="Admin_side_User_Details_Validation"/>
+          <include name="ESS_Travel_Details_Creation"/>
+          <include name="ESS_Applicant_LogOut"/>
+          <include name="ESS_Saving_Travel_Application"/>
+          <include name="Admin_side_Travel_Booking_Records_Validation"/>
+          <include name="Admin_Login"/>
+          <include name="ESS_Applicant_Login"/>
+          <include name="Admin_Travel_Application_Finding"/>
         </methods>
-      </class> <!-- ESS_Travel.ESS_Travel_Settlement_Application_Creation -->
+      </class> <!-- ESS_Travel.ESS_Travel_Application_Creation -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Command line suite]">
+  <test thread-count="5" name="Command line test(failed)">
+    <classes>
+      <class name="Travel_Payment_Process.Admin_Advance_Payment_Process">
+        <methods>
+          <include name="Admin_Side_Travel_Advance_Payment_Approver_Login"/>
+          <include name="Admin_Side_Approved_Travel_Advance_Payment_Validation"/>
+          <include name="Admin_Side_Travel_Advance_Payment_Process_Approval"/>
+        </methods>
+      </class> <!-- Travel_Payment_Process.Admin_Advance_Payment_Process -->
+    </classes>
+  </test> <!-- Command line test(failed) -->
+</suite> <!-- Failed suite [Command line suite] -->

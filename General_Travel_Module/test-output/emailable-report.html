@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>TestNG Report</title>
+<style type="text/css">table {margin-bottom:10px;border-collapse:collapse;empty-cells:show}th,td {border:1px solid #009;padding:.25em .5em}th {vertical-align:bottom}td {vertical-align:top}table a {font-weight:bold}.stripe td {background-color: #E6EBF9}.num {text-align:right}.passedodd td {background-color: #3F3}.passedeven td {background-color: #0A0}.skippedodd td {background-color: #DDD}.skippedeven td {background-color: #CCC}.failedodd td,.attn {background-color: #F33}.failedeven td,.stripe .attn {background-color: #D00}.stacktrace {white-space:pre;font-family:monospace}.totop {font-size:85%;text-align:center;border-bottom:2px solid #000}.invisible {display:none}</style>
+</head>
+<body>
+<table>
+<tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
+<tr><th colspan="7">Default suite</th></tr>
+<tr><td><a href="#t0">Default test</a></td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">49,268</td><td></td><td></td></tr>
+</table>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="7">Travel_Application_Approval.ESS_Travel_Application_Approval</td><td><a href="#m0">ESSTravel_App_Approval_Booking_Details_Validation</a></td><td rowspan="1">1750425936794</td><td rowspan="1">21548</td></tr><tr class="passedeven"><td><a href="#m1">ESS_Travel_App_Approval_Advance_Details_Validation</a></td><td rowspan="1">1750425958345</td><td rowspan="1">1825</td></tr><tr class="passedeven"><td><a href="#m2">ESS_Travel_App_Approval_Agenda_Details_Validation</a></td><td rowspan="1">1750425960172</td><td rowspan="1">832</td></tr><tr class="passedeven"><td><a href="#m3">ESS_Travel_App_Approver_Login</a></td><td rowspan="1">1750425911877</td><td rowspan="1">9859</td></tr><tr class="passedeven"><td><a href="#m4">ESS_Travel_App_Duplication_Validation_and_Application_Selection</a></td><td rowspan="1">1750425921754</td><td rowspan="1">2074</td></tr><tr class="passedeven"><td><a href="#m5">ESS_Travel_App_Records_Validation</a></td><td rowspan="1">1750425928239</td><td rowspan="1">8550</td></tr><tr class="passedeven"><td><a href="#m6">ESS_Travel_Applicant_Profile_Validation</a></td><td rowspan="1">1750425923835</td><td rowspan="1">4399</td></tr></tbody>
+</table>
+<h2>Default test</h2><h3 id="m0">Travel_Application_Approval.ESS_Travel_Application_Approval#ESSTravel_App_Approval_Booking_Details_Validation</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">ESSTravel_App_Approval_Booking_Details_Validation failed due to: In 2 Travel records the booking details was showing Wrong for the Cab Booking Detail  Because 
+ Expected :
+ Actual    :20/06/2025
+ In 2 Travel records the booking details for Cab was not showing Properly<br/>ESSTravel_App_Approval_Booking_Details_Validation failed due to: In 9 Travel records the booking details was showing Wrong for the Cab Booking Detail  Because 
+ Expected :
+ Actual    :20/06/2025
+ In 9 Travel records the booking details for Cab was not showing Properly</div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: ESSTravel_App_Approval_Booking_Details_Validation: In 9 Travel records the booking details was showing Wrong for the Cab Booking Detail  due to 
+ Expected :
+ Actual    :20/06/2025
+ In 9 Travel records the booking details for Cab was not showing Properly
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:968)
+	at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:795)
+	at Travel_Application_Approval.ESS_Travel_Application_Approval.ESSTravel_App_Approval_Booking_Details_Validation(ESS_Travel_Application_Approval.java:585)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">Travel_Application_Approval.ESS_Travel_Application_Approval#ESS_Travel_App_Approval_Advance_Details_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">Travel_Application_Approval.ESS_Travel_Application_Approval#ESS_Travel_App_Approval_Agenda_Details_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">Travel_Application_Approval.ESS_Travel_Application_Approval#ESS_Travel_App_Approver_Login</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">Travel_Application_Approval.ESS_Travel_Application_Approval#ESS_Travel_App_Duplication_Validation_and_Application_Selection</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">Travel_Application_Approval.ESS_Travel_Application_Approval#ESS_Travel_App_Records_Validation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">Travel_Application_Approval.ESS_Travel_Application_Approval#ESS_Travel_Applicant_Profile_Validation</h3><table class="result"><tr><th>Messages</th></tr><tr><td><div class="messages">ESS_Travel_Applicant_Profile_Validation failed due to: User Profile data in travel Approver 1 side was not matching with Actual data  Because 
+ Exp_EmployeeName: Mr. ASHISH  BANSAL Actual EmployeeName: 5407 - Mr. ASHISH BANSAL</div></td></tr><tr><th>Expected Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: ESS_Travel_Applicant_Profile_Validation: User Profile data in travel Approver 1 side was not matching with Actual data  due to 
+ Exp_EmployeeName: Mr. ASHISH  BANSAL Actual EmployeeName: 5407 - Mr. ASHISH BANSAL
+	at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:968)
+	at Travel_Application_Approval.ESS_Travel_Application_Approval.ESS_Travel_Applicant_Profile_Validation(ESS_Travel_Application_Approval.java:276)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+	at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+	at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+	at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+	at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+	at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:770)
+	at org.testng.TestRunner.run(TestRunner.java:591)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+	at org.testng.TestNG.runSuites(TestNG.java:1032)
+	at org.testng.TestNG.run(TestNG.java:1000)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+</body>
+</html>

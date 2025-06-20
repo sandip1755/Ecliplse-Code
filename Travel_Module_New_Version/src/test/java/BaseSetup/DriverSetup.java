@@ -679,8 +679,8 @@ public class DriverSetup {
 	public void XpWaitInVisible(int time, String xpath) {
 		XpWaitVisible(time,xpath);
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(xpath)));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
+		wait.until(ExpectedConditions.invisibilityOf(driver.findElement(By.xpath(xpath))));
+		//((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 	}
 
 	public void idWaitClickable(int time, String id) {
@@ -1156,10 +1156,10 @@ public class DriverSetup {
 	}
 
 	public void idSelectDate(String id, Date date ) throws Exception {
-		DriverSetup ds= new DriverSetup();
-		int day=ds.getDay(date);
-		int month=ds.getMonth(date);
-		int year=ds.getYear(date);
+		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		int day=Date.getDayOfMonth();
+		int month=Date.getMonthValue();
+		int year=Date.getYear();
 
 		driver.findElement(By.id(id)).click();
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
@@ -1188,10 +1188,11 @@ public class DriverSetup {
 	}
 
 	public void xSelectDate(String xPath, Date date ) throws Exception {
-		DriverSetup ds= new DriverSetup();
-		int day=ds.getDay(date);
-		int month=ds.getMonth(date);
-		int year=ds.getYear(date);
+		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		int day=Date.getDayOfMonth();
+		int month=Date.getMonthValue();
+		int year=Date.getYear();
+
 
 		driver.findElement(By.xpath(xPath)).click();
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xPath)));
@@ -1219,10 +1220,11 @@ public class DriverSetup {
 
 
 	public  String DateToString(Date date) {
-		DriverSetup ds= new DriverSetup();
-		int day=ds.getDay(date);
-		int month=ds.getMonth(date);
-		int year=ds.getYear(date);
+		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		int day=Date.getDayOfMonth();
+		int month=Date.getMonthValue();
+		int year=Date.getYear();
+
 
 		String Day="";
 		String Month="";
@@ -1504,26 +1506,6 @@ public class DriverSetup {
 		}
 		//	System.out.println("The Number from Text is: "+c);
 		return Integer.valueOf(c);
-	}
-
-
-
-	public int getDay(Date date) {
-		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-		int day=Date.getDayOfMonth();
-		return day;
-	}
-
-	public int getMonth(Date date) {
-		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-		int month=Date.getMonthValue();
-		return month;
-	}
-
-	public int getYear(Date date) {
-		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-		int year=Date.getYear();
-		return year;
 	}
 
 

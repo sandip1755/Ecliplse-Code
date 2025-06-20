@@ -2,16 +2,16 @@
 <testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-06-02T19:22:56 IST" name="Default suite" finished-at="2025-06-02T19:25:22 IST" duration-ms="146589">
+  <suite started-at="2025-06-11T16:45:56 IST" name="Default suite" finished-at="2025-06-11T16:58:04 IST" duration-ms="727136">
     <groups>
     </groups>
-    <test started-at="2025-06-02T19:22:56 IST" name="Default test" finished-at="2025-06-02T19:25:22 IST" duration-ms="146589">
+    <test started-at="2025-06-11T16:45:56 IST" name="Default test" finished-at="2025-06-11T16:58:04 IST" duration-ms="727136">
       <class name="Masters_Creation.Colony_Master_Creation">
-        <test-method signature="Admin_Login()[pri:1, instance:Masters_Creation.Colony_Master_Creation@581918f6]" started-at="2025-06-02T19:22:56 IST" name="Admin_Login" finished-at="2025-06-02T19:23:07 IST" duration-ms="10776" status="PASS">
+        <test-method signature="Admin_Login()[pri:1, instance:Masters_Creation.Colony_Master_Creation@20a47036]" started-at="2025-06-11T16:45:57 IST" name="Admin_Login" finished-at="2025-06-11T16:46:10 IST" duration-ms="13744" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Admin_Login -->
-        <test-method signature="Block_Room_Master_Creation()[pri:2, instance:Masters_Creation.Colony_Master_Creation@581918f6]" started-at="2025-06-02T19:23:07 IST" name="Block_Room_Master_Creation" finished-at="2025-06-02T19:25:22 IST" depends-on-methods="Masters_Creation.Colony_Master_Creation.Admin_Login" duration-ms="135650" status="PASS">
+        <test-method signature="Block_Room_Master_Creation()[pri:2, instance:Masters_Creation.Colony_Master_Creation@20a47036]" started-at="2025-06-11T16:46:10 IST" name="Block_Room_Master_Creation" finished-at="2025-06-11T16:58:04 IST" depends-on-methods="Masters_Creation.Colony_Master_Creation.Admin_Login" duration-ms="713253" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Block_Room_Master_Creation -->

@@ -618,7 +618,7 @@ public class Travel_Help_Desk_Approval {
 
 	}
 
-	//@Test(priority = 3, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+	@Test(priority = 3, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Booking_Details_Adding() throws Exception {
 		ds.xClick("//td[contains(text(),'Travel Details')]"); // click on the tab
 		int TotalBookingRecords =Travel_Help_Desk_Add_Records.get_Total_Travel_Booking_Records();
@@ -629,7 +629,7 @@ public class Travel_Help_Desk_Approval {
 
 	}
 
-	//@Test(priority = 4, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+	@Test(priority = 4, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Approval() throws Exception {
 		ds.ImpWait(5);
 
@@ -789,7 +789,7 @@ public class Travel_Help_Desk_Approval {
 
 	}
 
-	//@Test(priority = 5, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+	@Test(priority = 5, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Logout() {
 		ds.ImpWait(5);
 

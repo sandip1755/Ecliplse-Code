@@ -712,7 +712,7 @@ public class ESS_Travel_Application_Creation {
 			}
 		}
 
-		int[] RecordsWiseBookingDetailsAdded= {0,0,0,0,0,0,0,0,0,0};
+		//int[] RecordsWiseBookingDetailsAdded= {0,0,0,0,0,0,0,0,0,0};
 
 		int Total_Booking_Details= Travel_Application_Data.get_Total_Travel_Booking_Records();
 
@@ -726,7 +726,7 @@ public class ESS_Travel_Application_Creation {
 
 			activeRow=activeRow+1;
 			int TravelRecordFor=Travel_Application_Data.get_Current_Travel_Booking_Record(i);
-			RecordsWiseBookingDetailsAdded[TravelRecordFor-1] = RecordsWiseBookingDetailsAdded[TravelRecordFor-1]+1;
+			//RecordsWiseBookingDetailsAdded[TravelRecordFor-1] = RecordsWiseBookingDetailsAdded[TravelRecordFor-1]+1;
 
 
 			ds.xClick("(//div[@id='ctl00_ContentPlaceHolder3_trTravelDetail']//table)[3]/tbody/tr["+(1+TravelRecordFor)+"]/td["+Booking_Details_Column+"]/div");

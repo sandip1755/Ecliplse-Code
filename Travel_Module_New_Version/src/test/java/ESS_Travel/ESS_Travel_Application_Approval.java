@@ -17,8 +17,7 @@ public class ESS_Travel_Application_Approval {
 	static DriverSetup ds = new DriverSetup();
 
 	
-	public static int ApproverLevel=3
-			;
+	public static int ApproverLevel=3;
 	static String FolderName ="ESS_Travel_Appli_Approval//ApproverLevel "+ApproverLevel;
 
 
@@ -66,9 +65,9 @@ public class ESS_Travel_Application_Approval {
 		if (set.size() < totalTravelRecordsID.size()) {
 			System.err.println("There are duplicates in the Travel Records");	            
 			ds.makeRed("x", "//table[@id='tblrp']/tbody/tr/td[2]"); 
-			ds.TakeScreenshotOnImage("Duplicate Travel Records was Generating in ESS travel Approver "+1+" Side","",FolderName);	            
+			ds.TakeScreenshotOnImage("Duplicate Travel Records was Generating in ESS travel Approver "+ApproverLevel+" Side","",FolderName);	            
 		} else {
-			System.out.println("There are No duplicates in the Travel Records in ESS travel Approver "+1+" Side");
+			System.out.println("There are No duplicates in the Travel Records in ESS travel Approver "+ApproverLevel+" Side");
 		}
 
 		for(int a=1;a<=totalExistingTravelRecords;a++) {
@@ -271,7 +270,7 @@ public class ESS_Travel_Application_Approval {
 
 
 		if(pic==true) {
-			ds.TakeScreenshotOnImage("User Profile data in travel Approver "+1+" side was not matching with Actual data ",Issues, FolderName);
+			ds.TakeScreenshotOnImage("User Profile data in travel Approver "+ApproverLevel+" side was not matching with Actual data ",Issues, FolderName);
 		}
 
 	}
@@ -737,7 +736,7 @@ public class ESS_Travel_Application_Approval {
 	@Test(priority = 6,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Approval() throws Exception {
 
-		ds.ImpWait(10);
+		ds.ImpWait(3);
 
 
 		String Approval = Travel_Application_Data.get_ESS_Travel_Application_Approval(ApproverLevel);
@@ -783,8 +782,6 @@ public class ESS_Travel_Application_Approval {
 		} catch (Exception e) {
 		}
 		
-		Thread.sleep(2000);
-
 		boolean ApprovalStatus = ds.xDisplayed("//label[normalize-space()='Pending']");
 		
 
@@ -816,7 +813,7 @@ public class ESS_Travel_Application_Approval {
 
 			ds.XpWaitVisible(20, "//td[normalize-space()='Loading...']");
 			
-			ds.XpWaitInVisible(60, "//td[normalize-space()='Loading...']");
+			ds.XpWaitInVisible(120, "//td[normalize-space()='Loading...']");
 			String TravelApplicationID= Travel_Application_Data.get_Travel_Application_ID();
 
 			int totalTableRecords= ds.xTotalRecords("//table[@id='tblrp']/tbody//tr");

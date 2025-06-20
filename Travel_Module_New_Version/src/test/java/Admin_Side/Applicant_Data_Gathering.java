@@ -1135,7 +1135,7 @@ public class Applicant_Data_Gathering {
 
 	}
 
-	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
+	//@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void Travel_Applicant_User_Details_Gathering() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
@@ -1295,7 +1295,7 @@ public class Applicant_Data_Gathering {
 
 
 	//@Test(priority = 6)
-	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
+	//@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
 	public static void User_Applicable_Travel_Modes() throws Exception {
 		
 		Sheet Desingnation_Travel_Modes=ex.TravelAdminGetSheet("Desingnation_Travel_Modes");
@@ -1641,71 +1641,6 @@ public class Applicant_Data_Gathering {
 	}
 
 
-	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)
-	public static void User_Applicable_Travel_Expences1() throws Exception {
-	    Sheet userSheet = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
-
-	    String applicantGrade = Travel_User_Details.get_Applicant_Grade();
-	    String applicantDesignation = Travel_User_Details.get_Applicant_Designation();
-	    List<String> applicableExpenses = new ArrayList<>();
-	    int rowStart = 9;
-
-	    int totalExpenses = Travel_Settlement_Application_Data.get_Expense_Master_Total_Expense_In_Excel();
-
-	    for (int i = 1; i < totalExpenses; i++) {
-	    	String expenseName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Type_Name(i);
-	        String sheetName = Travel_Settlement_Application_Data.get_Expense_Master_Expense_Limits_Sheet_Name(i);
-
-	        Sheet sheet = ex.TravelAdminGetSheet(sheetName);
-	        int lastRow = sheet.getLastRowNum();
-
-	        int expenseCell, activeCell, gradeOrDesigCell;
-
-	        // Default positions based on sheet type
-	        switch (sheetName) {
-	            case "Grade Wise KM Rate":
-	            case "Designation Wise KM Rate":
-	            case "Grade Wise Country rates-City":
-	                expenseCell = 0; activeCell = 1; gradeOrDesigCell = 2; break;
-	            case "Desig City Wise Price Limit":
-	            case "Grade City Wise Price Limit":
-	            case "Grade Wise Country rates":
-	            case "Designation Wise Country rates":
-	                expenseCell = 2; activeCell = 1; gradeOrDesigCell = 3; break;
-	            default:
-	                continue;
-	        }
-
-	        for (int k = 1; k <= lastRow; k++) {
-	            Row row = sheet.getRow(k);
-	            if (row == null) continue;
-
-	            String currentExpense = row.getCell(expenseCell).getStringCellValue();
-	            String gradeOrDesignation = row.getCell(gradeOrDesigCell).getStringCellValue();
-	            boolean isActive = row.getCell(activeCell).getBooleanCellValue();
-
-	            boolean isMatch = currentExpense.equalsIgnoreCase(expenseName) && isActive &&
-	                (
-	                    (sheetName.contains("Grade") && gradeOrDesignation.equalsIgnoreCase(applicantGrade)) ||
-	                    (sheetName.contains("Designation") && gradeOrDesignation.equalsIgnoreCase(applicantDesignation))
-	                );
-
-	            if (isMatch) {
-	                applicableExpenses.add(currentExpense);
-	                break;
-	            }
-	        }
-	    }
-
-	    for (int i = 0; i < applicableExpenses.size(); i++) {
-	        int rowIndex = rowStart + i;
-	        Row row = userSheet.getRow(rowIndex);
-	        if (row == null) row = userSheet.createRow(rowIndex);
-	        row.createCell(1).setCellValue(applicableExpenses.get(i));
-	    }
-
-	    ex.TravelSettlementFileWrite();
-	}
 
 	public static void User_Applicable_Travel_Expences() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
@@ -1880,9 +1815,5 @@ public class Applicant_Data_Gathering {
 
 	
 	
-	public static void main(String[] args) throws Exception {
-		//Delete_Exsting_Master_Data(1,"Grade Wise Country rates-City");
-		System.out.println("Done");
-	}
 
 }

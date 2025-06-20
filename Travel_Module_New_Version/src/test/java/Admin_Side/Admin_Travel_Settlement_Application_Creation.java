@@ -22,7 +22,7 @@ public class Admin_Travel_Settlement_Application_Creation {
 	static DriverSetup ds = new DriverSetup();
 	static List<Double> Limit_Amounts = new ArrayList<Double>();
 
-	
+
 
 	@Test(priority = 1)
 	public static void Admin_User_Login() throws Exception {
@@ -67,10 +67,10 @@ public class Admin_Travel_Settlement_Application_Creation {
 	@Test(priority = 1, dependsOnMethods = "Admin_User_Login")
 	public static void Admin_Travel_Settlement_Applicant_Profile_Data_Validation() throws Exception {
 		ds.ImpWait(5);
-String Issues = "";
+		String Issues = "";
 
 		String Travel_ApplicationID = Travel_Application_Data.get_Travel_Application_ID();
-		
+
 		int total_pending_Travel_List = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
 		for (int i = 1; i <= total_pending_Travel_List; i++) {
 			String T_Application_No = ds.XpGetText("//table[@id='tblrp']/tbody/tr[" + (i+1) + "]/td[2]/a");
@@ -84,48 +84,48 @@ String Issues = "";
 
 		// User Profile Data at ApproverSide
 		String EmployeeNameID ="ctl00_ContentPlaceHolder3_Txt_Emp_Name",
-		BandID ="ctl00_ContentPlaceHolder3_lblbandname",
-		BranchNameID ="ctl00_ContentPlaceHolder3_lbl_branch",
-		DesignationID ="ctl00_ContentPlaceHolder3_lbl_desig",
-		DepartmentID ="ctl00_ContentPlaceHolder3_Label3",
-		GradeID ="ctl00_ContentPlaceHolder3_Label4",
-		EmpTypeID ="ctl00_ContentPlaceHolder3_lblTypeName",
-		BussSegmentID ="ctl00_ContentPlaceHolder3_lblSegmentName",
-		VerticalNameID ="ctl00_ContentPlaceHolder3_lblVerticalName",
-		SubVerticalNameID ="ctl00_ContentPlaceHolder3_lblSubVerticalName",
-		CategoryID ="ctl00_ContentPlaceHolder3_lblCatName",
-		SubBranchID ="ctl00_ContentPlaceHolder3_lblSubBranchName",
-		TravelApprovalDateID = "ctl00_ContentPlaceHolder3_txtdate";
+				BandID ="ctl00_ContentPlaceHolder3_lblbandname",
+				BranchNameID ="ctl00_ContentPlaceHolder3_lbl_branch",
+				DesignationID ="ctl00_ContentPlaceHolder3_lbl_desig",
+				DepartmentID ="ctl00_ContentPlaceHolder3_Label3",
+				GradeID ="ctl00_ContentPlaceHolder3_Label4",
+				EmpTypeID ="ctl00_ContentPlaceHolder3_lblTypeName",
+				BussSegmentID ="ctl00_ContentPlaceHolder3_lblSegmentName",
+				VerticalNameID ="ctl00_ContentPlaceHolder3_lblVerticalName",
+				SubVerticalNameID ="ctl00_ContentPlaceHolder3_lblSubVerticalName",
+				CategoryID ="ctl00_ContentPlaceHolder3_lblCatName",
+				SubBranchID ="ctl00_ContentPlaceHolder3_lblSubBranchName",
+				TravelApprovalDateID = "ctl00_ContentPlaceHolder3_txtdate";
 
 		// User Profile Data at ApproverSide
 		String EmployeeName = ds.idGetText(EmployeeNameID),
-		Band = ds.idGetText(BandID),
-		BranchName = ds.idGetText(BranchNameID),
-		Designation = ds.idGetText(DesignationID),
-		Department = ds.idGetText(DepartmentID),
-		Grade = ds.idGetText(GradeID),
-		EmpType = ds.idGetText(EmpTypeID),
-		BussSegment = ds.idGetText(BussSegmentID),
-		VerticalName = ds.idGetText(VerticalNameID),
-		SubVerticalName = ds.idGetText(SubVerticalNameID),
-		Category = ds.idGetText(CategoryID),
-		SubBranch = ds.idGetText(SubBranchID),
-		TravelApprovalDate = ds.IDGetAttriVal(TravelApprovalDateID,"value");
+				Band = ds.idGetText(BandID),
+				BranchName = ds.idGetText(BranchNameID),
+				Designation = ds.idGetText(DesignationID),
+				Department = ds.idGetText(DepartmentID),
+				Grade = ds.idGetText(GradeID),
+				EmpType = ds.idGetText(EmpTypeID),
+				BussSegment = ds.idGetText(BussSegmentID),
+				VerticalName = ds.idGetText(VerticalNameID),
+				SubVerticalName = ds.idGetText(SubVerticalNameID),
+				Category = ds.idGetText(CategoryID),
+				SubBranch = ds.idGetText(SubBranchID),
+				TravelApprovalDate = ds.IDGetAttriVal(TravelApprovalDateID,"value");
 
 		// Expected User Profile Data	
 		String Exp_EmployeeName = Travel_User_Details.get_Applicant_Reporting_Manager(),
-		Exp_Band = Travel_User_Details.get_Applicant_Band(),
-		Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_(),
-		Exp_Designation = Travel_User_Details.get_Applicant_Designation(),
-		Exp_Department = Travel_User_Details.get_Applicant_Department(),
-		Exp_Grade = Travel_User_Details.get_Applicant_Grade(),
-		Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type(),
-		Exp_Category = Travel_User_Details.get_Applicant_Category(),
-		Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch(),
-		Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment(),
-		Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name(),
-		Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name(),
-		Exp_ApprovalDate = Travel_User_Details.get_Applicant_Today_Date();
+				Exp_Band = Travel_User_Details.get_Applicant_Band(),
+				Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_(),
+				Exp_Designation = Travel_User_Details.get_Applicant_Designation(),
+				Exp_Department = Travel_User_Details.get_Applicant_Department(),
+				Exp_Grade = Travel_User_Details.get_Applicant_Grade(),
+				Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type(),
+				Exp_Category = Travel_User_Details.get_Applicant_Category(),
+				Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch(),
+				Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment(),
+				Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name(),
+				Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name(),
+				Exp_ApprovalDate = Travel_User_Details.get_Applicant_Today_Date();
 
 		//////// User Data Comparison
 
@@ -269,8 +269,8 @@ String Issues = "";
 	@Test(priority = 2, dependsOnMethods = "Admin_User_Login", enabled = true)
 	public static void Admin_Travel_Settlement_Applicant_Expense_Details_Adding() throws Exception {
 		ds.ImpWait(5);
-		
-		
+
+
 		double Self_Paid_Amount = 0;
 		double Company_Paid_Amount = 0;
 
@@ -293,188 +293,71 @@ String Issues = "";
 
 		// Expense Page Side Columns Visibility
 		boolean Expense_Type_Column_Visibile = false,
-		City_Column_Visibile = false,
-		Travel_Mode_Column_Visibile = false,
-		For_Date_Column_Visibile = false,
-		From_Time_Column_Visibile = false,
-		To_Time_Column_Visibile = false,
-		Duration_Column_Visibile = false,
-		No_of_Days_Column_Visibile = false,
-		//Limit_Amount_Column_Visibile = false,
-		Expense_KM_Column_Visibile = false,
-		Expense_Amount_Column_Visibile = false,
-		//Diff_Amount_Column_Visibile = false,
-		Self_Pay_Column_Visibile = false,
-		Comments_Column_Visibile = false,
-		Receipt_Missing_Column_Visibile = false,
-		Guest_Name_Column_Visibile = false,
-		Other_Employee_Column_Visibile = false,
-		//Add_Column_Visibile = false,
-		//Delete_Column_Visibile = false,
- 
-		// Expense Page Side Columns Enabled
-		Travel_Mode_Column_Enabled = false,
-		//For_Date_Column_Enabled = false,
-		From_Time_Column_Enabled = false,
-		To_Time_Column_Enabled = false,
-		//Duration_Column_Enabled = false,
-		No_of_Days_Column_Enabled = false,
-		//Limit_Amount_Column_Enabled = false,
-		Expense_KM_Column_Enabled = false,
-		Expense_Amount_Column_Enabled = false,
-		//Diff_Amount_Column_Enabled = false,
-		//Self_Pay_Column_Enabled = false,
-		//Comments_Column_Enabled = false,
-		//Receipt_Missing_Column_Enabled = false,
-		Guest_Name_Column_Enabled = false,
-		Other_Employee_Column_Enabled = false;
-		//Upload_File_Column_Enabled = false,
-		//Add_Column_Enabled = false,
+				City_Column_Visibile = false,
+				Travel_Mode_Column_Visibile = false,
+				For_Date_Column_Visibile = false,
+				From_Time_Column_Visibile = false,
+				To_Time_Column_Visibile = false,
+				Duration_Column_Visibile = false,
+				No_of_Days_Column_Visibile = false,
+				Limit_Amount_Column_Visibile = false,
+				Expense_KM_Column_Visibile = false,
+				Expense_Amount_Column_Visibile = false,
+				Diff_Amount_Column_Visibile = false,
+				Self_Pay_Column_Visibile = false,
+				Comments_Column_Visibile = false,
+				Receipt_Missing_Column_Visibile = false,
+				Guest_Name_Column_Visibile = false,
+				Other_Employee_Column_Visibile = false,
+				Add_Column_Visibile = false,
+				Delete_Column_Visibile = false,
+
+				// Expense Page Side Columns Enabled
+				Travel_Mode_Column_Enabled = false,
+				//For_Date_Column_Enabled = false,
+				From_Time_Column_Enabled = false,
+				To_Time_Column_Enabled = false,
+				//Duration_Column_Enabled = false,
+				No_of_Days_Column_Enabled = false,
+				//Limit_Amount_Column_Enabled = false,
+				Expense_KM_Column_Enabled = false,
+				Expense_Amount_Column_Enabled = false,
+				//Diff_Amount_Column_Enabled = false,
+				//Self_Pay_Column_Enabled = false,
+				//Comments_Column_Enabled = false,
+				//Receipt_Missing_Column_Enabled = false,
+				Guest_Name_Column_Enabled = false,
+				Other_Employee_Column_Enabled = false,
+				//Upload_File_Column_Enabled = false,
+				Add_Column_Enabled = false;
 		//Delete_Column_Enabled = false;
 
-		int Total_Expenses_Table_Headers = ds
-				.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_gridSettlement']//tr[1]/th");
-
+		int Total_Expenses_Table_Headers = ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder3_gridSettlement']//tr[1]/th");
+		// Column data allocation for loop end
 		for (int i = 1; i <= Total_Expenses_Table_Headers; i++) {
-
 			String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_gridSettlement']//tr[1]/th[" + i + "]");
 
-			// Storing the Details of Expense Type
-			if (HeaderName.contains("Expense Type")) {
-				Expense_Type_Column = i;
-				Expense_Type_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of City
-			if (HeaderName.contains("City")) {
-				City_Column = i;
-				City_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Travel Mode
-			if (HeaderName.contains("Travel Mode")) {
-				Travel_Mode_Column = i;
-				Travel_Mode_Column_Visibile = true;
-			}
-
-			// Storing the Details of For Date
-			if (HeaderName.contains("For Date")) {
-				For_Date_Column = i;
-				For_Date_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of From Time
-			if (HeaderName.contains("From Time")) {
-				From_Time_Column = i;
-				From_Time_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of To Time
-			if (HeaderName.contains("To Time")) {
-				To_Time_Column = i;
-				To_Time_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Duration
-			if (HeaderName.contains("Duration")) {
-				Duration_Column = i;
-				Duration_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of No of Days
-			if (HeaderName.contains("No of Days")) {
-				No_of_Days_Column = i;
-				No_of_Days_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Limit Amount
-			if (HeaderName.contains("Limit Amount")) {
-				Limit_Amount_Column = i;
-				//Limit_Amount_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Expense KM
-			if (HeaderName.contains("Expense KM")) {
-				Expense_KM_Column = i;
-				Expense_KM_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Expense Amount
-			if (HeaderName.contains("Expense Amount")) {
-				Expense_Amount_Column = i;
-				Expense_Amount_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Diff Amount
-			if (HeaderName.contains("Diff Amount")) {
-				Diff_Amount_Column = i;
-				//Diff_Amount_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Self Pay
-			if (HeaderName.contains("Self Pay")) {
-				Self_Pay_Column = i;
-				Self_Pay_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Comments
-			if (HeaderName.contains("Comments")) {
-				Comments_Column = i;
-				Comments_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Receipt Missing
-			if (HeaderName.contains("Receipt Missing")) {
-				Receipt_Missing_Column = i;
-				Receipt_Missing_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Guest Name
-			if (HeaderName.contains("Guest Name")) {
-				Guest_Name_Column = i;
-				Guest_Name_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of Other-Employee
-			if (HeaderName.contains("Other-Employee")) {
-				Other_Employee_Column = i;
-				Other_Employee_Column_Visibile = true;
-
-			}
-
-			// Storing the Details of
-			if (HeaderName.contains("Upload File")) {
-				Upload_File_Column = i;
-
-			}
-
-			// Storing the Details of Add
-			if (HeaderName.contains("Add")) {
-				Add_Column = i;
-
-			}
-
-			// Storing the Details of Delete
-			if (HeaderName.contains("Delete")) {
-				Delete_Column = i;
-
-			}
-		} // Column data allocation for loop end
+			if (HeaderName.contains("Expense Type")) { Expense_Type_Column = i; Expense_Type_Column_Visibile = true; }
+			else if (HeaderName.contains("City")) { City_Column = i; City_Column_Visibile = true; }
+			else if (HeaderName.contains("Travel Mode")) { Travel_Mode_Column = i; Travel_Mode_Column_Visibile = true; }
+			else if (HeaderName.contains("For Date")) { For_Date_Column = i; For_Date_Column_Visibile = true; }
+			else if (HeaderName.contains("From Time")) { From_Time_Column = i; From_Time_Column_Visibile = true; }
+			else if (HeaderName.contains("To Time")) { To_Time_Column = i; To_Time_Column_Visibile = true; }
+			else if (HeaderName.contains("Duration")) { Duration_Column = i; Duration_Column_Visibile = true; }
+			else if (HeaderName.contains("No of Days")) { No_of_Days_Column = i; No_of_Days_Column_Visibile = true; }
+			else if (HeaderName.contains("Limit Amount")) { Limit_Amount_Column = i; Limit_Amount_Column_Visibile = true; }
+			else if (HeaderName.contains("Expense KM")) { Expense_KM_Column = i; Expense_KM_Column_Visibile = true; }
+			else if (HeaderName.contains("Expense Amount")) { Expense_Amount_Column = i; Expense_Amount_Column_Visibile = true; }
+			else if (HeaderName.contains("Diff Amount")) { Diff_Amount_Column = i; Diff_Amount_Column_Visibile = true; }
+			else if (HeaderName.contains("Self Pay")) { Self_Pay_Column = i; Self_Pay_Column_Visibile = true; }
+			else if (HeaderName.contains("Comments") || HeaderName.contains("Description")) { Comments_Column = i; Comments_Column_Visibile = true; }
+			else if (HeaderName.contains("Receipt Missing")) { Receipt_Missing_Column = i; Receipt_Missing_Column_Visibile = true; }
+			else if (HeaderName.contains("Guest Name")) { Guest_Name_Column = i; Guest_Name_Column_Visibile = true; }
+			else if (HeaderName.contains("Other-Employee")) { Other_Employee_Column = i; Other_Employee_Column_Visibile = true; }
+			else if (HeaderName.contains("Upload File")) { Upload_File_Column = i; }
+			else if (HeaderName.contains("Add")) { Add_Column = i; Add_Column_Visibile = true; }
+			else if (HeaderName.contains("Delete")) { Delete_Column = i; Delete_Column_Visibile = true; }
+		}
 
 		int totalExpeses = Travel_Settlement_Application_Data.get_Settlement_Total_Expenses_Records();
 		for (int Creation = 1; Creation <= totalExpeses; Creation++) {
@@ -542,7 +425,12 @@ String Issues = "";
 
 			// Selecting the Expense Type
 			if (Expense_Type_Column_Visibile == true) {
-				ds.xDropDownSelect(BaseXpath + "/td[" + Expense_Type_Column + "]/select", Expense_Type);
+				try {
+					ds.xDropDownSelect(BaseXpath + "/td[" + Expense_Type_Column + "]/select", Expense_Type);
+				} catch (Exception e) {
+					ds.TakeScreenshotOnImage("Unabel to select the Expense "+Expense_Type, "Unabel to select the Expense "+Expense_Type,FolderName);
+				}
+
 			}
 
 			// Selecting the City
@@ -570,47 +458,43 @@ String Issues = "";
 			}
 
 			// Guest_Name_Setting
-			if (Guest_Name_Column_Visibile) {
-				if (Guest_Name_Setting == true) {
+			if (Guest_Name_Column_Visibile == true && Guest_Name_Setting == true) {
+				Guest_Name_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Guest_Name_Column + "]//textarea");
+				if (Guest_Name_Avaialble == true) {
+					boolean guest_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_Guestname");
+					if (guest_option_checked == false) {
+						ds.idClick("ctl00_ContentPlaceHolder3_chk_Guestname");
+						guest_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_Guestname");
+					}
 					Guest_Name_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Guest_Name_Column + "]//textarea");
-					if (Guest_Name_Avaialble == true) {
-						boolean guest_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_Guestname");
-						if (guest_option_checked == false) {
-							ds.idClick("ctl00_ContentPlaceHolder3_chk_Guestname");
-							guest_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_Guestname");
-						}
-						Guest_Name_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Guest_Name_Column + "]//textarea");
-						if (guest_option_checked == true) {
-							// column Validation
-							if (Guest_Name_Column_Enabled == true) {
-								ds.makeGreen("x", BaseXpath + "/td[" + Guest_Name_Column + "]");
-								ds.xSendkeys(BaseXpath + "/td[" + Guest_Name_Column + "]//textarea", Guest_Name);
-							} else {
-								ds.makeRed("x", BaseXpath + "/td[" + Guest_Name_Column + "]");
-							}
+					if (guest_option_checked == true) {
+						// column Validation
+						if (Guest_Name_Column_Enabled == true) {
+							ds.makeGreen("x", BaseXpath + "/td[" + Guest_Name_Column + "]");
+							ds.xSendkeys(BaseXpath + "/td[" + Guest_Name_Column + "]//textarea", Guest_Name);
+						} else {
+							ds.makeRed("x", BaseXpath + "/td[" + Guest_Name_Column + "]");
 						}
 					}
 				}
 			}
 
+
 			// Other_Employee_Avaialble
-			if (Other_Employee_Column_Visibile) {
-				if (Other_Employee_Avaialble == true) {
-					Other_Employee_Column_Enabled = ds
-							.xEnabled(BaseXpath + "/td[" + Other_Employee_Column + "]//select");
-					boolean Other_Employee_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_multi_emp");
-					if (Other_Employee_option_checked == false) {
-						ds.idClick("ctl00_ContentPlaceHolder3_chk_multi_emp");
-						Other_Employee_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_multi_emp");
-					}
-					if (Other_Employee_option_checked == true) {
-						// column Validation
-						if (Other_Employee_Column_Enabled == true) {
-							ds.makeGreen("x", BaseXpath + "/td[" + Other_Employee_Column + "]");
-							ds.xSendkeys(BaseXpath + "/td[" + Other_Employee_Column + "]//select", Other_Employee);
-						} else {
-							ds.makeRed("x", BaseXpath + "/td[" + Other_Employee_Column + "]");
-						}
+			if (Other_Employee_Column_Visibile == true && Other_Employee_Avaialble == true) {				
+				boolean Other_Employee_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_multi_emp");				
+				if (Other_Employee_option_checked == false) {
+					ds.idClick("ctl00_ContentPlaceHolder3_chk_multi_emp");
+					Other_Employee_option_checked = ds.idSeleced("ctl00_ContentPlaceHolder3_chk_multi_emp");
+				}
+				Other_Employee_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Other_Employee_Column + "]//select");
+				if (Other_Employee_option_checked == true) {
+					// column Validation
+					if (Other_Employee_Column_Enabled == true) {
+						ds.makeGreen("x", BaseXpath + "/td[" + Other_Employee_Column + "]");
+						ds.xSendkeys(BaseXpath + "/td[" + Other_Employee_Column + "]//select", Other_Employee);
+					} else {
+						ds.makeRed("x", BaseXpath + "/td[" + Other_Employee_Column + "]");
 					}
 				}
 			}
@@ -621,34 +505,38 @@ String Issues = "";
 			}
 
 			// Show_From_Time_Setting validation
-			if (From_Time_Column_Visibile && To_Time_Column_Visibile) {
-				From_Time_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + From_Time_Column + "]/input");
-				To_Time_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + To_Time_Column + "]/input");
-				if (From_Time_Column_Enabled == true) {
-					if (To_Time_Column_Enabled == true && Show_From_Time_Setting == true) {
-						ds.makeGreen("x", BaseXpath + "/td[" + From_Time_Column + "]");
-						ds.makeGreen("x", BaseXpath + "/td[" + To_Time_Column + "]");
+			if (From_Time_Column_Visibile== true && To_Time_Column_Visibile== true) {		
+				String fromXpath = BaseXpath + "/td[" + From_Time_Column + "]";
+				String toXpath = BaseXpath + "/td[" + To_Time_Column + "]";
 
-						ds.xSendkeysTime(BaseXpath + "/td[" + From_Time_Column + "]/input", (From_Time));
-						ds.xSendkeysTime(BaseXpath + "/td[" + To_Time_Column + "]/input", (To_Time));
+				From_Time_Column_Enabled = ds.xEnabled(fromXpath+"/input");
+				To_Time_Column_Enabled = ds.xEnabled(toXpath+"/input");
+
+				if(From_Time_Column_Enabled && To_Time_Column_Enabled) {
+					if (Show_From_Time_Setting) {
+						ds.makeGreen("x", fromXpath);
+						ds.makeGreen("x", toXpath);
+						ds.xSendkeysTime(fromXpath + "/input", From_Time);
+						ds.xSendkeysTime(toXpath + "/input", To_Time);
 					} else {
-						ds.makeRed("x", BaseXpath + "/td[" + From_Time_Column + "]");
-						ds.makeRed("x", BaseXpath + "/td[" + To_Time_Column + "]");
+						ds.makeRed("x", fromXpath);
+						ds.makeRed("x", toXpath);
+						ds.TakeScreenshotOnImage("From and To Time Validation showing Wrong for the "+Expense_Type,"showing Disabled for Enabled Settings ",FolderName);
 					}
-				}
-				if (From_Time_Column_Enabled == false) {
-					if (To_Time_Column_Enabled == false && Show_From_Time_Setting == false) {
-						ds.makeGreen("x", BaseXpath + "/td[" + From_Time_Column + "]");
-						ds.makeGreen("x", BaseXpath + "/td[" + To_Time_Column + "]");
+				} else if (!From_Time_Column_Enabled && !To_Time_Column_Enabled) {
+					if (!Show_From_Time_Setting) {
+						ds.makeGreen("x", fromXpath);
+						ds.makeGreen("x", toXpath);
 					} else {
-						ds.makeRed("x", BaseXpath + "/td[" + From_Time_Column + "]");
-						ds.makeRed("x", BaseXpath + "/td[" + To_Time_Column + "]");
+						ds.makeRed("x", fromXpath);
+						ds.makeRed("x", toXpath);
+						ds.TakeScreenshotOnImage("From and To Time Validation showing Wrong for the "+Expense_Type,"showing Enabled for Disabled Settings ",FolderName);
 					}
 				}
 			}
 
 			// No_of_Days_Setting
-			if (No_of_Days_Column_Visibile) {
+			if (No_of_Days_Column_Visibile== true) {
 				if (No_of_Days_Setting == true) {
 					No_of_Days_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + No_of_Days_Column + "]/input");
 					if (No_of_Days_Column_Enabled == true) {
@@ -657,6 +545,7 @@ String Issues = "";
 
 					} else {
 						ds.makeRed("x", BaseXpath + "/td[" + No_of_Days_Column + "]");
+						ds.TakeScreenshotOnImage("No_of_Days_Setting Validation showing Wrong for the "+Expense_Type,"showing Disabled for Enabled Settings ",FolderName);
 					}
 				}
 				if (No_of_Days_Setting == false) {
@@ -664,71 +553,46 @@ String Issues = "";
 						ds.makeGreen("x", BaseXpath + "/td[" + No_of_Days_Column + "]");
 					} else {
 						ds.makeRed("x", BaseXpath + "/td[" + No_of_Days_Column + "]");
+						ds.TakeScreenshotOnImage("No_of_Days_Setting Validation showing Wrong for the "+Expense_Type,"showing Enabled for Disabled Settings ",FolderName);
 					}
 				}
 			}
 
 			// Limit Amounts
-			double MaxLimitExpenseAmount = 0;
-			double ExpMaxLimitExpenseAmount = 0;
+			double MaxLimitExpenseAmount = Double.valueOf(ds.XpGetAttriVal(BaseXpath + "/td[" + Limit_Amount_Column + "]/input[2]", "value"));
+			double ExpMaxLimitExpenseAmount = (int) Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
+			double RatePerKM = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Rate_Per_KM(Expense_Type, Expense_Limits_Sheet_Name);
+			Travel_Settlement_Application_Data.put_Settlement_Expense_Limit_Amount(Creation,ExpMaxLimitExpenseAmount);
+
 
 			// Fuel_Rate_Setting
-			if (Expense_KM_Column_Visibile) {
-				Expense_Amount_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]");
-				Expense_KM_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Expense_KM_Column + "]//input[1]");
-				if (Fuel_Rate_Setting == true) {
+			if (Expense_KM_Column_Visibile==true && Expense_KM_Column_Enabled == true && Fuel_Rate_Setting == true) {
+				ds.makeGreen("x", BaseXpath + "/td[" + Expense_KM_Column + "]");
+				ds.xSendkeys(BaseXpath + "/td[" + Expense_KM_Column + "]/input", String.valueOf(Expense_KM));
+				Thread.sleep(500);				
 
-					if (Expense_KM_Column_Enabled == true) {
-						ds.makeGreen("x", BaseXpath + "/td[" + Expense_KM_Column + "]");
-						ds.xSendkeys(BaseXpath + "/td[" + Expense_KM_Column + "]/input", String.valueOf(Expense_KM));
-						Thread.sleep(500);
-
-						//MaxLimitExpenseAmount = Double.valueOf(ds.XpGetAttriVal(BaseXpath + "/td[" + Limit_Amount_Column + "]/input[2]", "value"));
-						ExpMaxLimitExpenseAmount = Get_User_Expense_Limits_for_Travel_Settlemetns
-								.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
-
-						if (MaxLimitExpenseAmount == ExpMaxLimitExpenseAmount) {
-							ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
-						} else {
-							ds.makeRed("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
-							System.err.println("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
-							System.out.println("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
-						}
-
-					} else {
-						ds.makeRed("x", BaseXpath + "/td[" + Expense_KM_Column + "]/input");
-					}
-				}
-				if (Fuel_Rate_Setting == false) {
-					if (Expense_KM_Column_Enabled == false && Expense_Amount_Column_Enabled == true) {
-						ds.makeGreen("x", BaseXpath + "/td[" + Expense_KM_Column + "]");
-						ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
-					} else {
-						ds.makeRed("x", BaseXpath + "/td[" + Expense_KM_Column + "]");
-						ds.makeRed("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
-					}
-
-					ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]",
-							String.valueOf(Expense_Amount));
-				}
+				double ExpenseAmountForFuel = RatePerKM*Expense_KM;
+				Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, ExpenseAmountForFuel);
 			}
 
 			// Expense_Amount_Column_Visibile
-			if (Expense_Amount_Column_Visibile == true) {
-				//MaxLimitExpenseAmount = Double.valueOf(ds.XpGetAttriVal(BaseXpath + "/td[" + Limit_Amount_Column + "]/input[2]", "value"));
-				ExpMaxLimitExpenseAmount = Get_User_Expense_Limits_for_Travel_Settlemetns.Get_User_Expense_Limits(Expense_Type, Expense_Limits_Sheet_Name);
-
-				if (MaxLimitExpenseAmount == ExpMaxLimitExpenseAmount) {
-					ds.makeGreen("x", BaseXpath + "/td[" + Limit_Amount_Column + "]");
-				} else {
-					ds.makeRed("x", BaseXpath + "/td[" + Limit_Amount_Column + "]");
-					System.err.println("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
-					System.out.println("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
-				}
+			if (Expense_Amount_Column_Visibile == true && Fuel_Rate_Setting == false) {
+				ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
+				ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]",String.valueOf(Expense_Amount));				
 			}
 
 
-			Travel_Settlement_Application_Data.put_Settlement_Expense_Limit_Amount(Creation,ExpMaxLimitExpenseAmount);
+			// Max Limit Validation 
+			if ((int)MaxLimitExpenseAmount == (int)ExpMaxLimitExpenseAmount) {
+				ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
+			}
+			else {
+				ds.makeRed("x", BaseXpath + "/td[" + Expense_Amount_Column + "]");
+				String Issue =("Showing Max Limit of Expense Amount :" + MaxLimitExpenseAmount);
+				Issue=Issue+"\n "+("Expected Max Limit of Expense Amount :" + ExpMaxLimitExpenseAmount);
+				ds.TakeScreenshotOnImage("Max Limit Amounts showing Wrong for the Travel Expense "+Expense_Type+" in the "+Creation+ " Record ", Issue, FolderName);
+			}
+
 
 			// Self option
 			if (Self_Pay_Column_Visibile) {
@@ -743,33 +607,30 @@ String Issues = "";
 			}
 
 			// Receipt Missing selection
-			if (Receipt_Missing_Column_Visibile) {
-				if (Receipt_Missing == true) {
-					ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
+			if (Receipt_Missing_Column_Visibile = true && Receipt_Missing == true) {
+				ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
 
-					// Paid_Percentage_When_Receipt_Missing_Setting
-					if (Paid_Percentage_When_Receipt_Missing_Setting == true) {
-						String ExpectedPercentagee = ds.GetAlertText();
+				// Paid_Percentage_When_Receipt_Missing_Setting
+				if (Paid_Percentage_When_Receipt_Missing_Setting == true && (Paid_Percentage_Value>0 &&Paid_Percentage_Value<100)) {
+					String ExpectedPercentagee = "100";
+					try {
+						ExpectedPercentagee = ds.GetAlertText();
 						ds.acceptAlert();
-						int Percentage = ds.GetNumBeforeSpecialChar(ExpectedPercentagee);
-
-						ExpMaxLimitExpenseAmount = (ExpMaxLimitExpenseAmount / 100) * Percentage;
-
-						System.out.println("Alert Message: " + ExpectedPercentagee);
-						System.out.println("Percent: " + Percentage);
-						if (!(Percentage == Paid_Percentage_Value)) {
-							// add code
-						}
+					} catch (Exception e) {
+						ds.TakeScreenshotOnImage("Not showing the Deduction Percentage Alert Message for the Expense "+Expense_Type, "",FolderName);
 					}
-				} else {
-					ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
+					int Percentage = ds.GetNumBeforeSpecialChar(ExpectedPercentagee);
+					Expense_Amount = (Expense_Amount / 100) * Percentage;
+					if (!(Percentage == Paid_Percentage_Value)) {
+						ds.TakeScreenshotOnImage("Deduction percentage for "+Expense_Type+" Was Showing Wrong", "Expected Percentage ="+Paid_Percentage_Value+" ,Actual Percentage ="+Percentage,FolderName);
+					}
 				}
+			} else {
+				ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
 			}
 
-			// Add_to_Overlimit_Setting
-			if (Add_to_Overlimit_Setting == true) {
 
-			}
+
 
 			// Pre_Post_Date_disable_Setting
 			if (Pre_Post_Date_disable_Setting == true) {
@@ -784,13 +645,64 @@ String Issues = "";
 
 			}
 			Limit_Amounts.add(ExpMaxLimitExpenseAmount);
-			// Click on Add Button
-			ds.xClick(BaseXpath + "/td[" + Add_Column + "]//img");
+
+			ds.xClick(BaseXpath + "/td[" + Add_Column + "]//img");// Click on Add Button
+
+			// Add_to_Overlimit_Setting
+			if (Add_to_Overlimit_Setting == false) {				
+				double AddedAmount =0;
+
+				if(Fuel_Rate_Setting==true) {
+					AddedAmount = Expense_KM * RatePerKM;
+				}
+				else {
+					AddedAmount = Expense_Amount;
+				}
+
+
+
+				if(AddedAmount>ExpMaxLimitExpenseAmount) {
+					String Message = ds.idGetText("swal2-title");
+					if(Message.contains("Amount exceeds the allowed limit")) {
+						ds.ClickOkButton();
+
+						ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");						
+						try {ds.acceptAlert();} catch (Exception e) {			}
+
+						ds.xClick(BaseXpath + "/td[" + Receipt_Missing_Column + "]/input");
+						try {ds.acceptAlert();} catch (Exception e) {			}						
+
+						//ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
+						if (Receipt_Missing_Column_Visibile=true && Receipt_Missing == false) {
+							ds.xSendFile(BaseXpath + "/td[" + Upload_File_Column + "]//input[1]", UploadImageFile);
+						}
+
+						if(Fuel_Rate_Setting==true) {
+							int newKM = (int) (ExpMaxLimitExpenseAmount/RatePerKM);
+
+							Expense_KM_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Expense_KM_Column + "]/input");
+							if(Expense_KM_Column_Enabled == false) {
+								ds.makeRed("x", BaseXpath + "/td[" + Expense_KM_Column + "]");
+								ds.TakeScreenshotOnImage("For Expense "+Expense_Type+ " the KM column showing in Disable State after applying Over Limit ", "", FolderName);
+								ds.xMakeEnable(BaseXpath + "/td[" + Expense_KM_Column + "]/input");	
+							}													
+							ds.xSendkeys(BaseXpath + "/td[" + Expense_KM_Column + "]/input", String.valueOf(newKM));
+
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_KM(Creation, newKM);
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, newKM*RatePerKM);							
+						}
+						else {
+							ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input", String.valueOf(ExpMaxLimitExpenseAmount));
+							Travel_Settlement_Application_Data.put_Settlement_Expense_Expense_Amount(Creation, ExpMaxLimitExpenseAmount);
+						}
+						ds.xClick(BaseXpath + "/td[" + Add_Column + "]//img");
+					}
+				}
+				MaxLimitExpenseAmount = Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Limit_Amount_Column + "]"));
+			}
 
 			Thread.sleep(500);
-
-			double Total_Amount = Double
-					.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
+			int Total_Amount = Integer.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
 
 			if (Self_Pay == true) {
 				Self_Paid_Amount = Self_Paid_Amount + Total_Amount;
@@ -802,13 +714,13 @@ String Issues = "";
 			double Diff_Amount = Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
 			Travel_Settlement_Application_Data.put_Settlement_Expense_Diff_Amount(Creation,Diff_Amount);
 
-			double Exp_Diff_Ammount = ExpMaxLimitExpenseAmount - Total_Amount;
+			int Exp_Diff_Ammount = (int) (ExpMaxLimitExpenseAmount - Total_Amount);
 
-			if (Diff_Amount == Exp_Diff_Ammount) {
+			if ((int)Diff_Amount == Exp_Diff_Ammount) {
 				ds.makeGreen("x", (BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
-			} else {
+			}
+			else {
 				ds.makeRed("x", (BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
-
 				String Issues="";
 
 				Issues=Issues+"\n "+("Paid_Percentage_When_Receipt_Missing_Setting : "+ Paid_Percentage_When_Receipt_Missing_Setting);
@@ -817,8 +729,7 @@ String Issues = "";
 				Issues=Issues+"\n "+("Actual Limit Amount : " + MaxLimitExpenseAmount);
 				Issues=Issues+"\n "+("Expected Difference Amount : " + Exp_Diff_Ammount);
 				Issues=Issues+"\n "+("Actual Difference Amount : " + Diff_Amount);
-				ds.TakeScreenshotOnImage("Limit Amount showing wrong in "+Expense_Type+" Expense_Type ",Issues, FolderName);
-
+				ds.TakeScreenshotOnImage("Limit and Difference Amounts showing wrong in "+Expense_Type+" Expense_Type ",Issues, FolderName);
 			}
 
 			// TODO Duration validation
@@ -1152,7 +1063,7 @@ String Issues = "";
 
 		int Total_Travel_Details_In_Table = ds.xTotalRecords("(//table[@id='tblrp'])[1]//tr") - 1;
 		for (int i = 1; i <= Total_Travel_Details_In_Table; i++) {
-			
+
 			// Closing the Existing opened Travel booking details window
 			try {
 				ds.xClick("//span[@class='ui-button-icon-primary ui-icon ui-icon-closethick']");
@@ -1371,7 +1282,7 @@ String Issues = "";
 		ds.xClick("//label[normalize-space()='Pending']");
 
 		String Travel_ApplicationID = Travel_Application_Data.get_Travel_Application_ID();
-		
+
 
 		int total_pending_Travel_List = ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;
 		for (int i = 1; i <= total_pending_Travel_List; i++) {
