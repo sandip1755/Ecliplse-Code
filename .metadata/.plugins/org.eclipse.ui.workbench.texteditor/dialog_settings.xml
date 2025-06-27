@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="ExpenseDetailsTableXpath+ &quot;"/>
+			<item value=","/>
+			<item value="CaseName,&quot; &quot;, FolderName); "/>
+			<item value="ds.TakeScreenshotOnImage(&quot;Expense Data Null In &quot;+TableCategory+&quot; &quot;+ExpenseType+&quot; &quot;+CaseName,&quot;&quot;, FolderName); break; x"/>
+			<item value="ds.TakeScreenshotOnImage(&quot;Expense Data Null In &quot;+TableCategory+&quot; &quot;+ExpenseType+&quot; &quot;+CaseName,&quot;&quot;, FolderName);"/>
+			<item value="ds.idClick(&quot;__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search&quot;); TableCategory = &quot;City Table&quot;;"/>
+			<item value="ds.idClick(&quot;__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1&quot;); TableCategory = &quot;Country Table&quot;;"/>
+			<item value="getLastRowNum xxx "/>
+			<item value="(ExpenseType)"/>
+			<item value="ExpenseType"/>
+			<item value="Designation"/>
+			<item value="Grade"/>
 			<item value="xSelected"/>
 			<item value="+(j+1)+"/>
 			<item value="CityTableXpath+&quot;"/>
-			<item value="CountryTableXpath+&quot;"/>
-			<item value="CountryTableXpath + &quot;"/>
-			<item value="CountryTableXpath+&quot;+&quot;"/>
-			<item value="+CountryTableXpath+&quot;+&quot;"/>
-			<item value="TableXpath"/>
-			<item value="&quot;+CountryTableID+&quot;"/>
-			<item value="true"/>
-			<item value="false"/>
-			<item value=","/>
-			<item value="Approved travel application side "/>
-			<item value="(ExcelRow)"/>
-			<item value="(xfind)"/>
 		</list>
 		<list key="findhistory">
-			<item value="idGetAttriVal"/>
-			<item value="/select"/>
-			<item value="idSelected"/>
-			<item value="+(j)+"/>
-			<item value="ds.idClick(&quot;ctl00_ContentPlaceHolder2_lnk_mxlmt&quot;);"/>
-			<item value="Grade_FuelRate"/>
-			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade&apos;]"/>
-			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig&apos;]"/>
-			<item value="&quot;//table[@id=&apos;Table6&apos;]"/>
-			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country&apos;]"/>
-			<item value="&quot;//table[@id=&apos;Table4&apos;]"/>
+			<item value="Get_User_Expense_Limits_With_Category"/>
+			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder3_gridSettlement&apos;]"/>
+			<item value="&#x09;"/>
 			<item value="int "/>
-			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country&apos;]"/>
-			<item value="&quot;+CountryTableXpath+&quot;+&quot;"/>
-			<item value="//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country&apos;]"/>
+			<item value="boolean "/>
+			<item value=";"/>
+			<item value="&#x09;&#x09;"/>
+			<item value="if(AddedAmount&gt;ExpMaxLimitExpenseAmount) {"/>
+			<item value="advance"/>
+			<item value="Total_City_LIst"/>
+			<item value="city"/>
+			<item value="CaseName,&quot;&quot;, FolderName); "/>
+			<item value="ds.TakeScreenshotOnImage(&quot;Expense Data Null In &quot;+TableCategory+&quot; &quot;+ExpenseType+&quot; &quot;+CaseName,&quot;&quot;, FolderName);"/>
+			<item value="ds.TakeScreenshotOnImage(&quot;Expense Data Null for &quot;+ExpenseType+&quot; &quot;+CaseName,&quot;&quot;, FolderName);"/>
+			<item value="ds.idClick(&quot;__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search&quot;);"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

@@ -36,7 +36,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 		if(Travel_Application_Data.get_Masters_Data_Applicant_Data()==true) {
 			Applicant_Data_Gathering.Travel_Admin_Login();
-			Applicant_Data_Gathering.collectingExpenseTypeMasterData();			
+			Applicant_Data_Gathering.Travel_Expense_Type_Master_Data_Collection();			
 			ds.AdminLogOut();
 		} 
 		

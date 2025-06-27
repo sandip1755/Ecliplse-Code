@@ -697,15 +697,32 @@ public class Travel_Settlement_Application_Data {
 			return value;
 		}
 
-		public static String get_Expense_Master_Expense_Limits_Sheet_Name(int MasterRowNo) {
+		public static String get_Expense_Master_Expense_Limits_For_CIty_Sheet_Name(int MasterRowNo) {
 			String value = null;
-			value = Expense_Type_Master.getRow(MasterRowNo).getCell(14).getStringCellValue();
+			try {
+				value = Expense_Type_Master.getRow(MasterRowNo).getCell(14).getStringCellValue();
+			} catch (Exception e) {	
+				value = Expense_Type_Master.getRow(MasterRowNo).getCell(15).getStringCellValue();
+			}
+			
 			return value;
 		}
 
+		public static String get_Expense_Master_Expense_Limits_For_Country_Sheet_Name(int MasterRowNo) {
+			String value = null;
+			try {
+				value = Expense_Type_Master.getRow(MasterRowNo).getCell(15).getStringCellValue();
+			} catch (Exception e) {
+				value = Expense_Type_Master.getRow(MasterRowNo).getCell(14).getStringCellValue();
+			}
+			
+			return value;
+		}
+
+		
 		public static double get_Expense_Master_Paid_Percentage_Value(int MasterRowNo) {
 			double value = 0;
-			value = Expense_Type_Master.getRow(MasterRowNo).getCell(15).getNumericCellValue();
+			value = Expense_Type_Master.getRow(MasterRowNo).getCell(16).getNumericCellValue();
 			return value;
 		}
 

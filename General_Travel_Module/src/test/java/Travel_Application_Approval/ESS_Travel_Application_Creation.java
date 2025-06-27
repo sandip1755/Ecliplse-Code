@@ -18,7 +18,7 @@ import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data.TravelApp
 import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data.TravelBookingDetails;
 import All_Travel_Module_Creation_Data_Classes.Travel_Settlement_Application_Data;
 import All_Travel_Module_Creation_Data_Classes.Travel_User_Details;
-import Travel_Settlement_Application_Approval.Dates_City_Details_adding_in_Settlement_Application;
+import Travel_Settlement_Application_Approval.Travel_Settlement_Details_Adding;
 
 public class ESS_Travel_Application_Creation {
 
@@ -1065,7 +1065,7 @@ public class ESS_Travel_Application_Creation {
 				break;
 			}	
 		}
-		Dates_City_Details_adding_in_Settlement_Application.Dates_City_Details_adding_in_Settlement_Application_File();
+		Travel_Settlement_Details_Adding.Dates_City_Details_adding_in_Settlement_Application_File();
 
 	}
 

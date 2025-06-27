@@ -595,7 +595,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 			boolean Display_Travel_Mode_Setting = Expense_Master_Settings.get_Expense_Master_Display_Travel_Mode_Setting(MasterRowNo);
 			boolean GST_Applicable_Setting = Expense_Master_Settings.get_Expense_Master_GST_Applicable_Setting(MasterRowNo);
 			boolean Guest_Name_Setting = Expense_Master_Settings.get_Expense_Master_Guest_Name_Setting(MasterRowNo);
-			String Expense_Limits_Sheet_Name = Expense_Master_Settings.get_Expense_Master_Expense_Limits_Sheet_Name(MasterRowNo);
+			String Expense_Limits_Sheet_Name = Expense_Master_Settings.get_Expense_Master_Expense_Limits_For_CIty_Sheet_Name(MasterRowNo);
 
 			//// Verifying the Travel settlement Application Expense details
 

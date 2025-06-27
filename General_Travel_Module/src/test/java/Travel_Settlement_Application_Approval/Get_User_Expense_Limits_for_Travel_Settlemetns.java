@@ -2,6 +2,7 @@ package Travel_Settlement_Application_Approval;
 
 import org.apache.poi.ss.usermodel.Sheet;
 
+import All_Travel_Module_Creation_Data_Classes.Travel_Settlement_Application_Data;
 import All_Travel_Module_Creation_Data_Classes.Travel_Settlement_Application_Data.GetTravel_Settlement_Details;
 import CommonClasses.TravelExcelFIleHandler;
 
@@ -339,7 +340,9 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 		double MaxKmLimit=0;
 		double MaxAmountLimit=0;
 
-
+		String CItyCategory = GetTravel_Settlement_Details.Get_Settlement_Application_City_Categoty(CityName);
+		String CountryCategory = GetTravel_Settlement_Details.Get_Settlement_Application_City_Country_Categoty(CityName);			
+		
 		Sheet expenseDetails=ex.TravelAdminGetSheet(SheetName);
 		int lastRow= expenseDetails.getLastRowNum();
 
@@ -398,7 +401,7 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 			
 			for(int rotation = 0;rotation<=12;rotation++) {
 				String Actual_Category_Name=expenseDetails.getRow(0).getCell(rotation).getStringCellValue();				
-				if(Actual_Category_Name.startsWith(CityName)) {
+				if(Actual_Category_Name.startsWith(CItyCategory)) {
 					AmountCell = rotation;
 					break;
 				}
@@ -424,7 +427,7 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 			
 			for(int rotation = 0;rotation<=12;rotation++) {
 				String Actual_Category_Name=expenseDetails.getRow(0).getCell(rotation).getStringCellValue();				
-				if(Actual_Category_Name.startsWith(CityName)) {
+				if(Actual_Category_Name.startsWith(CItyCategory)) {
 					AmountCell = rotation;
 					break;
 				}
@@ -452,7 +455,6 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 			Grade_DesignationCell=3;
 			AmountCell=4;
 			
-			String CountryCategory = GetTravel_Settlement_Details.Get_Settlement_Application_City_Country_Categoty(CityName);
 			for(int rotation = 0;rotation<=12;rotation++) {
 				String Actual_Category_Name=expenseDetails.getRow(0).getCell(rotation).getStringCellValue();				
 				if(Actual_Category_Name.startsWith(CountryCategory)) {
@@ -483,7 +485,7 @@ public class Get_User_Expense_Limits_for_Travel_Settlemetns {
 			Grade_DesignationCell=3;
 			AmountCell=4;
 			
-			String CountryCategory = GetTravel_Settlement_Details.Get_Settlement_Application_City_Country_Categoty(CityName);			
+			
 			for(int rotation = 0;rotation<=12;rotation++) {
 				String Actual_Category_Name=expenseDetails.getRow(0).getCell(rotation).getStringCellValue();				
 				if(Actual_Category_Name.startsWith(CountryCategory)) {

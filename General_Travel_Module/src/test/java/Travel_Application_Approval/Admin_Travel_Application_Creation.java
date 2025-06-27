@@ -9,15 +9,15 @@ import java.util.List;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import Admin_Side_Pre_Configuration.UserDetails_And_Masters_Data_Gathering;
-import BaseSetup.DriverSetup;import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data;
+import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data;
 import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data.TravelAdvanceDetails;
 import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data.TravelAgendaDetails;
 import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data.TravelApplicationDetails;
 import All_Travel_Module_Creation_Data_Classes.Travel_Application_Data.TravelBookingDetails;
 import All_Travel_Module_Creation_Data_Classes.Travel_Settlement_Application_Data;
 import All_Travel_Module_Creation_Data_Classes.Travel_User_Details;
-import Travel_Settlement_Application_Approval.Dates_City_Details_adding_in_Settlement_Application;
+import BaseSetup.DriverSetup;
+import Travel_Settlement_Application_Approval.Travel_Settlement_Details_Adding;
 
 public class Admin_Travel_Application_Creation {
 
@@ -955,7 +955,7 @@ public class Admin_Travel_Application_Creation {
 
 		Travel_Application_Data.put_Travel_Application_ID(TravelApplicationID);
 		Travel_Settlement_Application_Data.put_Travel_Application_ID(TravelApplicationID);
-		Dates_City_Details_adding_in_Settlement_Application.Dates_City_Details_adding_in_Settlement_Application_File();
+		Travel_Settlement_Details_Adding.Dates_City_Details_adding_in_Settlement_Application_File();
 
 	}
 
@@ -1058,7 +1058,7 @@ public class Admin_Travel_Application_Creation {
 				break;
 			}	
 		}
-		Dates_City_Details_adding_in_Settlement_Application.Dates_City_Details_adding_in_Settlement_Application_File();
+		Travel_Settlement_Details_Adding.Dates_City_Details_adding_in_Settlement_Application_File();
 
 	}
 

@@ -3,12 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Application_Creation">
+      <class name="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation">
         <methods>
-          <include name="ESS_Travel_Settlement_Expense_Details_Adding"/>
-          <include name="ESS_Travel_Settlement_Applicant_Login"/>
+          <include name="Admin_Travel_Settlement_Applicant_Application_Submittion"/>
+          <include name="Admin_Travel_Settlement_Applicant_Pending_Side_Validation"/>
+          <include name="Admin_User_Login"/>
+          <include name="Admin_Travel_Settlement_Admin_Logout"/>
         </methods>
-      </class> <!-- Travel_Settlement_Application_Approval.ESS_Travel_Settlement_Application_Creation -->
+      </class> <!-- Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
