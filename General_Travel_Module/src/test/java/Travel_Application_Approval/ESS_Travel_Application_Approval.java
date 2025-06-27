@@ -20,7 +20,7 @@ public class ESS_Travel_Application_Approval {
 	static DriverSetup ds = new DriverSetup();
 
 	
-	public static int ApproverLevel=1;
+	public static int ApproverLevel=3;
 	static String FolderName ="ESS_Travel_Appli_Approval//ApproverLevel "+ApproverLevel;
 
 
@@ -699,10 +699,13 @@ public class ESS_Travel_Application_Approval {
 			if(pic==true) {
 				ds.TakeScreenshotOnImage("Agenda Details was showing Wrong ","",FolderName);
 			}
+			
+			String ExistingComment= ds.idGetText("ctl00_ContentPlaceHolder3_txt_Approval_Comments");
+			ds.idSendkeys("ctl00_ContentPlaceHolder3_txt_Approval_Comments", ExistingComment+" Approver Comment "+ApproverLevel);
 		}
 	}
 
-	//@Test(priority = 6,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
+	@Test(priority = 6,dependsOnMethods = "ESS_Travel_App_Duplication_Validation_and_Application_Selection")
 	public static void ESS_Travel_App_Approval() throws Exception {
 
 		ds.ImpWait(3);
@@ -801,9 +804,19 @@ public class ESS_Travel_Application_Approval {
 		}
 	}
 	
-	
-	public static void ESS_Approver_LogOut() {
+	@Test(priority = 6,dependsOnMethods = "ESS_Travel_App_Approval")	
+	public static void ESS_Approver_LogOut() throws Exception {
 		ds.ESSLogOut();
+		int totalApproverLevels = Travel_Application_Data.get_Total_Travel_Approvers_count();
+		if(ApproverLevel==totalApproverLevels) {
+			Admin_Travel_Application_Approval.ESS_Applicant_Login();
+			Admin_Travel_Application_Approval.ESS_Travel_App_Duplication_Validation_and_Application_Selection();
+			Admin_Travel_Application_Approval.ESS_Travel_Applicant_Profile_Validation();
+			Admin_Travel_Application_Approval.ESS_Travel_App_Records_Validation();
+			Admin_Travel_Application_Approval.ESSTravel_App_Approval_Booking_Details_Validation();
+			Admin_Travel_Application_Approval.ESS_Travel_App_Approval_Advance_Details_Validation();
+			Admin_Travel_Application_Approval.ESS_Travel_App_Approval_Agenda_Details_Validation();
+		}		
 	}
 
 

@@ -53,6 +53,8 @@ public class DriverSetup {
 	private static String fileLocation=ScreecnShotFollder()+("\\");
 	public static WebDriver driver=ChromeDriver();
 
+	
+	
 	@BeforeClass
 	public static WebDriver ChromeDriver() {
 
@@ -133,7 +135,7 @@ public class DriverSetup {
 
 	}
 
-
+	
 	public void Logout() throws Exception {
 		DriverSetup cl = new DriverSetup();
 		cl.idClick("ctl00_user_image");
@@ -226,6 +228,9 @@ public class DriverSetup {
 		return displayed;
 	}
 
+	public void Quit() {
+		driver.quit();
+	}
 
 
 
@@ -442,7 +447,8 @@ public class DriverSetup {
 		driver.findElement(By.id(id)).sendKeys(sendKeysData);
 	}
 
-	public void idSendkeysTime(String id,LocalDateTime sendKeysTime) {				
+	public void idSendkeysTime(String id,LocalDateTime sendKeysTime) {	
+		makeOrange("id", id);
 		WebElement timeInput = driver.findElement(By.id(id));
 		int Hour = (sendKeysTime.getHour());
 		String amPm = (Hour < 12) ? "AM" : "PM";
@@ -507,7 +513,8 @@ public class DriverSetup {
 
 	}
 
-	public void xSendkeysTime(String xpath,LocalDateTime sendKeysTime) {				
+	public void xSendkeysTime(String xpath,LocalDateTime sendKeysTime) {
+		makeOrange("x", xpath);
 		WebElement timeInput = driver.findElement(By.xpath(xpath));
 		int Hour = (sendKeysTime.getHour());
 		String amPm = (Hour < 12) ? "AM" : "PM";
@@ -525,9 +532,6 @@ public class DriverSetup {
 		if(Hour<10) {
 			hour="0"+Hour;
 		}
-
-
-
 
 		char[] digit=(hour+minute+amPm).toCharArray();
 
@@ -571,6 +575,7 @@ public class DriverSetup {
 		}
 
 	}
+
 	public void idSendkeysDate(String id,String StringDate) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		DriverSetup.makeOrange("id", id);
@@ -880,12 +885,17 @@ public class DriverSetup {
 			} catch (Exception e) {
 			}
 		}
-
-		Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
-		Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " due to " + ExpectedData);
-		result.setStatus(ITestResult.FAILURE);
-		result.setThrowable(throwable);
-		result.setTestName((FileName + ".png"));
+		
+		
+		try {
+			Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
+			result.setThrowable(throwable);
+			Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " due to " + ExpectedData);
+			result.setStatus(ITestResult.FAILURE);
+			result.setTestName((FileName + ".png"));
+		} catch (Exception e) {
+		}
+		
 	}
 
 
@@ -896,6 +906,8 @@ public class DriverSetup {
 		Date date = new Date();
 		String FileLocation=Travel_Issues_Module_Name(FolderName);
 
+		Issue_Name= Issue_Name +"In FolderName ";
+		
 		Issue_Name= Issue_Name.replace(":", "");
 
 		String FileName = Issue_Name + formatter.format(date);
@@ -1147,6 +1159,7 @@ public class DriverSetup {
 
 	public void xDropDownSelect(String xpath, String VisibleTextName) throws Exception {
 		DriverSetup.makeOrange("x", xpath);
+		Thread.sleep(500);
 		Select a = new Select(driver.findElement(By.xpath(xpath)));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 		try {
@@ -1206,6 +1219,7 @@ public class DriverSetup {
 	}
 
 	public void xSelectDate(String xPath, Date date ) throws Exception {
+		makeOrange("x", xPath);
 		LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 		int day=Date.getDayOfMonth();
 		int month=Date.getMonthValue();

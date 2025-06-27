@@ -19,23 +19,6 @@ public class AdminSide_Travel_Masters_Creation {
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
 	static DriverSetup ds = new DriverSetup();
 
-	@BeforeClass
-	public static void FilesOpenBeforeClass() throws Exception {
-		ex.TravelAdminFileOpen();
-		ex.TravelApplicationFileOpen();
-		ex.TravelSettlementFileOpen();
-	}	
-
-	@AfterClass
-	public static void FilesClosingAfterClass() throws Exception {
-
-		ex.TravelAdminFileClose();
-		ex.TravelApplicationFileClose();
-		ex.TravelSettlementFileClose();
-	}
-
-
-
 
 	@Test(priority = 1)	
 	public static void Travel_Admin_Login() throws Exception {

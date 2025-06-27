@@ -307,8 +307,8 @@ public class Travel_Help_Desk_Approval {
 			Issues = Issues+"\n "+("Expected: "+Exp_AadharCardNo+" Actual: "+AadharCardNo);
 		}
 
-		// Category Validation
-		if( (Mobile_no.equalsIgnoreCase(Exp_Mobile_no)&& ! Mobile_no.isEmpty()) || ( Exp_Mobile_no.startsWith("--") && Mobile_no.isEmpty()) ) {
+		// Mobile Validation
+		if( (Mobile_no.equalsIgnoreCase(Exp_Mobile_no)&& ! Mobile_no.isEmpty()) || ( Exp_Mobile_no.startsWith("--") && Mobile_no.isEmpty()) || (Mobile_no.isEmpty() && Exp_Mobile_no.isEmpty())) {
 			ds.makeGreen("id",Mobile_noID);
 		}else {
 			pic=true;
@@ -655,7 +655,7 @@ public class Travel_Help_Desk_Approval {
 
 	}
 
-	//@Test(priority = 4, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
+	@Test(priority = 4, dependsOnMethods = "Admin_Travel_HelpDesk_Application_Id_Finding")
 	public static void Admin_Travel_HelpDesk_Approval() throws Exception {
 		ds.ImpWait(5);
 

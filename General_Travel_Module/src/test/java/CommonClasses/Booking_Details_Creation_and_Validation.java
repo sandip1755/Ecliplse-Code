@@ -800,7 +800,7 @@ public class Booking_Details_Creation_and_Validation {
 		}
 		
 		
-		if(!(totalBokingDetailsInExcelFile==totalRecordsInTablePage)) {
+		if(!(totalBokingDetailsInExcelFile==Total_Booking_Details_Matched)) {
 			ds.TakeScreenshotOnImage("Booking details not matched with Expected Booking details ",
 					"Total Booking details added in the application was "+totalBokingDetailsInExcelFile+
 					"\n Total Booking Details showing in the application side was "+totalRecordsInTablePage+

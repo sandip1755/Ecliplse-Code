@@ -32,8 +32,6 @@ public class Admin_Advance_Payment_Process {
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 	}
 
-	
-
 	@Test(priority = 1,dependsOnMethods = "Admin_Side_Travel_Advance_Payment_Approver_Login")
 	public static void Admin_Side_Travel_Advance_Payment_Process_Approval() throws Exception {
 		String Applicant = Travel_User_Details.get_Applicant_User_ID();

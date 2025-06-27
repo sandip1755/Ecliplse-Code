@@ -32,6 +32,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 	static DriverSetup ds = new DriverSetup();
 
+	
 	static double Self_Paid_Amount = 0;
 	static double Company_Paid_Amount = 0;
 	static List<Double> Limit_Amounts = new ArrayList<Double>();
@@ -361,6 +362,8 @@ public class ESS_Travel_Settlement_Application_Creation {
 		int totalExpeses = GetTravel_Settlement_Details.get_Settlement_Total_Expenses_Records();
 		for (int Creation = 1; Creation <= totalExpeses; Creation++) {
 
+			boolean pic = false;
+			String Issues = "";
 			String Expense_Type = GetTravel_Settlement_Details.get_Settlement_Expense_Type(Creation);
 
 			// Options Validation
@@ -468,10 +471,13 @@ public class ESS_Travel_Settlement_Application_Creation {
 			if (Travel_Mode_Column_Visibile == true) {
 				if (Display_Travel_Mode_Setting == true) {
 					Travel_Mode_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + Travel_Mode_Column + "]//select");
+										
 					if (Travel_Mode_Column_Enabled == true) {
 						ds.makeGreen("x", BaseXpath + "/td[" + Travel_Mode_Column + "]//select");
 					} else {
 						ds.makeRed("x", BaseXpath + "/td[" + Travel_Mode_Column + "]//select");
+						Issues = Issues +"\n Display_Travel_Mode_Setting = "+Display_Travel_Mode_Setting+" \n Travel_Mode_Column_Enabled = "+Travel_Mode_Column_Enabled;
+						pic = true;						
 					}
 				}
 				if (Display_Travel_Mode_Setting == false) {
@@ -479,6 +485,8 @@ public class ESS_Travel_Settlement_Application_Creation {
 						ds.makeGreen("x", BaseXpath + "/td[" + Travel_Mode_Column + "]//select");
 					} else {
 						ds.makeRed("x", BaseXpath + "/td[" + Travel_Mode_Column + "]//select");
+						Issues = Issues +"\n Display_Travel_Mode_Setting = "+Display_Travel_Mode_Setting+" \n Travel_Mode_Column_Enabled = "+Travel_Mode_Column_Enabled;
+						pic = true;
 					}
 				}
 			}
@@ -772,7 +780,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 			}
 			else {
 				ds.makeRed("x", (BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
-				String Issues="";
+				Issues="";
 
 				Issues=Issues+"\n "+("Paid_Percentage_When_Receipt_Missing_Setting : "+ Paid_Percentage_When_Receipt_Missing_Setting);
 				Issues=Issues+"\n "+("Paid_Percentage_Value : " + Paid_Percentage_Value);

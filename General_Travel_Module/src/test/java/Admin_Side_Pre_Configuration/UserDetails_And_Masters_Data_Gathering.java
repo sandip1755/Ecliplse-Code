@@ -27,7 +27,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
 	static DriverSetup ds = new DriverSetup();
 
-	
+
 	@Test(priority = 1)
 	public static void Travel_Admin_Login() throws Exception {
 
@@ -314,13 +314,12 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 		int totalRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody[1]/tr/td[2]"); // Getting the size of the Table rows
 
-
 		int DesignationCell=0;
 		int TravelModeCell=1;
 		int statusCell=2;
 		int TravelModesOutsideCell=3;
 
-
+		Delete_Exsting_Master_Data(1,"Desingnation_Travel_Modes");
 
 		for(int i=1;i<=totalRecords;i++) {
 
@@ -347,25 +346,19 @@ public class UserDetails_And_Masters_Data_Gathering {
 			// Storing the values in the Excel sheet in Travel_Mode_Name page
 
 			Collections.sort(TravelModeData);
+			TravelMode = TravelModeData.toString().replace("[", "").replace("]", "");
 
 			List<String> TravelModesOutsideData=new ArrayList<>(Arrays.asList(TravelModesOutside.split(", ")));
 			Collections.sort(TravelModesOutsideData);
+			TravelModesOutside = TravelModesOutsideData.toString().replace("[", "").replace("]", "");
 
-			if(!TravelModesOutsideData.equals(TravelModeData)) {
+			if(!((TravelMode.replace(" ", "")).equalsIgnoreCase(TravelModesOutside.replace(" ", "")))) {
 				ds.makeRed("x", "//table[@id='tblrp']/tbody[1]/tr["+i+"]/td[8]/span");
-				ds.TakeScreenshotOnImage("Travel Modes Not showing Exactly the same for Designation "+Designation+" ", "\n Expected data: "+TravelModeData+" \n Actual data:    "+TravelModesOutsideData);
+				ds.TakeScreenshotOnImage("Travel Modes Not showing Exactly the same for Designation "+Designation+" ",
+						"\n"+TravelMode+" This is Expected Travel mode data"+
+								"\n"+TravelModesOutside+" This is Actual Travel mode data");
 			}
-			
-			
-			for(int k=0;k<TravelModesOutsideData.size();k++) {
-				String mode = TravelModesOutsideData.get(k);
-				if(!TravelModeData.contains(mode)) {
-					ds.TakeScreenshotOnImage("1 Travel Modes Not showing Exactly the same for Designation "+Designation+" ", "\n Expected data: "+TravelModeData+" \n Actual data:    "+TravelModesOutsideData);
-					break;
-				}				
-			}
-			
-			
+
 
 			Desingnation_Travel_Modes.createRow(i);
 			Desingnation_Travel_Modes.getRow(i).createCell(DesignationCell).setCellValue(Designation);
@@ -390,7 +383,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 		Delete_Exsting_Master_Data(1,"Designation Wise Country rates");
 		Delete_Exsting_Master_Data(1,"Grade Wise Country rates-City");
 		ds.ImpWait(3);
-			
+
 		try {
 			ds.xClick("//span[normalize-space()='Masters']");
 			ds.xClick("//span[normalize-space()='Travel Master']");
@@ -432,8 +425,8 @@ public class UserDetails_And_Masters_Data_Gathering {
 				break;
 			}
 			ds.xClick("//table[@id='tblrp']//tbody/tr["+i+"]/td[2]/a");
-				
-			
+
+
 
 			String travelName= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtExpenseName", "value");
 			boolean showFromTimeInSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Travl");
@@ -593,15 +586,15 @@ public class UserDetails_And_Masters_Data_Gathering {
 					String Grade=ds.XpGetText("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[2]");
 					double ratePerKm=0;
 					double maxKM= 0;
-					
+
 					try {
 						ratePerKm= Double.valueOf( ds.XpGetAttriVal("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[3]//input", "value"));
 					} catch (Exception e) {		}
 					try {
 						maxKM= Double.valueOf( ds.XpGetAttriVal("//table[@id='Table6']/tbody[1]/tr["+j+"]/td[4]//input", "value"));
 					} catch (Exception e) {		}		
-					
-					
+
+
 
 					// Storing data in the Excel sheet
 					gkm.getRow(newRow).createCell(expenseTypeCell).setCellValue(ExpenseType);
@@ -1132,7 +1125,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 					}
 
 				}
-				
+
 				ex.TravelAdminFileWrite();
 
 				try {ds.xClick("//img[@title='Close']");
@@ -1150,9 +1143,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 	}
 
-	
-	
-	
+
 	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void Travel_Applicant_User_Details_Gathering() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
@@ -1175,6 +1166,8 @@ public class UserDetails_And_Masters_Data_Gathering {
 		try {
 			ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
 		} catch (Exception e) {		}
+
+		Thread.sleep(5000);
 
 		boolean userFound=false;
 
@@ -1313,7 +1306,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
 	public static void User_Applicable_Travel_Modes() throws Exception {
-		
+
 		Sheet Desingnation_Travel_Modes=ex.TravelAdminGetSheet("Desingnation_Travel_Modes");
 		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
@@ -1359,7 +1352,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 			if(UserDesignation.equalsIgnoreCase(UserDesignationInSheet)) {
 
 				String travelModes ="";
-				
+
 				travelModes=Desingnation_Travel_Modes.getRow(i).getCell(1).getStringCellValue();
 				if(travelModes.isBlank()||travelModes.isEmpty()) {
 					travelModes=Desingnation_Travel_Modes.getRow(i).getCell(3).getStringCellValue();
@@ -1391,15 +1384,15 @@ public class UserDetails_And_Masters_Data_Gathering {
 		}
 		ex.TravelApplicationFileWrite();
 		ex.TravelSettlementFileWrite();
-		
+
 		System.out.println("User Applicable Travel Modes added");
 	}
 
-	
+
 
 	public static void User_Applicable_Travel_Expences() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
-		
+
 		String ApplicantGrade=Travel_User_Details.get_Applicant_Grade();
 		String ApplicantDesignation=Travel_User_Details.get_Applicant_Designation();
 		List<String> TotalApplicableTravelExpenses = new ArrayList<String>();
@@ -1557,7 +1550,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 	public static void Delete_Exsting_Master_Data(int FromRow,String AdminFileSheetName) throws Exception {
 		Sheet sheetName = ex.TravelAdminGetSheet(AdminFileSheetName);
-		
+
 		int totalrecords=sheetName.getLastRowNum();
 		for(int i=FromRow;i<=totalrecords;i++) {
 			Row rowToDelete = sheetName.getRow(i);
@@ -1568,7 +1561,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 		ex.TravelAdminFileWrite();
 	}
 
-	
+
 	@AfterClass
 	public static void Dates_City_Details_adding_in_Settlement_Application_File() throws Exception {
 		ex.TravelApplicationFileOpen();
@@ -1580,7 +1573,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 		List<String> Citys= new ArrayList<String>();
 		List<String> Dates= new ArrayList<String>();
- 
+
 		// City and dates extracting from the travel application excel file		
 		for(int a =1; a<=total_applications;a++) {
 			String city=Travel_Application.getRow(2+a).getCell(4).getStringCellValue();
@@ -1664,241 +1657,202 @@ public class UserDetails_And_Masters_Data_Gathering {
 				Application_User_Details.createRow(a+9);
 				Application_User_Details.getRow(a+9).createCell(9).setCellValue(Dates.get(a).toString());
 			}
-			
-			
+
+
 		}
-		
+
 		ex.TravelApplicationFileWrite();
 		ex.TravelSettlementFileWrite();	
-		
+
 		Travel_City_Category_Gethering.City_Details_Data_Collection(Citys);
-		
+
 		ex.TravelApplicationFileWrite();
 		ex.TravelSettlementFileWrite();	
-		
-		
+
+
 	}
 
 	//@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)	
 	public static void User_Applicable_Travel_Expences_PageSide() throws Exception {
-			Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
+		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 
 
-			String UserGrade=SettlementApplication_User_Data.getRow(4).getCell(2).getStringCellValue();
-			String UserDesignation=SettlementApplication_User_Data.getRow(4).getCell(6).getStringCellValue();
-			List<String> TotalApplicableTravelExpenses = new ArrayList<String>();
+		String UserGrade=SettlementApplication_User_Data.getRow(4).getCell(2).getStringCellValue();
+		String UserDesignation=SettlementApplication_User_Data.getRow(4).getCell(6).getStringCellValue();
+		List<String> TotalApplicableTravelExpenses = new ArrayList<String>();
 
-			ds.idClick("ctl00_LinkButton1");
+		ds.idClick("ctl00_LinkButton1");
 
-			try {
-				ds.xClick("//span[normalize-space()='Masters']");
-				ds.xClick("//span[normalize-space()='Travel Master']");
-				ds.xClick("//span[normalize-space()='Expense Type Master']");
-			} catch (Exception e) {
-				ds.xClick("//a[@href='/admin_associates/master-expense-type']");
+		try {
+			ds.xClick("//span[normalize-space()='Masters']");
+			ds.xClick("//span[normalize-space()='Travel Master']");
+			ds.xClick("//span[normalize-space()='Expense Type Master']");
+		} catch (Exception e) {
+			ds.xClick("//a[@href='/admin_associates/master-expense-type']");
+		}
+
+
+		// click on the Show all Button
+		try{
+			ds.xClick("//input[@class='showallbutton']");
+		}
+		catch (Exception e) {	}
+
+		int totalRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody[1]/tr/td[2]"); // Getting the size of the Table rows
+
+		int ExpenseFillingRow=9;
+
+		for(int a=ExpenseFillingRow;a<=100;a++){			
+			Row row=SettlementApplication_User_Data.getRow(a);
+			if (row != null) {
+				// Get the 2nd cell (index 1)
+				Cell cell = row.getCell(1); // 2nd cell in the row (0-based index)
+
+				if (cell != null) {
+					// Clear the value of the cell or set it to BLANK
+					row.removeCell(cell); // This effectively removes the cell
+				}			
 			}
+			ex.TravelSettlementFileWrite();
+		}
 
 
-			// click on the Show all Button
-			try{
-				ds.xClick("//input[@class='showallbutton']");
-			}
-			catch (Exception e) {	}
 
-			int totalRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody[1]/tr/td[2]"); // Getting the size of the Table rows
+		for(int i=1;i<=totalRecords;i++) {
 
-			int ExpenseFillingRow=9;
+			ds.xClick("//table[@id='tblrp']/tbody[1]/tr["+i+"]/td[2]/a");
 
-			for(int a=ExpenseFillingRow;a<=100;a++){			
-				Row row=SettlementApplication_User_Data.getRow(a);
-				if (row != null) {
-					// Get the 2nd cell (index 1)
-					Cell cell = row.getCell(1); // 2nd cell in the row (0-based index)
+			String ExpenseName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtExpenseName", "value");			
 
-					if (cell != null) {
-						// Clear the value of the cell or set it to BLANK
-						row.removeCell(cell); // This effectively removes the cell
-					}			
+			boolean GradeExpense = ds.idSeleced("ctl00_ContentPlaceHolder2_chkgrd");
+			boolean DesigExpense = ds.idSeleced("ctl00_ContentPlaceHolder2_ChkDesig");
+			boolean CitySelected = ds.idSeleced("ctl00_ContentPlaceHolder2_chkCityCat");
+			boolean FuelExpense = ds.idSeleced("ctl00_ContentPlaceHolder2_chk_is_petrol");
+
+
+			ds.idClick("ctl00_ContentPlaceHolder2_lnk_mxlmt");
+
+			//// If Grade was selected for the Application
+
+			if(GradeExpense==true) {
+
+				String Table="";
+				int GradeStart=0;
+				if(CitySelected==true) {
+					Table="ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade";
+					GradeStart=2;
 				}
-				ex.TravelSettlementFileWrite();
-			}
-
-
-
-			for(int i=1;i<=totalRecords;i++) {
-
-				ds.xClick("//table[@id='tblrp']/tbody[1]/tr["+i+"]/td[2]/a");
-
-				String ExpenseName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtExpenseName", "value");			
-
-				boolean GradeExpense = ds.idSeleced("ctl00_ContentPlaceHolder2_chkgrd");
-				boolean DesigExpense = ds.idSeleced("ctl00_ContentPlaceHolder2_ChkDesig");
-				boolean CitySelected = ds.idSeleced("ctl00_ContentPlaceHolder2_chkCityCat");
-				boolean FuelExpense = ds.idSeleced("ctl00_ContentPlaceHolder2_chk_is_petrol");
-
-
-				ds.idClick("ctl00_ContentPlaceHolder2_lnk_mxlmt");
-
-				//// If Grade was selected for the Application
-
-				if(GradeExpense==true) {
-
-					String Table="";
-					int GradeStart=0;
-					if(CitySelected==true) {
-						Table="ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade";
-						GradeStart=2;
-					}
-					else {
-						Table="Table6";
-						GradeStart=1;
-					}
-
-					if(FuelExpense==false) {
-						{
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
-							int totalCityGrades=ds.xTotalRecords("//table[@id='"+Table+"']//tr");
-							for(int grades=GradeStart;grades<=totalCityGrades;grades++){
-
-								String GradeName=ds.XpGetText("//table[@id='"+Table+"']//tbody/tr["+grades+"]/td[2]");
-								boolean GradeSelected=ds.xSelected("//table[@id='"+Table+"']//tbody/tr["+grades+"]/td[1]/input");
-
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-								}
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
-									break;
-								}
-							}
-						}
-
-						try {
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
-							int totalCountryGrades=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr");
-							for(int grades=2;grades<=totalCountryGrades;grades++){
-
-								String GradeName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[2]/span");
-								boolean GradeSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[1]/input");
-
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-								}
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
-									break;
-								}
-							}
-						}catch (Exception e) {			}
-					}
-
-					// Fuel Expense if selected
-					if(FuelExpense==true) {
-						{
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
-
-							int totalCityGrades=ds.xTotalRecords("//table[@id='Table6']//tr");
-							for(int grades=1;grades<=totalCityGrades;grades++){
-
-								String GradeName=ds.XpGetText("//table[@id='Table6']//tr["+grades+"]/td[2]");
-								boolean GradeSelected=ds.xSelected("//table[@id='Table6']//tr["+grades+"]/td[1]/input");
-
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-
-								}
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
-									break;
-								}
-							}
-						}
-
-						try {
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
-							int totalCountryGrades=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr");
-							for(int grades=2;grades<=totalCountryGrades;grades++){
-
-								String GradeName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[2]/span");
-								boolean GradeSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[1]/input");
-
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-								}
-								if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
-									break;
-								}
-							}
-						}catch (Exception e) {			}
-					}
+				else {
+					Table="Table6";
+					GradeStart=1;
 				}
 
+				if(FuelExpense==false) {
+					{
+						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+						int totalCityGrades=ds.xTotalRecords("//table[@id='"+Table+"']//tr");
+						for(int grades=GradeStart;grades<=totalCityGrades;grades++){
 
-				//// If designation was selected for the Application
+							String GradeName=ds.XpGetText("//table[@id='"+Table+"']//tbody/tr["+grades+"]/td[2]");
+							boolean GradeSelected=ds.xSelected("//table[@id='"+Table+"']//tbody/tr["+grades+"]/td[1]/input");
 
-				if(DesigExpense==true) {
-
-
-					if(FuelExpense==false) {
-						{
-							String Table="";
-							int DesignationStart=0;
-							if(CitySelected==true) {
-								Table="ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig";
-								DesignationStart=2;
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
 							}
-							else {
-								Table="Table4";
-								DesignationStart=1;
-							}
-
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
-
-							int totalCityGrades=ds.xTotalRecords("//table[@id='"+Table+"']//tr");
-							for(int Designation=DesignationStart;Designation<=totalCityGrades;Designation++){
-
-								String DesignationName=ds.XpGetText("//table[@id='"+Table+"']//tr["+Designation+"]/td[2]");
-								boolean DesignationSelected=ds.xSelected("//table[@id='"+Table+"']//tr["+Designation+"]/td[1]/input");
-
-								if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-								}
-								if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
-									break;
-								}
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
+								break;
 							}
 						}
-
-						try {
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
-							int totalCountryDesignations=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr");
-							for(int Designation=2;Designation<=totalCountryDesignations;Designation++){
-
-								String DesignationName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[2]/span");
-								boolean DesignationSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[1]/input");
-
-								if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-								}
-								if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
-									break;
-								}
-							}
-						}catch (Exception e) {			}
-
 					}
 
-					if(FuelExpense==true) {
+					try {
+						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+						int totalCountryGrades=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr");
+						for(int grades=2;grades<=totalCountryGrades;grades++){
+
+							String GradeName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[2]/span");
+							boolean GradeSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[1]/input");
+
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
+							}
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
+								break;
+							}
+						}
+					}catch (Exception e) {			}
+				}
+
+				// Fuel Expense if selected
+				if(FuelExpense==true) {
+					{
 						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
 
-						int totalCityGrades=ds.xTotalRecords("//table[@id='Table4']//tr")-2;
-						for(int Designation=1;Designation<=totalCityGrades;Designation++){
+						int totalCityGrades=ds.xTotalRecords("//table[@id='Table6']//tr");
+						for(int grades=1;grades<=totalCityGrades;grades++){
 
-							String DesignationName=ds.XpGetText("//table[@id='Table4']//tr["+Designation+"]/td[2]");
-							boolean DesignationSelected=ds.xSelected("//table[@id='Table4']//tr["+Designation+"]/td[1]/input");
+							String GradeName=ds.XpGetText("//table[@id='Table6']//tr["+grades+"]/td[2]");
+							boolean GradeSelected=ds.xSelected("//table[@id='Table6']//tr["+grades+"]/td[1]/input");
+
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
+
+							}
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
+								break;
+							}
+						}
+					}
+
+					try {
+						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+						int totalCountryGrades=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr");
+						for(int grades=2;grades<=totalCountryGrades;grades++){
+
+							String GradeName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[2]/span");
+							boolean GradeSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']//tr["+grades+"]/td[1]/input");
+
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==true ) {
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
+							}
+							if(GradeName.equalsIgnoreCase(UserGrade) && GradeSelected==false) {
+								break;
+							}
+						}
+					}catch (Exception e) {			}
+				}
+			}
+
+
+			//// If designation was selected for the Application
+
+			if(DesigExpense==true) {
+
+
+				if(FuelExpense==false) {
+					{
+						String Table="";
+						int DesignationStart=0;
+						if(CitySelected==true) {
+							Table="ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig";
+							DesignationStart=2;
+						}
+						else {
+							Table="Table4";
+							DesignationStart=1;
+						}
+
+						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+
+						int totalCityGrades=ds.xTotalRecords("//table[@id='"+Table+"']//tr");
+						for(int Designation=DesignationStart;Designation<=totalCityGrades;Designation++){
+
+							String DesignationName=ds.XpGetText("//table[@id='"+Table+"']//tr["+Designation+"]/td[2]");
+							boolean DesignationSelected=ds.xSelected("//table[@id='"+Table+"']//tr["+Designation+"]/td[1]/input");
 
 							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
 								TotalApplicableTravelExpenses.add(ExpenseName);
@@ -1908,50 +1862,896 @@ public class UserDetails_And_Masters_Data_Gathering {
 								break;
 							}
 						}
-
-						try {
-							ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
-							int totalCountryDesignations=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr");
-							for(int Designation=2;Designation<=totalCountryDesignations;Designation++){
-
-								String DesignationName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[2]/span");
-								boolean DesignationSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[1]/input");
-
-								if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
-									TotalApplicableTravelExpenses.add(ExpenseName);
-									break;
-								}
-								if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
-									break;
-								}
-							}
-						}catch (Exception e) {			}
-
 					}
+
+					try {
+						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+						int totalCountryDesignations=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr");
+						for(int Designation=2;Designation<=totalCountryDesignations;Designation++){
+
+							String DesignationName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[2]/span");
+							boolean DesignationSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[1]/input");
+
+							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
+							}
+							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
+								break;
+							}
+						}
+					}catch (Exception e) {			}
+
 				}
-				ds.xClick("//img[@title='Close']");
-				ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
 
-			}
+				if(FuelExpense==true) {
+					ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
 
-			for(int b = 0; b<TotalApplicableTravelExpenses.size();b++) {
-				try {
-					SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));				
-				} catch (Exception e) {
-					SettlementApplication_User_Data.createRow(ExpenseFillingRow+b);
-					SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));
+					int totalCityGrades=ds.xTotalRecords("//table[@id='Table4']//tr")-2;
+					for(int Designation=1;Designation<=totalCityGrades;Designation++){
+
+						String DesignationName=ds.XpGetText("//table[@id='Table4']//tr["+Designation+"]/td[2]");
+						boolean DesignationSelected=ds.xSelected("//table[@id='Table4']//tr["+Designation+"]/td[1]/input");
+
+						if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
+							TotalApplicableTravelExpenses.add(ExpenseName);
+							break;
+						}
+						if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
+							break;
+						}
+					}
+
+					try {
+						ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+						int totalCountryDesignations=ds.xTotalRecords("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr");
+						for(int Designation=2;Designation<=totalCountryDesignations;Designation++){
+
+							String DesignationName=ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[2]/span");
+							boolean DesignationSelected=ds.xSelected("//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']//tr["+Designation+"]/td[1]/input");
+
+							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==true ) {
+								TotalApplicableTravelExpenses.add(ExpenseName);
+								break;
+							}
+							if(DesignationName.equalsIgnoreCase(UserDesignation) && DesignationSelected==false) {
+								break;
+							}
+						}
+					}catch (Exception e) {			}
 
 				}
-				ex.TravelSettlementFileWrite();
 			}
-
+			ds.xClick("//img[@title='Close']");
+			ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
 
 		}
 
-	
-	public static void main(String[] args) throws Exception {
-		
-		Dates_City_Details_adding_in_Settlement_Application_File();
+		for(int b = 0; b<TotalApplicableTravelExpenses.size();b++) {
+			try {
+				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));				
+			} catch (Exception e) {
+				SettlementApplication_User_Data.createRow(ExpenseFillingRow+b);
+				SettlementApplication_User_Data.getRow(ExpenseFillingRow+b).createCell(1).setCellValue(TotalApplicableTravelExpenses.get(b));
+
+			}
+			ex.TravelSettlementFileWrite();
+		}
+
+
 	}
+
+
+	public static void main(String[] args) throws Exception {
+		Travel_Admin_Login();
+		Travel_Expense_Type_Master_Data_Collection_New();
+	}
+
+
+
+
+
+
+
+
+	public static void Travel_Expense_Type_Master_Data_Collection_New() throws Exception {
+		Sheet Expense_Type_Master = ex.TravelAdminGetSheet("Expense Type Master");
+		Delete_Exsting_Master_Data(1,"Grade Wise KM Rate");
+		Delete_Exsting_Master_Data(1,"Designation Wise KM Rate");
+		Delete_Exsting_Master_Data(1,"Desig City Wise Price Limit");
+		Delete_Exsting_Master_Data(1,"Grade City Wise Price Limit");
+		Delete_Exsting_Master_Data(1,"Grade Wise Country rates");
+		Delete_Exsting_Master_Data(1,"Designation Wise Country rates");
+		Delete_Exsting_Master_Data(1,"Grade Wise Country rates-City");
+		ds.ImpWait(3);
+
+		try {
+			ds.xClick("//span[normalize-space()='Masters']");
+			ds.xClick("//span[normalize-space()='Travel Master']");
+			ds.xClick("//span[normalize-space()='Expense Type Master']");
+		} catch (Exception e) {
+			ds.xClick("//span[normalize-space()='Expense Type Master']");
+			ds.xClick("//a[@href='/admin_associates/master-expense-type']");
+		}
+
+		try{ds.xClick("//input[@class='showallbutton']");}
+		catch (Exception e) {
+		}// click on the Show all Button
+		int totalRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody[1]/tr/td[2]"); // Getting the size of the Table rows
+
+		int travelNameCell=0;
+		int showFromTimeInSettlementCell=1;
+		int CityCategoryWiseCell=2;
+		int ExpenseAmountGradeCell=3;
+		int ExpenseAmountDesignationCell=4;
+		int AddtoOverlimitCell=5;
+		int PrePostDatedisableinSettlementCell=6;
+		int FuelRateCell=7;
+		int PaidPercentageWhenReceiptMissingCell=8;
+		int DisplayTravelModeCell=9;
+		int gstApplicableCell=10;
+		int NoofDaysCell=11;
+		int GuestNameCell=12;
+		int EffectiveDateCell=13;
+		int PaidPercentageCell=15;
+
+
+
+		for (int i=1;i<=totalRecords+1;i++) {
+		//for (int i=6;i<=6;i++) {
+
+
+			if(i==totalRecords+1) {
+				Assert.assertTrue(true);
+				break;
+			}
+			ds.xClick("//table[@id='tblrp']//tbody/tr["+i+"]/td[2]/a");
+
+
+
+			String travelName= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtExpenseName", "value");
+			boolean showFromTimeInSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Travl");
+			boolean CityCategoryWise= ds.idSeleced("ctl00_ContentPlaceHolder2_chkCityCat");
+			boolean ExpenseAmountGrade= ds.idSeleced("ctl00_ContentPlaceHolder2_chkgrd");
+			boolean ExpenseAmountDesignation= ds.idSeleced("ctl00_ContentPlaceHolder2_ChkDesig");
+			boolean AddtoOverlimit= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_ovrlmit");
+			boolean PrePostDatedisableinSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_preepostdate");
+			boolean FuelRate=  ds.idSeleced("ctl00_ContentPlaceHolder2_chk_is_petrol");
+			boolean PaidPercentageWhenReceiptMissing=  ds.idSeleced("ctl00_ContentPlaceHolder2_chk_deductper");
+			boolean DisplayTravelMode= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_travel_mode");
+			boolean gstApplicable	= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Gst");
+			boolean NoofDays= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_NoofDays");
+			boolean GuestName= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_GuestName");
+			String EffectiveDate= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtEffectiveDate", "value");
+			double PaidPercentage = 0;
+
+			if(PaidPercentageWhenReceiptMissing==true) {
+				PaidPercentage=Double.valueOf( ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtper", "value"));
+			}
+
+			Expense_Type_Master.createRow(i);
+
+			Expense_Type_Master.getRow(i).createCell(travelNameCell).setCellValue(travelName);
+			Expense_Type_Master.getRow(i).createCell(showFromTimeInSettlementCell).setCellValue(showFromTimeInSettlement);
+			Expense_Type_Master.getRow(i).createCell(CityCategoryWiseCell).setCellValue(CityCategoryWise);
+			Expense_Type_Master.getRow(i).createCell(ExpenseAmountGradeCell).setCellValue(ExpenseAmountGrade);
+			Expense_Type_Master.getRow(i).createCell(ExpenseAmountDesignationCell).setCellValue(ExpenseAmountDesignation);
+			Expense_Type_Master.getRow(i).createCell(AddtoOverlimitCell).setCellValue(AddtoOverlimit);
+			Expense_Type_Master.getRow(i).createCell(PrePostDatedisableinSettlementCell).setCellValue(PrePostDatedisableinSettlement);
+			Expense_Type_Master.getRow(i).createCell(FuelRateCell).setCellValue(FuelRate);
+			Expense_Type_Master.getRow(i).createCell(PaidPercentageWhenReceiptMissingCell).setCellValue(PaidPercentageWhenReceiptMissing);
+			Expense_Type_Master.getRow(i).createCell(DisplayTravelModeCell).setCellValue(DisplayTravelMode);
+			Expense_Type_Master.getRow(i).createCell(gstApplicableCell).setCellValue(gstApplicable);
+			Expense_Type_Master.getRow(i).createCell(NoofDaysCell).setCellValue(NoofDays);
+			Expense_Type_Master.getRow(i).createCell(GuestNameCell).setCellValue(GuestName);
+			Expense_Type_Master.getRow(i).createCell(EffectiveDateCell).setCellValue(EffectiveDate);
+			Expense_Type_Master.getRow(i).createCell(PaidPercentageCell).setCellValue(PaidPercentage);
+
+
+
+
+
+			String ExpenseType=travelName;
+
+			ds.idClick("ctl00_ContentPlaceHolder2_lnk_mxlmt");
+			ds.ImpWait(1);
+
+			String CaseName = "";
+			String CityTableXpath = "";
+			String CountryTableXpath = "";
+			String SheetNameCity="";
+			String SheetNameCountry="";
+			
+			int expenseTypeCell=0;
+			int statusCell=0;
+			int DesignationCell=0;
+			int ratePerKmCell=0;
+			int maxKMCell=0;
+			int TotalPriceColumnsCell=0;
+			int GradeCell=0;
+
+			//			boolean DesignationOnly = false;
+			//			boolean Designation_FuelRate_Only = false;
+			//			boolean Grade_Only = false;
+			//			boolean Grade_FuelRate = false;
+			//			boolean CityCat_Designation = false;
+			//			boolean CityCat_Designation_FuelRate = false;
+			//			boolean CityCat_Grade = false;
+			//			boolean CityCat_Grade_FuelRate = false;
+
+			if(CityCategoryWise== false && ExpenseAmountGrade == false && FuelRate == false) {
+				//DesignationOnly=true;
+				CaseName = "DesignationOnly";
+				CityTableXpath = "";// Not applicable
+				CountryTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']";
+				SheetNameCity="Designation Wise Country rates";
+				
+				TotalPriceColumnsCell=0;
+				statusCell=1;
+				expenseTypeCell=2;
+				DesignationCell=3;
+			}
+
+			else if(CityCategoryWise== false && ExpenseAmountGrade == false && FuelRate == true) {
+				//Designation_FuelRate_Only=true;
+				CaseName = "Designation_FuelRate_Only";
+				CityTableXpath = "//table[@id='Table4']";
+				CountryTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']";
+				SheetNameCity="Designation Wise KM Rate";
+				SheetNameCountry="Designation Wise Country rates";
+				
+				expenseTypeCell=0;
+				statusCell=1;
+				DesignationCell=2;
+				ratePerKmCell=3;
+				maxKMCell=4;
+			}
+
+			else if(CityCategoryWise== false && ExpenseAmountGrade == true && FuelRate == false) {
+				//Grade_Only=true;
+				CaseName = "Grade_Only";
+				CityTableXpath = "//table[@id='Table6']";
+				CountryTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']";
+				SheetNameCountry="Grade Wise Country rates";
+				SheetNameCity="Grade Wise Country rates-City";
+				
+				
+				TotalPriceColumnsCell=0;
+				statusCell=1;
+				expenseTypeCell=2;
+				GradeCell=3;
+			}
+
+			else if(CityCategoryWise== false && ExpenseAmountGrade == true && FuelRate == true) {
+				//Grade_FuelRate=true;
+				CaseName = "Grade_FuelRate";
+				CityTableXpath = "//table[@id='Table6']";
+				CountryTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']";
+				SheetNameCity="Grade Wise KM Rate";
+				SheetNameCountry = "Grade Wise Country rates";
+				
+				expenseTypeCell=0;
+				statusCell=1;
+				GradeCell=2;
+				ratePerKmCell=3;
+				maxKMCell=4;
+			}
+
+			else if(CityCategoryWise== true && ExpenseAmountGrade == false && FuelRate == false) {
+				//CityCat_Designation=true;
+				CaseName = "CityCat_Designation";
+				CityTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig']";
+				CountryTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country']";
+				SheetNameCity = "Desig City Wise Price Limit";
+				SheetNameCountry = "Designation Wise Country rates";
+				
+				statusCell=1;
+				expenseTypeCell=2;
+				DesignationCell=3;
+			}
+
+			else if(CityCategoryWise== true && ExpenseAmountGrade == true && FuelRate == false) {
+				//CityCat_Grade=true;
+				CaseName = "CityCat_Grade";
+				CityTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade']";
+				CountryTableXpath = "//table[@id='ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country']";
+				SheetNameCity = "Grade City Wise Price Limit";
+				SheetNameCountry = "Grade Wise Country rates";
+				
+				TotalPriceColumnsCell=0;
+				statusCell=1;
+				expenseTypeCell=2;
+				GradeCell=3;
+			}
+
+			else if(CityCategoryWise== true && ExpenseAmountGrade == true && FuelRate == true) {
+				//CityCat_Grade_FuelRate=true;
+				CaseName = "CityCat_Grade_FuelRate";
+				CityTableXpath = "";
+				CountryTableXpath = "";
+				SheetNameCity="";
+			}
+			
+			else if(CityCategoryWise== true && ExpenseAmountGrade == false && FuelRate == true) {
+				//CityCat_Designation_FuelRate	=true;
+				CaseName = "CityCat_Designation_FuelRate";
+				CityTableXpath = "";
+				CountryTableXpath = "";
+				SheetNameCity="";
+			}
+
+			ds.ImpWait(0);
+
+			switch(CaseName) {
+
+			// TODO
+			case("DesignationOnly"):{
+
+				//clicks on the Country Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+
+				Expense_Type_Master.getRow(i).createCell(14).setCellValue(SheetNameCity);
+				Sheet dcr = ex.TravelAdminGetSheet(SheetNameCity);
+
+				int totalHeaders= ds.xTotalRecords(CountryTableXpath + "//th");
+
+				for(int k=3;k<=totalHeaders;k++) {
+					String HeaderName= ds.XpGetText(CountryTableXpath + "//th["+k+"]");
+					dcr.getRow(0).createCell(k+1).setCellValue(HeaderName);
+				}
+
+				int totalcityTypes=ds.xTotalRecords(CountryTableXpath + "//th")-2;
+				int totalDesignationRecords=ds.xTotalRecords(CountryTableXpath + "//tr/td[2]//span");
+
+				//Getting the total records details from table records
+				for(int j=1;j<=totalDesignationRecords;j++) {
+					boolean status=false;
+					double priceRate=0;
+
+					int newRow=dcr.getLastRowNum()+1;
+					dcr.createRow(newRow);
+					String expenseType=travelName;
+					status=ds.xSelected(CountryTableXpath + "/tbody[1]/tr["+(j+1)+"]/td[1]//input");
+					String Designation= ds.XpGetText(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td[2]//span");
+					
+					dcr.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+					dcr.getRow(newRow).createCell(statusCell).setCellValue(status);
+					dcr.getRow(newRow).createCell(DesignationCell).setCellValue(Designation);
+					dcr.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+					
+
+					//Saving the Total price
+					for(int l=3;l<=totalHeaders;l++) {
+						priceRate =0;
+						try {
+							priceRate = Double.valueOf(ds.XpGetAttriVal(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+(l)+"]/input","value"));							
+						} catch (Exception e) {		}						
+						dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+					}
+				}
+				break;
+			}
+
+			// TODO
+			case("Designation_FuelRate_Only"):{
+				
+				Expense_Type_Master.getRow(i).createCell(14).setCellValue(SheetNameCity);
+				Sheet dkm = ex.TravelAdminGetSheet(SheetNameCity);				
+
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+				{
+					int totalDesigRecords=ds.xTotalRecords(CityTableXpath+"/tbody/tr/td[2]");
+					for(int j=1;j<=totalDesigRecords;j++) {
+
+						int newRow=dkm.getLastRowNum()+1;
+						dkm.createRow(newRow);
+
+						String Designation="";
+						boolean status=false;
+						double ratePerKm=0;
+						double maxKM=0;
+
+						//Storing the Expense type in Excel
+						dkm.getRow(newRow).createCell(expenseTypeCell).setCellValue(ExpenseType);
+
+
+						status= ds.xSelected(CityTableXpath+"/tbody[1]/tr["+j+"]/td[1]//input");
+						Designation=ds.XpGetText(CityTableXpath+"/tbody[1]/tr["+j+"]/td[2]");
+						try {
+							ratePerKm=Double.valueOf(ds.XpGetAttriVal(CityTableXpath+"/tbody[1]/tr["+j+"]/td[3]/input", "value"));
+						} catch (Exception e) {						}
+						try {
+							maxKM=Double.valueOf(ds.XpGetAttriVal(CityTableXpath+"/tbody[1]/tr["+j+"]/td[4]/input", "value"));
+						} catch (Exception e) {						}
+
+						dkm.getRow(newRow).createCell(maxKMCell).setCellValue(maxKM);
+						dkm.getRow(newRow).createCell(ratePerKmCell).setCellValue(ratePerKm);
+						dkm.getRow(newRow).createCell(statusCell).setCellValue(status);
+						dkm.getRow(newRow).createCell(DesignationCell).setCellValue(Designation);
+					}
+				}
+				
+				
+				//clicks on the Country Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+				{
+					TotalPriceColumnsCell=0;
+					statusCell=1;
+					expenseTypeCell=2;
+					DesignationCell=3;
+
+					Expense_Type_Master.getRow(i).createCell(15).setCellValue(SheetNameCountry);
+					Sheet dcr = ex.TravelAdminGetSheet(SheetNameCountry);
+					int totalHeaders= ds.xTotalRecords(CountryTableXpath + "//th");
+
+					for(int k=3;k<=totalHeaders;k++) {
+						String HeaderName= ds.XpGetText(CountryTableXpath + "//th["+k+"]");
+						dcr.getRow(0).createCell(k+1).setCellValue(HeaderName);
+					}
+
+					int totalcityTypes=ds.xTotalRecords(CountryTableXpath + "//th")-2;
+					int totalDesignationRecords=ds.xTotalRecords(CountryTableXpath + "//tr/td[2]//span");
+
+					//Getting the total records details from table records
+					for(int j=1;j<=totalDesignationRecords;j++) {
+						boolean status=false;
+						double priceRate=0;
+
+						int newRow=dcr.getLastRowNum()+1;
+						dcr.createRow(newRow);
+						String expenseType=travelName;
+						status=ds.xSelected(CountryTableXpath + "/tbody[1]/tr["+(j+1)+"]/td[1]//input");
+						String Designation= ds.XpGetText(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td[2]//span");
+
+						dcr.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+						dcr.getRow(newRow).createCell(statusCell).setCellValue(status);
+						dcr.getRow(newRow).createCell(DesignationCell).setCellValue(Designation);
+						dcr.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+
+
+						//Saving the Total price
+						for(int l=3;l<=totalHeaders;l++) {
+							priceRate =0;
+							try {
+								priceRate = Double.valueOf(ds.XpGetAttriVal(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+l+"]/input","value"));							
+							} catch (Exception e) {		}						
+							dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+						}
+					}
+				}
+
+				break;
+			}
+
+			// TODO
+			case("Grade_Only"):{
+				
+				//clicks on the Country Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+				{
+					boolean CountryView= ds.xDisplayed(CountryTableXpath+"//th[1]");
+
+					if(CountryView) {
+
+						Expense_Type_Master.getRow(i).createCell(14).setCellValue(SheetNameCountry);
+						Sheet gcr = ex.TravelAdminGetSheet(SheetNameCountry);
+
+						int totalHeaders= ds.xTotalRecords(CountryTableXpath+"//th");
+						for(int k=3;k<=totalHeaders;k++) {
+							String HeaderName= ds.XpGetText(CountryTableXpath+"//th["+k+"]");
+							gcr.getRow(0).createCell(k+1).setCellValue(HeaderName);
+						}
+
+						int totalcityTypes= ds.xTotalRecords(CountryTableXpath+"//th")-2;
+						int totalGradeRecords= ds.xTotalRecords(CountryTableXpath+"/tbody[1]/tr/td[2]//span");
+
+						//Getting the total records details from table records
+						for(int j=1;j<=totalGradeRecords;j++) {
+
+							boolean status=false;
+							double priceRate=0;
+
+							int newRow=gcr.getLastRowNum()+1;
+							gcr.createRow(newRow);
+
+							String expenseType=travelName;
+
+							status = ds.xSelected(CountryTableXpath+"/tbody[1]/tr["+(j+1)+"]/td[1]/input");
+							String grade= ds.XpGetText(CountryTableXpath+"/tbody[1]/tr["+(j+1)+"]/td[2]");
+
+							//Saving the Total price
+							for(int l=3;l<=totalHeaders;l++) {
+								priceRate=0;
+								try {
+								priceRate = Double.valueOf(ds.XpGetAttriVal(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+l+"]/input","value"));
+								}catch (Exception e) {								}
+								gcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+							}
+
+							gcr.getRow(newRow).createCell(statusCell).setCellValue(status);
+							gcr.getRow(newRow).createCell(GradeCell).setCellValue(grade);
+							gcr.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+							gcr.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+						}
+					}
+				}
+				
+				Expense_Type_Master.getRow(i).createCell(15).setCellValue(SheetNameCity);
+				Sheet gkm = ex.TravelAdminGetSheet(SheetNameCity);
+				
+				{
+					ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+
+					expenseTypeCell=0;
+					statusCell=1;
+					GradeCell=2;
+					int Amount_Cell=3;
+
+					
+					int totlGradeRecords= ds.xTotalRecords(CityTableXpath+"/tbody[1]/tr/td[2]");
+					for(int j=1;j<=totlGradeRecords;j++) {
+						int newRow=gkm.getLastRowNum()+1;
+						gkm.createRow(newRow);
+
+						boolean status=ds.xSelected(CityTableXpath+"/tbody[1]/tr["+j+"]/td[1]//input"); 
+						String Grade=ds.XpGetText(CityTableXpath+"/tbody[1]/tr["+j+"]/td[2]");
+						double Amount= 0;
+						try {
+							Amount = Double.valueOf(ds.XpGetText(CityTableXpath+"/tbody[1]/tr["+j+"]/td[3]/input"));
+						} catch (Exception e) {		}
+								
+							
+
+						// Storing data in the Excel sheet
+						gkm.getRow(newRow).createCell(expenseTypeCell).setCellValue(ExpenseType);
+						gkm.getRow(newRow).createCell(statusCell).setCellValue(status);
+						gkm.getRow(newRow).createCell(GradeCell).setCellValue(Grade);
+						gkm.getRow(newRow).createCell(Amount_Cell).setCellValue(Amount);
+					}
+				}
+
+				break;
+			}
+
+			// TODO
+			case("Grade_FuelRate"):{			
+				Expense_Type_Master.getRow(i).createCell(14).setCellValue(SheetNameCity);
+				Sheet gkm = ex.TravelAdminGetSheet(SheetNameCity);
+				
+				{
+					ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+
+					int totlGradeRecords= ds.xTotalRecords(CityTableXpath+"/tbody[1]/tr/td[2]");
+					for(int j=1;j<=totlGradeRecords;j++) {
+
+						int newRow=gkm.getLastRowNum()+1;
+						gkm.createRow(newRow);
+
+						double ratePerKm=0;
+						double maxKM= 0;
+						boolean status=ds.xSelected(CityTableXpath+"/tbody[1]/tr["+j+"]/td[1]//input"); 
+						String Grade=ds.XpGetText(CityTableXpath+"/tbody[1]/tr["+j+"]/td[2]");					
+
+						try {
+							ratePerKm= Double.valueOf( ds.XpGetAttriVal(CityTableXpath+"/tbody[1]/tr["+j+"]/td[3]//input", "value"));
+						} catch (Exception e) {		}
+						try {
+							maxKM= Double.valueOf( ds.XpGetAttriVal(CityTableXpath+"/tbody[1]/tr["+j+"]/td[4]//input", "value"));
+						} catch (Exception e) {		}		
+
+						// Storing data in the Excel sheet
+						gkm.getRow(newRow).createCell(expenseTypeCell).setCellValue(ExpenseType);
+						gkm.getRow(newRow).createCell(statusCell).setCellValue(status);
+						gkm.getRow(newRow).createCell(GradeCell).setCellValue(Grade);
+						gkm.getRow(newRow).createCell(ratePerKmCell).setCellValue(ratePerKm);
+						gkm.getRow(newRow).createCell(maxKMCell).setCellValue(maxKM);
+					}
+				}
+				
+				//clicks on the Country Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+
+				{
+					TotalPriceColumnsCell=0;
+					statusCell = 1;
+					DesignationCell = 2;
+					expenseTypeCell = 3;
+					
+					Expense_Type_Master.getRow(i).createCell(15).setCellValue(SheetNameCountry);
+					Sheet dcr = ex.TravelAdminGetSheet(SheetNameCountry);
+
+					int totalHeaders= ds.xTotalRecords(CountryTableXpath + "//th");
+
+					for(int k=3;k<=totalHeaders;k++) {
+						String HeaderName= ds.XpGetText(CountryTableXpath + "//th["+k+"]");
+						dcr.getRow(0).createCell(k+1).setCellValue(HeaderName);
+					}
+
+					int totalcityTypes=ds.xTotalRecords(CountryTableXpath + "//th")-2;
+					int totalGradeRecords=ds.xTotalRecords(CountryTableXpath + "//tr/td[2]//span");
+
+					//Getting the total records details from table records
+					for(int j=1;j<=totalGradeRecords;j++) {
+						boolean status=false;
+						double priceRate=0;
+
+						int newRow=dcr.getLastRowNum()+1;
+						dcr.createRow(newRow);
+						String expenseType=travelName;
+						status=ds.xSelected(CountryTableXpath + "/tbody[1]/tr["+(j+1)+"]/td[1]//input");
+						String Grade= ds.XpGetText(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td[2]//span");
+
+						dcr.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+						dcr.getRow(newRow).createCell(statusCell).setCellValue(status);
+						dcr.getRow(newRow).createCell(DesignationCell).setCellValue(Grade);
+						dcr.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+
+
+						//Saving the Total price
+						for(int l=3;l<=totalHeaders;l++) {
+							priceRate=0;
+							try {
+								priceRate = Double.valueOf(ds.XpGetAttriVal(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+(l)+"]/input","value"));
+							} catch (Exception e) {			}							
+							dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+						}
+					}
+				}
+				break;
+			}
+
+
+			// TODO
+			case("CityCat_Designation"):{
+				
+				Expense_Type_Master.getRow(i).createCell(14).setCellValue(SheetNameCity);
+				Sheet dpl = ex.TravelAdminGetSheet(SheetNameCity);
+				int TotalPriceColumns=0;
+				
+				//clicks on the City Category Check box
+				{
+					ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+
+					int totalHeaders= ds.xTotalRecords(CityTableXpath+"//th");
+
+					for(int k=3;k<=totalHeaders;k++) {
+						String HeaderName= ds.XpGetText(CityTableXpath+"//th["+k+"]");
+						dpl.getRow(0).createCell(k+1).setCellValue(HeaderName);
+					}
+
+					int totalcityTypes= ds.xTotalRecords(CityTableXpath+"/tbody[1]/tr/th")-2;
+					int totalDesigRecords= ds.xTotalRecords(CityTableXpath+"/tbody[1]/tr/td[2]//span[1]");
+
+
+
+					//Getting the total records details from table records
+					for(int j=1;j<=totalDesigRecords;j++) {
+
+						boolean status=false;
+						double priceRate=0;
+						String designation= "";
+
+						int newRow=dpl.getLastRowNum()+1;
+						dpl.createRow(newRow);
+
+						String expenseType=travelName;
+						status = ds.xSelected(CityTableXpath+"/tbody[1]/tr["+(j+1)+"]/td[1]/input");
+						designation = ds.XpGetText(CityTableXpath+"/tbody[1]/tr["+(j+1)+"]/td[2]");					
+
+						//Saving the total available city types in excel
+						dpl.getRow(newRow).createCell(TotalPriceColumns).setCellValue(totalcityTypes);					
+						dpl.getRow(newRow).createCell(statusCell).setCellValue(status);
+						dpl.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+						dpl.getRow(newRow).createCell(DesignationCell).setCellValue(designation);
+
+
+						//Saving the Total price
+						for(int l=3;l<=totalHeaders;l++) {
+							try {
+								priceRate = Double.valueOf(ds.XpGetAttriVal(CityTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+(l)+"]/input","value"));								
+							} catch (Exception e) {							}
+							dpl.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+						}
+					}
+				}
+
+				
+				//clicks on the Country Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+
+				{
+					TotalPriceColumnsCell=0;
+					statusCell=1;
+					expenseTypeCell=2;
+					DesignationCell=3;
+					
+					Expense_Type_Master.getRow(i).createCell(15).setCellValue(SheetNameCountry);
+					Sheet dcr = ex.TravelAdminGetSheet(SheetNameCountry);
+
+					int totalHeaders= ds.xTotalRecords(CountryTableXpath + "//th");
+
+					for(int k=3;k<=totalHeaders;k++) {
+						String HeaderName= ds.XpGetText(CountryTableXpath + "//th["+k+"]");
+						dcr.getRow(0).createCell(k+1).setCellValue(HeaderName);
+					}
+
+					int totalcityTypes=ds.xTotalRecords(CountryTableXpath + "//th")-2;
+					int totalDesignationRecords=ds.xTotalRecords(CountryTableXpath + "//tr/td[2]//span");
+
+					//Getting the total records details from table records
+					for(int j=1;j<=totalDesignationRecords;j++) {
+						boolean status=false;
+						double priceRate=0;
+
+						int newRow=dcr.getLastRowNum()+1;
+						dcr.createRow(newRow);
+						String expenseType=travelName;
+						status=ds.xSelected(CountryTableXpath + "/tbody[1]/tr["+(j+1)+"]/td[1]//input");
+						String Designation= ds.XpGetText(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td[2]//span");
+
+						dcr.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+						dcr.getRow(newRow).createCell(statusCell).setCellValue(status);
+						dcr.getRow(newRow).createCell(DesignationCell).setCellValue(Designation);
+						dcr.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+
+
+						//Saving the Total price
+						for(int l=3;l<=totalHeaders;l++) {
+							priceRate=0;
+							try {
+							priceRate = Double.valueOf(ds.XpGetAttriVal(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+(l)+"]/input","value"));
+							}catch (Exception e) {	System.out.println(expenseType);		}
+							dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+						}
+					}
+				}
+
+				break;
+			}
+
+
+			// TODO
+			case("CityCat_Grade"):{
+				
+				Expense_Type_Master.getRow(i).createCell(14).setCellValue(SheetNameCity);
+				Sheet gpl = ex.TravelAdminGetSheet(SheetNameCity);				
+
+				//clicks on the City Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search");
+				
+				{
+					int totalHeaders= ds.xTotalRecords(CityTableXpath+"//th");
+
+					for(int k=3;k<=totalHeaders;k++) {
+						String HeaderName= ds.XpGetText(CityTableXpath+"//th["+k+"]");
+						gpl.getRow(0).createCell(k+1).setCellValue(HeaderName);
+					}
+
+					int totalcityTypes= ds.xTotalRecords(CityTableXpath+"//th")-2;
+					int totalGradeRecords= ds.xTotalRecords(CityTableXpath+"/tbody[1]/tr/td[2]//span[1]");
+
+					//Getting the total records details from table records
+					for(int j=1;j<=totalGradeRecords;j++) {
+						boolean status=false;
+						double priceRate=0;
+						String expenseType=travelName;
+						String grade= "";
+
+						int newRow=gpl.getLastRowNum()+1;
+						gpl.createRow(newRow);
+
+						status=ds.xSelected(CityTableXpath+"/tbody[1]/tr["+(j+1)+"]/td[1]/input");
+						grade= ds.XpGetText(CityTableXpath+"/tbody[1]/tr["+(j+1)+"]/td[2]");
+
+						//Saving the rates
+						for(int l=3;l<=totalHeaders;l++) {
+							try {
+								priceRate = Double.valueOf(ds.XpGetAttriVal(CityTableXpath+"/tbody[1]/tr["+(j+1)+"]/td["+(l)+"]/input","value"));
+							} catch (Exception e) {							}
+							
+							gpl.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+						}
+
+						gpl.getRow(newRow).createCell(statusCell).setCellValue(status);
+						gpl.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+						gpl.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+						gpl.getRow(newRow).createCell(GradeCell).setCellValue(grade);
+					}
+				}
+				
+				//clicks on the Country Category Check box
+				ds.idClick("__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1");
+
+				{
+					TotalPriceColumnsCell=0;
+					statusCell=1;
+					expenseTypeCell=2;
+					GradeCell=3;
+					
+					Expense_Type_Master.getRow(i).createCell(15).setCellValue(SheetNameCountry);
+					Sheet dcr = ex.TravelAdminGetSheet(SheetNameCountry);
+
+					int totalHeaders= ds.xTotalRecords(CountryTableXpath + "//th");
+
+					for(int k=3;k<=totalHeaders;k++) {
+						String HeaderName= ds.XpGetText(CountryTableXpath + "//th["+k+"]");
+						dcr.getRow(0).createCell(k+1).setCellValue(HeaderName);
+					}
+
+					int totalcityTypes=ds.xTotalRecords(CountryTableXpath + "//th")-2;
+					int totalGradeRecords=ds.xTotalRecords(CountryTableXpath + "//tr/td[2]//span");
+
+					//Getting the total records details from table records
+					for(int j=1;j<=totalGradeRecords;j++) {
+						boolean status=false;
+						double priceRate=0;
+
+						int newRow=dcr.getLastRowNum()+1;
+						dcr.createRow(newRow);
+						String expenseType=travelName;
+						status=ds.xSelected(CountryTableXpath + "/tbody[1]/tr["+(j+1)+"]/td[1]//input");
+						String Grade= ds.XpGetText(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td[2]//span");
+
+						dcr.getRow(newRow).createCell(TotalPriceColumnsCell).setCellValue(totalcityTypes);
+						dcr.getRow(newRow).createCell(statusCell).setCellValue(status);
+						dcr.getRow(newRow).createCell(GradeCell).setCellValue(Grade);
+						dcr.getRow(newRow).createCell(expenseTypeCell).setCellValue(expenseType);
+
+
+						//Saving the Total price
+						for(int l=3;l<=totalHeaders;l++) {
+							priceRate=0;
+							try {
+								priceRate = Double.valueOf(ds.XpGetAttriVal(CountryTableXpath +"/tbody[1]/tr["+(j+1)+"]/td["+(l)+"]/input","value"));
+							}catch (Exception e) {							}
+							dcr.getRow(newRow).createCell(l+1).setCellValue(priceRate);
+						}
+					}
+				}
+				break;
+			}
+
+
+			// TODO
+			case("CityCat_Grade_FuelRate"):{
+
+				break;
+			}
+			// TODO
+			case("CityCat_Designation_FuelRate"):{
+
+				break;
+			}
+			
+
+			}
+
+			ex.TravelAdminFileWrite();
+
+			try {
+				ds.xClick("//img[@title='Close']");
+				ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
+			} catch (Exception e) {			}
+			
+			ds.ImpWait(2);
+			ds.PageRefresh();
+			ds.xClick("//input[@class='showallbutton']");
+		}
+
+		ds.Quit();
+
+	}
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

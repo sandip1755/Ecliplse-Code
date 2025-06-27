@@ -10,38 +10,38 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="xSelected"/>
+			<item value="+(j+1)+"/>
+			<item value="CityTableXpath+&quot;"/>
+			<item value="CountryTableXpath+&quot;"/>
+			<item value="CountryTableXpath + &quot;"/>
+			<item value="CountryTableXpath+&quot;+&quot;"/>
+			<item value="+CountryTableXpath+&quot;+&quot;"/>
+			<item value="TableXpath"/>
+			<item value="&quot;+CountryTableID+&quot;"/>
+			<item value="true"/>
+			<item value="false"/>
+			<item value=","/>
+			<item value="Approved travel application side "/>
 			<item value="(ExcelRow)"/>
 			<item value="(xfind)"/>
-			<item value="Country"/>
-			<item value="tr[&quot;+(i+1)+&quot;]"/>
-			<item value="_"/>
-			<item value="Travel_Settlement_Booking_Data"/>
-			<item value="_Cell = "/>
-			<item value=";private static int "/>
-			<item value=" = 0,"/>
-			<item value="__"/>
-			<item value="GetTravel_Settlement_Details"/>
-			<item value="Expense_Master_Settings"/>
-			<item value="Visible = false;"/>
-			<item value="baseXpath+&quot;[&quot;+i+&quot;]/td[&quot;"/>
-			<item value="equalsIgnoreCase(Ex"/>
 		</list>
 		<list key="findhistory">
-			<item value="applicationID s"/>
-			<item value="Booking details Added"/>
-			<item value="(i)"/>
-			<item value="__tab_ctl00_ContentPlaceHolder2_Tabbind_TabPanel1"/>
-			<item value="Get_User_Expense_Limits"/>
-			<item value="City"/>
-			<item value="tr[2]"/>
-			<item value=" "/>
-			<item value="get_Total_Expense_Amount_Applied"/>
-			<item value="Travel_Application_Details"/>
-			<item value=" = "/>
-			<item value=","/>
-			<item value="&#x09;"/>
-			<item value="&quot;"/>
-			<item value="/"/>
+			<item value="idGetAttriVal"/>
+			<item value="/select"/>
+			<item value="idSelected"/>
+			<item value="+(j)+"/>
+			<item value="ds.idClick(&quot;ctl00_ContentPlaceHolder2_lnk_mxlmt&quot;);"/>
+			<item value="Grade_FuelRate"/>
+			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_grade&apos;]"/>
+			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search_grd_desig&apos;]"/>
+			<item value="&quot;//table[@id=&apos;Table6&apos;]"/>
+			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_Grd_Country&apos;]"/>
+			<item value="&quot;//table[@id=&apos;Table4&apos;]"/>
+			<item value="int "/>
+			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country&apos;]"/>
+			<item value="&quot;+CountryTableXpath+&quot;+&quot;"/>
+			<item value="//table[@id=&apos;ctl00_ContentPlaceHolder2_Tabbind_TabPanel1_grd_desig_country&apos;]"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

@@ -2,13 +2,13 @@
 <launchConfiguration type="org.testng.eclipse.launchconfig">
     <stringAttribute key="org.eclipse.jdt.launching.CLASSPATH_PROVIDER" value="org.eclipse.m2e.launchconfig.classpathProvider"/>
     <stringAttribute key="org.eclipse.jdt.launching.MAIN_TYPE" value="org.testng.remote.RemoteTestNG"/>
-    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="Travel_Module_New_Version"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="General_Travel_Module"/>
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.m2e.launchconfig.sourcepathProvider"/>
     <mapAttribute key="org.testng.eclipse.ALL_CLASS_METHODS">
-        <mapEntry key="Admin_Side.Admin_Travel_Application_Creation" value="Admin_Applicant_Profile_Data_Validation;Admin_Applicant_LogOut;Dates_City_Details_adding_in_Settlement_Application_File;Admin_Booking_Details_Creation;Admin_Applicant_Login;Admin_Advance_Agenda_Details_Creation;Admin_Saving_Travel_Application;Admin_Travel_Details_Creation_and_Validation;Existing_Tavel_Tickets_Storing"/>
+        <mapEntry key="Travel_Application_Approval.Admin_Travel_Application_Creation" value="Admin_Applicant_LogOut;ESS_Saving_Travel_Application_Approvers_Data_Gathering;Admin_Applicant_Profile_Data_Validation;Admin_Booking_Details_Creation;Admin_Applicant_Login;Admin_Travel_Details_Creation_and_Validation;Admin_Saving_Travel_Application;Admin_Advance_Agenda_Details_Creation;ESS_Applicant_Login;Existing_Tavel_Tickets_Storing"/>
     </mapAttribute>
     <listAttribute key="org.testng.eclipse.CLASS_TEST_LIST">
-        <listEntry value="Admin_Side.Admin_Travel_Application_Creation"/>
+        <listEntry value="Travel_Application_Approval.Admin_Travel_Application_Creation"/>
     </listAttribute>
     <listAttribute key="org.testng.eclipse.METHOD_TEST_LIST"/>
     <listAttribute key="org.testng.eclipse.PACKAGE_TEST_LIST"/>

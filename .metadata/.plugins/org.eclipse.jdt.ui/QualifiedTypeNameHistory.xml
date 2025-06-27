@@ -55,9 +55,9 @@
     <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.TravelAgendaDetails"/>
     <fullyQualifiedTypeName name="org.testng.annotations.AfterClass"/>
     <fullyQualifiedTypeName name="CommonClasses.Travel_Application_Data.Travel_Help_Desk_Add_Records"/>
-    <fullyQualifiedTypeName name="java.lang.Thread"/>
     <fullyQualifiedTypeName name="All_Travel_Module_Creation_Data_Classes.Travel_User_Details"/>
     <fullyQualifiedTypeName name="All_Travel_Module_Creation_Data_Classes.Travel_Settlement_Application_Data.GetTravel_Settlement_Details"/>
     <fullyQualifiedTypeName name="java.util.List"/>
     <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="java.lang.Thread"/>
 </qualifiedTypeNameHistroy>
