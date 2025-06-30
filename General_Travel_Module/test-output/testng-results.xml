@@ -1,185 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="6" passed="3" failed="1" skipped="2">
+<testng-results ignored="0" total="16" passed="16" failed="0" skipped="0">
   <reporter-output>
     <line>
-      <![CDATA[Admin_Travel_Settlement_Applicant_Profile_Data_Validation failed due to: User Profile data in travel Settlement applicant side was showing Wrong In FolderName  Because 
- Exp_EmployeeName: Employee 6 Actual EmployeeName: 0031 - Mr. Employee 31
- Exp_Department: Software Actual Department: 
- Expected TravelApprovalDate: 27/06/2025 Actual TravelApprovalDate: 26/06/2025]]>
+      <![CDATA[Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation failed due to: User Profile data in Admin travel Approver side was not matching with Actual data In FolderName  Because 
+ Expected: 30/06/2025 Actual: 25/06/2025]]>
     </line>
     <line>
-      <![CDATA[Admin_Travel_Settlement_Applicant_Expense_Details_Adding failed due to: Max Limit Amounts showing Wrong for the Travel Expense Conference Exhibition Meal in the 3 Record In FolderName  Because Showing Max Limit of Expense Amount :0.0
- Expected Max Limit of Expense Amount :150.0]]>
+      <![CDATA[Admin_Travel_App_Approval_Approved_Travel_Application_Validation failed due to: After Approval User Data not matching with Expected Data In FolderName  Because 
+ Expeced Application_Date:25/6/2025 Actual Application_Date:30/6/2025
+ Expeced Employee_Name:Ms. Employee 31 Actual Employee_Name:Mr. Employee 31]]>
     </line>
     <line>
-      <![CDATA[Admin_Travel_Settlement_Applicant_Expense_Details_Adding failed due to: Limit and Difference Amounts showing wrong in Conference Exhibition Meal Expense_Type In FolderName  Because 
- Paid_Percentage_When_Receipt_Missing_Setting : false
- Paid_Percentage_Value : 0.0
- Expected Limit Amount : 150.0
- Actual Limit Amount : 0.0
- Expected Difference Amount : -1360
- Actual Difference Amount : 0.0]]>
+      <![CDATA[ESS_Travel_Applicant_Profile_Validation failed due to: User Profile data in Approved travel application side  was not matching with Actual data In FolderName  Because 
+ Exp_EmployeeName: Ms. Employee 31 Actual EmployeeName: Mr. Employee 31
+ Expected ApplicationDate: 30/06/2025 Actual ApplicationDate: 25/06/2025]]>
+    </line>
+    <line>
+      <![CDATA[ESSTravel_App_Approval_Booking_Details_Validation failed due to: Booking details not matched with Expected Booking details In FolderName  Because Total Booking details added in the application was 14
+ Total Booking Details showing in the application side was 0
+ but total Mtached booking details was 0]]>
+    </line>
+    <line>
+      <![CDATA[ESS_Travel_App_Approval_Agenda_Details_Validation failed due to: Agenda Details was showing Wrong in applicant side after approvalIn FolderName  Because ]]>
     </line>
   </reporter-output>
-  <suite started-at="2025-06-27T19:25:53 IST" name="Default suite" finished-at="2025-06-27T19:26:46 IST" duration-ms="53192">
+  <suite started-at="2025-06-30T16:44:01 IST" name="Default suite" finished-at="2025-06-30T16:46:24 IST" duration-ms="143106">
     <groups>
     </groups>
-    <test started-at="2025-06-27T19:25:53 IST" name="Default test" finished-at="2025-06-27T19:26:46 IST" duration-ms="53192">
-      <class name="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation">
-        <test-method signature="Admin_User_Login()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348]" started-at="2025-06-27T19:25:53 IST" name="Admin_User_Login" finished-at="2025-06-27T19:26:09 IST" duration-ms="16325" status="PASS">
+    <test started-at="2025-06-30T16:44:01 IST" name="Default test" finished-at="2025-06-30T16:46:24 IST" duration-ms="143106">
+      <class name="Travel_Application_Approval.Admin_Travel_Application_Approval">
+        <test-method signature="Admin_Travel_App_Approval_Login()[pri:1, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:01 IST" name="Admin_Travel_App_Approval_Login" finished-at="2025-06-30T16:44:11 IST" duration-ms="10542" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- Admin_User_Login -->
-        <test-method signature="Admin_Travel_Settlement_Applicant_Application_Submittion()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348]" started-at="2025-06-27T19:26:09 IST" name="Admin_Travel_Settlement_Applicant_Application_Submittion" finished-at="2025-06-27T19:26:15 IST" depends-on-methods="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_User_Login" duration-ms="6063" status="FAIL">
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[no such element: Unable to locate element: {"method":"css selector","selector":"#ctl00_ContentPlaceHolder3_Txt_Expense"}
-  (Session info: chrome=137.0.7151.120)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.17.0', revision: 'e52b1be057*'
-System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [8e87d17fd22e7428c06c4eda84271f40, findElement {using=id, value=ctl00_ContentPlaceHolder3_Txt_Expense}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.120, chrome: {chromedriverVersion: 137.0.7151.119 (e0ac9d12dff..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59706}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59706/devtoo..., se:cdpVersion: 137.0.7151.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 8e87d17fd22e7428c06c4eda84271f40]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#ctl00_ContentPlaceHolder3_Txt_Expense"}
-  (Session info: chrome=137.0.7151.120)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.17.0', revision: 'e52b1be057*'
-System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [8e87d17fd22e7428c06c4eda84271f40, findElement {using=id, value=ctl00_ContentPlaceHolder3_Txt_Expense}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.120, chrome: {chromedriverVersion: 137.0.7151.119 (e0ac9d12dff..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59706}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59706/devtoo..., se:cdpVersion: 137.0.7151.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 8e87d17fd22e7428c06c4eda84271f40
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:356)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:350)
-at BaseSetup.DriverSetup.IDGetAttriVal(DriverSetup.java:659)
-at Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Application_Submittion(Admin_Travel_Settlement_Application_Creation.java:601)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
-at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
-at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
-at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
-at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-at org.testng.TestRunner.privateRun(TestRunner.java:770)
-at org.testng.TestRunner.run(TestRunner.java:591)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-at org.testng.TestNG.runSuites(TestNG.java:1032)
-at org.testng.TestNG.run(TestNG.java:1000)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+        </test-method> <!-- Admin_Travel_App_Approval_Login -->
+        <test-method signature="Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection()[pri:1, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:11 IST" name="Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" finished-at="2025-06-30T16:44:18 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Login" duration-ms="6478" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- Admin_Travel_Settlement_Applicant_Application_Submittion -->
-        <test-method signature="Admin_Travel_Settlement_Applicant_Pending_Side_Validation()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348]" started-at="2025-06-27T19:26:15 IST" name="Admin_Travel_Settlement_Applicant_Pending_Side_Validation" finished-at="2025-06-27T19:26:15 IST" depends-on-methods="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Application_Submittion" duration-ms="0" status="SKIP">
+        </test-method> <!-- Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection -->
+        <test-method signature="Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation()[pri:1, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:18 IST" name="Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation" finished-at="2025-06-30T16:44:23 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" duration-ms="4972" status="PASS">
           <exception class="java.lang.Throwable">
             <message>
-              <![CDATA[Method Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Pending_Side_Validation()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348] depends on not successfully finished methods]]>
+              <![CDATA[Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation: User Profile data in Admin travel Approver side was not matching with Actual data In FolderName  due to 
+ Expected: 30/06/2025 Actual: 25/06/2025]]>
             </message>
             <full-stacktrace>
-              <![CDATA[java.lang.Throwable: Method Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Pending_Side_Validation()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348] depends on not successfully finished methods
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:99)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-at org.testng.TestRunner.privateRun(TestRunner.java:770)
-at org.testng.TestRunner.run(TestRunner.java:591)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-at org.testng.TestNG.runSuites(TestNG.java:1032)
-at org.testng.TestNG.run(TestNG.java:1000)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.Throwable -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Admin_Travel_Settlement_Applicant_Pending_Side_Validation -->
-        <test-method signature="Admin_Travel_Settlement_Admin_Logout()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348]" started-at="2025-06-27T19:26:15 IST" name="Admin_Travel_Settlement_Admin_Logout" finished-at="2025-06-27T19:26:15 IST" depends-on-methods="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Pending_Side_Validation" duration-ms="0" status="SKIP">
-          <exception class="java.lang.Throwable">
-            <message>
-              <![CDATA[Method Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Admin_Logout()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348] depends on not successfully finished methods]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.Throwable: Method Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Admin_Logout()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348] depends on not successfully finished methods
-at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:99)
-at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
-at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-at org.testng.TestRunner.privateRun(TestRunner.java:770)
-at org.testng.TestRunner.run(TestRunner.java:591)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
-at org.testng.SuiteRunner.run(SuiteRunner.java:304)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
-at org.testng.TestNG.runSuites(TestNG.java:1032)
-at org.testng.TestNG.run(TestNG.java:1000)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.Throwable -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Admin_Travel_Settlement_Admin_Logout -->
-        <test-method signature="Admin_Travel_Settlement_Applicant_Profile_Data_Validation()[pri:1, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348]" started-at="2025-06-27T19:26:15 IST" name="Admin_Travel_Settlement_Applicant_Profile_Data_Validation" finished-at="2025-06-27T19:26:19 IST" depends-on-methods="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_User_Login" duration-ms="3493" status="PASS">
-          <exception class="java.lang.Throwable">
-            <message>
-              <![CDATA[Admin_Travel_Settlement_Applicant_Profile_Data_Validation: User Profile data in travel Settlement applicant side was showing Wrong In FolderName  due to 
- Exp_EmployeeName: Employee 6 Actual EmployeeName: 0031 - Mr. Employee 31
- Exp_Department: Software Actual Department: 
- Expected TravelApprovalDate: 27/06/2025 Actual TravelApprovalDate: 26/06/2025]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.Throwable: Admin_Travel_Settlement_Applicant_Profile_Data_Validation: User Profile data in travel Settlement applicant side was showing Wrong In FolderName  due to 
- Exp_EmployeeName: Employee 6 Actual EmployeeName: 0031 - Mr. Employee 31
- Exp_Department: Software Actual Department: 
- Expected TravelApprovalDate: 27/06/2025 Actual TravelApprovalDate: 26/06/2025
+              <![CDATA[java.lang.Throwable: Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation: User Profile data in Admin travel Approver side was not matching with Actual data In FolderName  due to 
+ Expected: 30/06/2025 Actual: 25/06/2025
 at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:981)
-at Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Profile_Data_Validation(Admin_Travel_Settlement_Application_Creation.java:240)
+at Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation(Admin_Travel_Application_Approval.java:274)
 at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -211,35 +79,44 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
           </exception> <!-- java.lang.Throwable -->
           <reporter-output>
             <line>
-              <![CDATA[Admin_Travel_Settlement_Applicant_Profile_Data_Validation failed due to: User Profile data in travel Settlement applicant side was showing Wrong In FolderName  Because 
- Exp_EmployeeName: Employee 6 Actual EmployeeName: 0031 - Mr. Employee 31
- Exp_Department: Software Actual Department: 
- Expected TravelApprovalDate: 27/06/2025 Actual TravelApprovalDate: 26/06/2025]]>
+              <![CDATA[Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation failed due to: User Profile data in Admin travel Approver side was not matching with Actual data In FolderName  Because 
+ Expected: 30/06/2025 Actual: 25/06/2025]]>
             </line>
           </reporter-output>
-        </test-method> <!-- Admin_Travel_Settlement_Applicant_Profile_Data_Validation -->
-        <test-method signature="Admin_Travel_Settlement_Applicant_Expense_Details_Adding()[pri:2, instance:Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation@553ce348]" started-at="2025-06-27T19:26:19 IST" name="Admin_Travel_Settlement_Applicant_Expense_Details_Adding" finished-at="2025-06-27T19:26:46 IST" depends-on-methods="Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_User_Login" duration-ms="27168" status="PASS">
+        </test-method> <!-- Admin_Travel_App_Approval_Travel_Applicant_Profile_Validation -->
+        <test-method signature="Admin_Travel_App_Approval_Records_Validation()[pri:2, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:23 IST" name="Admin_Travel_App_Approval_Records_Validation" finished-at="2025-06-30T16:44:31 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" duration-ms="8782" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_App_Approval_Records_Validation -->
+        <test-method signature="Admin_Travel_App_Approval_Booking_Details_Validation()[pri:3, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:31 IST" name="Admin_Travel_App_Approval_Booking_Details_Validation" finished-at="2025-06-30T16:44:52 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" duration-ms="20075" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_App_Approval_Booking_Details_Validation -->
+        <test-method signature="Admin_Travel_App_Approval_Advance_Details_Validation()[pri:4, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:52 IST" name="Admin_Travel_App_Approval_Advance_Details_Validation" finished-at="2025-06-30T16:44:53 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" duration-ms="1679" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_App_Approval_Advance_Details_Validation -->
+        <test-method signature="Admin_Travel_App_Approval_Agenda_Details_Validation()[pri:5, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:53 IST" name="Admin_Travel_App_Approval_Agenda_Details_Validation" finished-at="2025-06-30T16:44:54 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" duration-ms="859" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_App_Approval_Agenda_Details_Validation -->
+        <test-method signature="Admin_Travel_App_Approval()[pri:6, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:44:54 IST" name="Admin_Travel_App_Approval" finished-at="2025-06-30T16:45:39 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Duplication_Validation_and_Application_Selection" duration-ms="45034" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Admin_Travel_App_Approval -->
+        <test-method signature="Admin_Travel_App_Approval_Approved_Travel_Application_Validation()[pri:1, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:45:39 IST" name="Admin_Travel_App_Approval_Approved_Travel_Application_Validation" finished-at="2025-06-30T16:45:40 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval" duration-ms="1360" status="PASS">
           <exception class="java.lang.Throwable">
             <message>
-              <![CDATA[Admin_Travel_Settlement_Applicant_Expense_Details_Adding: Limit and Difference Amounts showing wrong in Conference Exhibition Meal Expense_Type In FolderName  due to 
- Paid_Percentage_When_Receipt_Missing_Setting : false
- Paid_Percentage_Value : 0.0
- Expected Limit Amount : 150.0
- Actual Limit Amount : 0.0
- Expected Difference Amount : -1360
- Actual Difference Amount : 0.0]]>
+              <![CDATA[Admin_Travel_App_Approval_Approved_Travel_Application_Validation: After Approval User Data not matching with Expected Data In FolderName  due to 
+ Expeced Application_Date:25/6/2025 Actual Application_Date:30/6/2025
+ Expeced Employee_Name:Ms. Employee 31 Actual Employee_Name:Mr. Employee 31]]>
             </message>
             <full-stacktrace>
-              <![CDATA[java.lang.Throwable: Admin_Travel_Settlement_Applicant_Expense_Details_Adding: Limit and Difference Amounts showing wrong in Conference Exhibition Meal Expense_Type In FolderName  due to 
- Paid_Percentage_When_Receipt_Missing_Setting : false
- Paid_Percentage_Value : 0.0
- Expected Limit Amount : 150.0
- Actual Limit Amount : 0.0
- Expected Difference Amount : -1360
- Actual Difference Amount : 0.0
+              <![CDATA[java.lang.Throwable: Admin_Travel_App_Approval_Approved_Travel_Application_Validation: After Approval User Data not matching with Expected Data In FolderName  due to 
+ Expeced Application_Date:25/6/2025 Actual Application_Date:30/6/2025
+ Expeced Employee_Name:Ms. Employee 31 Actual Employee_Name:Mr. Employee 31
 at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:981)
-at Travel_Settlement_Application_Approval.Travel_Settlement_Details_Adding.Travel_Settlement_Applicant_Expense_Details_Adding(Travel_Settlement_Details_Adding.java:522)
-at Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation.Admin_Travel_Settlement_Applicant_Expense_Details_Adding(Admin_Travel_Settlement_Application_Creation.java:264)
+at Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval_Approved_Travel_Application_Validation(Admin_Travel_Application_Approval.java:934)
 at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -271,21 +148,174 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
           </exception> <!-- java.lang.Throwable -->
           <reporter-output>
             <line>
-              <![CDATA[Admin_Travel_Settlement_Applicant_Expense_Details_Adding failed due to: Max Limit Amounts showing Wrong for the Travel Expense Conference Exhibition Meal in the 3 Record In FolderName  Because Showing Max Limit of Expense Amount :0.0
- Expected Max Limit of Expense Amount :150.0]]>
-            </line>
-            <line>
-              <![CDATA[Admin_Travel_Settlement_Applicant_Expense_Details_Adding failed due to: Limit and Difference Amounts showing wrong in Conference Exhibition Meal Expense_Type In FolderName  Because 
- Paid_Percentage_When_Receipt_Missing_Setting : false
- Paid_Percentage_Value : 0.0
- Expected Limit Amount : 150.0
- Actual Limit Amount : 0.0
- Expected Difference Amount : -1360
- Actual Difference Amount : 0.0]]>
+              <![CDATA[Admin_Travel_App_Approval_Approved_Travel_Application_Validation failed due to: After Approval User Data not matching with Expected Data In FolderName  Because 
+ Expeced Application_Date:25/6/2025 Actual Application_Date:30/6/2025
+ Expeced Employee_Name:Ms. Employee 31 Actual Employee_Name:Mr. Employee 31]]>
             </line>
           </reporter-output>
-        </test-method> <!-- Admin_Travel_Settlement_Applicant_Expense_Details_Adding -->
-      </class> <!-- Travel_Settlement_Application_Approval.Admin_Travel_Settlement_Application_Creation -->
+        </test-method> <!-- Admin_Travel_App_Approval_Approved_Travel_Application_Validation -->
+        <test-method signature="ESS_Applicant_Login()[pri:2, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:45:40 IST" name="ESS_Applicant_Login" finished-at="2025-06-30T16:46:05 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.Admin_Travel_App_Approval" duration-ms="24116" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Applicant_Login -->
+        <test-method signature="ESS_Travel_App_Duplication_Validation_and_Application_Selection()[pri:1, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:46:05 IST" name="ESS_Travel_App_Duplication_Validation_and_Application_Selection" finished-at="2025-06-30T16:46:06 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Applicant_Login" duration-ms="1515" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Travel_App_Duplication_Validation_and_Application_Selection -->
+        <test-method signature="ESS_Travel_Applicant_Profile_Validation()[pri:1, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:46:06 IST" name="ESS_Travel_Applicant_Profile_Validation" finished-at="2025-06-30T16:46:09 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_App_Duplication_Validation_and_Application_Selection" duration-ms="2898" status="PASS">
+          <exception class="java.lang.Throwable">
+            <message>
+              <![CDATA[ESS_Travel_Applicant_Profile_Validation: User Profile data in Approved travel application side  was not matching with Actual data In FolderName  due to 
+ Exp_EmployeeName: Ms. Employee 31 Actual EmployeeName: Mr. Employee 31
+ Expected ApplicationDate: 30/06/2025 Actual ApplicationDate: 25/06/2025]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Throwable: ESS_Travel_Applicant_Profile_Validation: User Profile data in Approved travel application side  was not matching with Actual data In FolderName  due to 
+ Exp_EmployeeName: Ms. Employee 31 Actual EmployeeName: Mr. Employee 31
+ Expected ApplicationDate: 30/06/2025 Actual ApplicationDate: 25/06/2025
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:981)
+at Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_Applicant_Profile_Validation(Admin_Travel_Application_Approval.java:1209)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:770)
+at org.testng.TestRunner.run(TestRunner.java:591)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+at org.testng.TestNG.runSuites(TestNG.java:1032)
+at org.testng.TestNG.run(TestNG.java:1000)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Throwable -->
+          <reporter-output>
+            <line>
+              <![CDATA[ESS_Travel_Applicant_Profile_Validation failed due to: User Profile data in Approved travel application side  was not matching with Actual data In FolderName  Because 
+ Exp_EmployeeName: Ms. Employee 31 Actual EmployeeName: Mr. Employee 31
+ Expected ApplicationDate: 30/06/2025 Actual ApplicationDate: 25/06/2025]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- ESS_Travel_Applicant_Profile_Validation -->
+        <test-method signature="ESS_Travel_App_Records_Validation()[pri:2, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:46:09 IST" name="ESS_Travel_App_Records_Validation" finished-at="2025-06-30T16:46:12 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_App_Duplication_Validation_and_Application_Selection" duration-ms="3166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Travel_App_Records_Validation -->
+        <test-method signature="ESSTravel_App_Approval_Booking_Details_Validation()[pri:3, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:46:12 IST" name="ESSTravel_App_Approval_Booking_Details_Validation" finished-at="2025-06-30T16:46:21 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_App_Duplication_Validation_and_Application_Selection" duration-ms="8969" status="PASS">
+          <exception class="java.lang.Throwable">
+            <message>
+              <![CDATA[ESSTravel_App_Approval_Booking_Details_Validation: Booking details not matched with Expected Booking details In FolderName  due to Total Booking details added in the application was 14
+ Total Booking Details showing in the application side was 0
+ but total Mtached booking details was 0]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Throwable: ESSTravel_App_Approval_Booking_Details_Validation: Booking details not matched with Expected Booking details In FolderName  due to Total Booking details added in the application was 14
+ Total Booking Details showing in the application side was 0
+ but total Mtached booking details was 0
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:981)
+at CommonClasses.Booking_Details_Creation_and_Validation.Travel_Booking_Details_Validation(Booking_Details_Creation_and_Validation.java:804)
+at Travel_Application_Approval.Admin_Travel_Application_Approval.ESSTravel_App_Approval_Booking_Details_Validation(Admin_Travel_Application_Approval.java:1490)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:770)
+at org.testng.TestRunner.run(TestRunner.java:591)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+at org.testng.TestNG.runSuites(TestNG.java:1032)
+at org.testng.TestNG.run(TestNG.java:1000)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Throwable -->
+          <reporter-output>
+            <line>
+              <![CDATA[ESSTravel_App_Approval_Booking_Details_Validation failed due to: Booking details not matched with Expected Booking details In FolderName  Because Total Booking details added in the application was 14
+ Total Booking Details showing in the application side was 0
+ but total Mtached booking details was 0]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- ESSTravel_App_Approval_Booking_Details_Validation -->
+        <test-method signature="ESS_Travel_App_Approval_Advance_Details_Validation()[pri:4, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:46:21 IST" name="ESS_Travel_App_Approval_Advance_Details_Validation" finished-at="2025-06-30T16:46:23 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_App_Duplication_Validation_and_Application_Selection" duration-ms="1494" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ESS_Travel_App_Approval_Advance_Details_Validation -->
+        <test-method signature="ESS_Travel_App_Approval_Agenda_Details_Validation()[pri:5, instance:Travel_Application_Approval.Admin_Travel_Application_Approval@56b05bd7]" started-at="2025-06-30T16:46:23 IST" name="ESS_Travel_App_Approval_Agenda_Details_Validation" finished-at="2025-06-30T16:46:24 IST" depends-on-methods="Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_App_Duplication_Validation_and_Application_Selection" duration-ms="1041" status="PASS">
+          <exception class="java.lang.Throwable">
+            <message>
+              <![CDATA[ESS_Travel_App_Approval_Agenda_Details_Validation: Agenda Details was showing Wrong in applicant side after approvalIn FolderName  due to ]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Throwable: ESS_Travel_App_Approval_Agenda_Details_Validation: Agenda Details was showing Wrong in applicant side after approvalIn FolderName  due to 
+at BaseSetup.DriverSetup.TakeScreenshotOnImage(DriverSetup.java:981)
+at Travel_Application_Approval.Admin_Travel_Application_Approval.ESS_Travel_App_Approval_Agenda_Details_Validation(Admin_Travel_Application_Approval.java:1605)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:770)
+at org.testng.TestRunner.run(TestRunner.java:591)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+at org.testng.TestNG.runSuites(TestNG.java:1032)
+at org.testng.TestNG.run(TestNG.java:1000)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Throwable -->
+          <reporter-output>
+            <line>
+              <![CDATA[ESS_Travel_App_Approval_Agenda_Details_Validation failed due to: Agenda Details was showing Wrong in applicant side after approvalIn FolderName  Because ]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- ESS_Travel_App_Approval_Agenda_Details_Validation -->
+      </class> <!-- Travel_Application_Approval.Admin_Travel_Application_Approval -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

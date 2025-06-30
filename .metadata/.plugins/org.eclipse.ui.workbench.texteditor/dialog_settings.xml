@@ -10,6 +10,7 @@
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="replacehistory">
+			<item value="TravelTableXpath + &quot;"/>
 			<item value="ExpenseDetailsTableXpath+ &quot;"/>
 			<item value=","/>
 			<item value="CaseName,&quot; &quot;, FolderName); "/>
@@ -24,12 +25,15 @@
 			<item value="Grade"/>
 			<item value="xSelected"/>
 			<item value="+(j+1)+"/>
-			<item value="CityTableXpath+&quot;"/>
 		</list>
 		<list key="findhistory">
+			<item value="//span[1]"/>
+			<item value="&quot;(//table[@id=&apos;ctl00_ContentPlaceHolder3_grv_TravelDetail&apos;])[1]"/>
+			<item value="&#x09;"/>
+			<item value="travel_application_ID"/>
+			<item value="draft"/>
 			<item value="Get_User_Expense_Limits_With_Category"/>
 			<item value="&quot;//table[@id=&apos;ctl00_ContentPlaceHolder3_gridSettlement&apos;]"/>
-			<item value="&#x09;"/>
 			<item value="int "/>
 			<item value="boolean "/>
 			<item value=";"/>
@@ -38,10 +42,6 @@
 			<item value="advance"/>
 			<item value="Total_City_LIst"/>
 			<item value="city"/>
-			<item value="CaseName,&quot;&quot;, FolderName); "/>
-			<item value="ds.TakeScreenshotOnImage(&quot;Expense Data Null In &quot;+TableCategory+&quot; &quot;+ExpenseType+&quot; &quot;+CaseName,&quot;&quot;, FolderName);"/>
-			<item value="ds.TakeScreenshotOnImage(&quot;Expense Data Null for &quot;+ExpenseType+&quot; &quot;+CaseName,&quot;&quot;, FolderName);"/>
-			<item value="ds.idClick(&quot;__tab_ctl00_ContentPlaceHolder2_Tabbind_Tab_City_Search&quot;);"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

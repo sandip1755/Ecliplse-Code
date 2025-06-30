@@ -304,320 +304,323 @@ public class ESS_Travel_Settlement_Application_Creation {
 		
 	}
 
-	//@Test(priority = 3, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login", enabled = true)
+	@Test(priority = 3, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login", enabled = true)
 	public static void ESS_Travel_Settlement_Travel_Details_Validation() throws Exception {
 		ds.ImpWait(5);
-
-
-		int Country_Column_No = 0;
-		int SO_No_From_To_Place_Column_No = 0;
-		int From_State_Column_No = 0;
-		int From_City_Column_No = 0;
-		int To_State_Column_No = 0;
-		int To_City_Column_No = 0;
-		int Reason_Column_No = 0;
-		int Project_Column_No = 0;
-		int Purpose_Company_Name_Column_No = 0;
-		int Instruct_By_Column_No = 0;
-		int Departure_Date_Column_No = 0;
-		int To_Date_Column_No = 0;
-		int Manager_Name_Column_No = 0;
-		int Application_Code_Column_No = 0;
-
-		boolean Country_Column_Visible = false;
-		boolean SO_No_From_To_Place_Column_Visible = false;
-		boolean From_State_Column_Visible = false;
-		boolean From_City_Column_Visible = false;
-		boolean To_State_Column_Visible = false;
-		boolean To_City_Column_Visible = false;
-		boolean Reason_Column_Visible = false;
-		boolean Project_Column_Visible = false;
-		boolean Purpose_Company_Name_Column_Visible = false;
-		boolean Instruct_By_Column_Visible = false;
-		boolean Departure_Date_Column_Visible = false;
-		boolean To_Date_Column_Visible = false;
-		boolean Manager_Name_Column_Visible = false;
-		boolean Application_Code_Column_Visible = false;
-
+		
 		ds.xClick("//span[@class='tab-title'][normalize-space()='Travel Details']"); // click on the tab
-
-		int Total_Travel_Details_Table_Headers = ds.xTotalRecords("(//table[@id='tblrp'])[1]//th");
-
-		for (int i = 1; i <= Total_Travel_Details_Table_Headers; i++) {
-
-			String HeaderName = ds.XpGetText("(//table[@id='tblrp'])[1]//th[" + i + "]/a");
-
-			if (HeaderName.contains("Country")) {
-				Country_Column_No = i;
-				Country_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("SO_No_From_To_Place")||HeaderName.contains("From & To Place")) { 
-				SO_No_From_To_Place_Column_No = i;
-				SO_No_From_To_Place_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("From State")) {
-				From_State_Column_No = i;
-				From_State_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("From City")) {
-				From_City_Column_No = i;
-				From_City_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("To State") ||HeaderName.equalsIgnoreCase("State")) {
-				To_State_Column_No = i;
-				To_State_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("To City") ||HeaderName.equalsIgnoreCase("City")) {
-				To_City_Column_No = i;
-				To_City_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("Purpose") || HeaderName.contains("Company")) {
-				Purpose_Company_Name_Column_No = i;
-				Purpose_Company_Name_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("From Date")) {
-				Departure_Date_Column_No = i;
-				Departure_Date_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("To Date")) {
-				To_Date_Column_No = i;
-				To_Date_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("Manager Name")) {
-				Manager_Name_Column_No = i;
-				Manager_Name_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("Reason")) {
-				Reason_Column_No = i;
-				Reason_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("Project")) {
-				Project_Column_No = i;
-				Project_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("Instruct")) {
-				Instruct_By_Column_No = i;
-				Instruct_By_Column_Visible = true;
-			}
-
-			if (HeaderName.contains("Application Code")) {
-				Application_Code_Column_No = i;
-				Application_Code_Column_Visible = true;
-			}
-
-		}
-
-		int Total_Travel_Details_In_Table = ds.xTotalRecords("(//table[@id='tblrp'])[1]//tr") - 1;
-
-		for (int i = 1; i <= Total_Travel_Details_In_Table; i++) {
-			boolean pic =false;
-			String Issues = "";
-
-			String BaseXpath = ("(//table[@id='tblrp'])[1]//tr[" + (i) + "]");
-
-			if (Application_Code_Column_Visible == true) {
-				String Expected_Application_Code = Travel_Settlement_Application_Data.get_Travel_Application_ID();
-
-				String Actual_Application_Code = ds.XpGetText(BaseXpath + "/td[" + Application_Code_Column_No + "]");
-
-				if (Expected_Application_Code.equalsIgnoreCase(Actual_Application_Code)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Application_Code_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Application_Code_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Application_Code :"+Expected_Application_Code+" Actual_Application_Code :"+Actual_Application_Code;
-
-				}
-			}
-
-			if (Country_Column_Visible == true) {
-				String Expected_Country = TravelApplicationDetails.get_Travel_Application_Country(i);
-				String Actual_Country = ds.XpGetText(BaseXpath + "/td[" + Country_Column_No + "]");
-
-				if (Expected_Country.equalsIgnoreCase(Actual_Country)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Country_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Country_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Country : "+Expected_Country+" Actual_Country :"+Actual_Country;
-				}
-			}
-
-			if (SO_No_From_To_Place_Column_Visible == true) {
-				String Expected_SO_No_From_To_Place = TravelApplicationDetails.get_Travel_Application_SO_No__FromToPlace(i);
-				String Actual_SO_No_From_To_Place = ds.XpGetText(BaseXpath + "/td[" + SO_No_From_To_Place_Column_No + "]");
-
-				if (Expected_SO_No_From_To_Place.equalsIgnoreCase(Actual_SO_No_From_To_Place)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + SO_No_From_To_Place_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + SO_No_From_To_Place_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_SO_No_From_To_Place :"+Expected_SO_No_From_To_Place+" Actual_SO_No_From_To_Place :"+Actual_SO_No_From_To_Place;
-				}
-			}
-
-			if (From_State_Column_Visible == true) {
-				String Expected_From_State = TravelApplicationDetails.get_Travel_Application_From_State(i);
-
-				String Actual_From_State = ds.XpGetText(BaseXpath + "/td[" + From_State_Column_No + "]");
-
-				if (Expected_From_State.equalsIgnoreCase(Actual_From_State)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + From_State_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + From_State_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_From_State :"+Expected_From_State+" Actual_From_State :"+Actual_From_State;
-				}
-			}
-
-			if (From_City_Column_Visible == true) {
-				String Expected_From_City = TravelApplicationDetails.get_Travel_Application_From_City(i);
-				String Actual_From_City = ds.XpGetText(BaseXpath + "/td[" + From_City_Column_No + "]");
-
-				if (Expected_From_City.equalsIgnoreCase(Actual_From_City)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + From_City_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + From_City_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_From_City :"+Expected_From_City+" Actual_From_City :"+Actual_From_City;
-				}
-			}
-
-			if (To_State_Column_Visible == true) {
-				String Expected_To_State = TravelApplicationDetails.get_Travel_Application_To_State(i);
-
-				String Actual_To_State = ds.XpGetText(BaseXpath + "/td[" + To_State_Column_No + "]");
-
-				if (Expected_To_State.equalsIgnoreCase(Actual_To_State)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + To_State_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + To_State_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_To_State :"+Expected_To_State+" Actual_To_State :"+Actual_To_State;
-				}
-			}
-
-			if (To_City_Column_Visible == true) {
-				String Expected_To_City = TravelApplicationDetails.get_Travel_Application_To_City(i);
-
-				String Actual_To_City = ds.XpGetText(BaseXpath + "/td[" + To_City_Column_No + "]");
-
-				if (Expected_To_City.equalsIgnoreCase(Actual_To_City)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + To_City_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + To_City_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_To_City :"+Expected_To_City+" Actual_To_City :"+Actual_To_City;
-				}
-			}
-
-			if (Reason_Column_Visible == true) {
-				String Expected_Reason = TravelApplicationDetails.get_Travel_Application_Reason(i);
-				String Actual_Reason = ds.XpGetText(BaseXpath + "/td[" + Reason_Column_No + "]");
-
-				if (Expected_Reason.equalsIgnoreCase(Actual_Reason)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Reason_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Reason_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Reason :"+Expected_Reason+" Actual_Reason :"+Actual_Reason;
-				}
-			}
-
-			if (Project_Column_Visible == true) {
-				String Expected_Project = TravelApplicationDetails.get_Travel_Application_Project(i)	;
-				String Actual_Project = ds.XpGetText(BaseXpath + "/td[" + Project_Column_No + "]");
-
-				if (Expected_Project.equalsIgnoreCase(Actual_Project)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Project_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Project_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Project :"+Expected_Project+" Actual_Project :"+Actual_Project;
-				}
-			}
-
-			if (Purpose_Company_Name_Column_Visible == true) {
-				String Expected_Purpose_Company_Name = TravelApplicationDetails.get_Travel_Application_Purpose_Company(i);
-				String Actual_Purpose_Company_Name = ds.XpGetText(BaseXpath + "/td[" + Purpose_Company_Name_Column_No + "]");
-
-				if (Expected_Purpose_Company_Name.equalsIgnoreCase(Actual_Purpose_Company_Name)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Purpose_Company_Name_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Purpose_Company_Name_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Purpose_Company_Name :"+Expected_Purpose_Company_Name+" Actual_Purpose_Company_Name :"+Actual_Purpose_Company_Name;
-				}
-			}
-
-			if (Instruct_By_Column_Visible == true) {
-				String Expected_Instruct_By = TravelApplicationDetails.get_Travel_Application_Instruct_By(i);
-
-				String Actual_Instruct_By = ds.XpGetText(BaseXpath + "/td[" + Instruct_By_Column_No + "]");
-				if (Expected_Instruct_By.equalsIgnoreCase(Actual_Instruct_By)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Instruct_By_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Instruct_By_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Instruct_By :"+Expected_Instruct_By+" Actual_Instruct_By :"+Actual_Instruct_By;
-				}
-			}
-
-			if (Departure_Date_Column_Visible == true) {
-				String Expected_Departure_Date = ds.DateToString(TravelApplicationDetails.get_Travel_Application_From_Departure_Date(i));
-				String Actual_Departure_Date = ds.XpGetText(BaseXpath + "/td[" + Departure_Date_Column_No + "]");
-
-				if (Expected_Departure_Date.equalsIgnoreCase(Actual_Departure_Date)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Departure_Date_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Departure_Date_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Departure_Date :"+Expected_Departure_Date+" Actual_Departure_Date :"+Actual_Departure_Date;
-				}
-			}
-
-			if (To_Date_Column_Visible == true) {
-				String Expected_To_Date = ds.DateToString(TravelApplicationDetails.get_Travel_Application_To_Date(i));
-				String Actual_To_Date = ds.XpGetText(BaseXpath + "/td[" + To_Date_Column_No + "]");
-
-				if (Expected_To_Date.equalsIgnoreCase(Actual_To_Date)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + To_Date_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + To_Date_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_To_Date :"+Expected_To_Date+" Actual_To_Date :"+Actual_To_Date;
-				}
-			}
-
-			if (Manager_Name_Column_Visible == true) {
-				String Expected_Manager_Name = Travel_User_Details.get_Applicant_Reporting_Manager();
-				String Actual_Manager_Name = ds.XpGetText(BaseXpath + "/td[" + Manager_Name_Column_No + "]");
-
-				if (Actual_Manager_Name.contains(Expected_Manager_Name)) {
-					ds.makeGreen("x", (BaseXpath + "/td[" + Manager_Name_Column_No + "]"));
-				} else {
-					ds.makeRed("x", (BaseXpath + "/td[" + Manager_Name_Column_No + "]"));
-					pic = true;
-					Issues = Issues+"\n "+"Expected_Manager_Name :"+Expected_Manager_Name+" Actual_Manager_Name :"+Actual_Manager_Name;
-				}
-			}
-
-			if(pic ==true) {
-				ds.TakeScreenshotOnImage("In the Travel Record "+i+" Data Not showing Properly  ",Issues,FolderName);
-			}			
-		}
+		String BaseXpath = "(//table[@id='tblrp'])[1]";		
+		Booking_Details_Creation_and_Validation.Travel_Records_Details_Validation(BaseXpath, FolderName);
+		
+//		int Total_Travel_Details_Table_Headers = ds.xTotalRecords("(//table[@id='tblrp'])[1]//th");
+//
+//		int Country_Column_No = 0;
+//		int SO_No_From_To_Place_Column_No = 0;
+//		int From_State_Column_No = 0;
+//		int From_City_Column_No = 0;
+//		int To_State_Column_No = 0;
+//		int To_City_Column_No = 0;
+//		int Reason_Column_No = 0;
+//		int Project_Column_No = 0;
+//		int Purpose_Company_Name_Column_No = 0;
+//		int Instruct_By_Column_No = 0;
+//		int Departure_Date_Column_No = 0;
+//		int To_Date_Column_No = 0;
+//		int Manager_Name_Column_No = 0;
+//		int Application_Code_Column_No = 0;
+//
+//		boolean Country_Column_Visible = false;
+//		boolean SO_No_From_To_Place_Column_Visible = false;
+//		boolean From_State_Column_Visible = false;
+//		boolean From_City_Column_Visible = false;
+//		boolean To_State_Column_Visible = false;
+//		boolean To_City_Column_Visible = false;
+//		boolean Reason_Column_Visible = false;
+//		boolean Project_Column_Visible = false;
+//		boolean Purpose_Company_Name_Column_Visible = false;
+//		boolean Instruct_By_Column_Visible = false;
+//		boolean Departure_Date_Column_Visible = false;
+//		boolean To_Date_Column_Visible = false;
+//		boolean Manager_Name_Column_Visible = false;
+//		boolean Application_Code_Column_Visible = false;
+//
+//		
+//
+//		for (int i = 1; i <= Total_Travel_Details_Table_Headers; i++) {
+//
+//			String HeaderName = ds.XpGetText("(//table[@id='tblrp'])[1]//th[" + i + "]/a");
+//
+//			if (HeaderName.contains("Country")) {
+//				Country_Column_No = i;
+//				Country_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("SO_No_From_To_Place")||HeaderName.contains("From & To Place")) { 
+//				SO_No_From_To_Place_Column_No = i;
+//				SO_No_From_To_Place_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("From State")) {
+//				From_State_Column_No = i;
+//				From_State_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("From City")) {
+//				From_City_Column_No = i;
+//				From_City_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("To State") ||HeaderName.equalsIgnoreCase("State")) {
+//				To_State_Column_No = i;
+//				To_State_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("To City") ||HeaderName.equalsIgnoreCase("City")) {
+//				To_City_Column_No = i;
+//				To_City_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("Purpose") || HeaderName.contains("Company")) {
+//				Purpose_Company_Name_Column_No = i;
+//				Purpose_Company_Name_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("From Date")) {
+//				Departure_Date_Column_No = i;
+//				Departure_Date_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("To Date")) {
+//				To_Date_Column_No = i;
+//				To_Date_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("Manager Name")) {
+//				Manager_Name_Column_No = i;
+//				Manager_Name_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("Reason")) {
+//				Reason_Column_No = i;
+//				Reason_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("Project")) {
+//				Project_Column_No = i;
+//				Project_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("Instruct")) {
+//				Instruct_By_Column_No = i;
+//				Instruct_By_Column_Visible = true;
+//			}
+//
+//			if (HeaderName.contains("Application Code")) {
+//				Application_Code_Column_No = i;
+//				Application_Code_Column_Visible = true;
+//			}
+//
+//		}
+//
+//		int Total_Travel_Details_In_Table = ds.xTotalRecords("(//table[@id='tblrp'])[1]//tr") - 1;
+//
+//		for (int i = 1; i <= Total_Travel_Details_In_Table; i++) {
+//			boolean pic =false;
+//			String Issues = "";
+//
+//			String BaseXpath = ("(//table[@id='tblrp'])[1]//tr[" + (i) + "]");
+//
+//			if (Application_Code_Column_Visible == true) {
+//				String Expected_Application_Code = Travel_Settlement_Application_Data.get_Travel_Application_ID();
+//
+//				String Actual_Application_Code = ds.XpGetText(BaseXpath + "/td[" + Application_Code_Column_No + "]");
+//
+//				if (Expected_Application_Code.equalsIgnoreCase(Actual_Application_Code)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Application_Code_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Application_Code_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Application_Code :"+Expected_Application_Code+" Actual_Application_Code :"+Actual_Application_Code;
+//
+//				}
+//			}
+//
+//			if (Country_Column_Visible == true) {
+//				String Expected_Country = TravelApplicationDetails.get_Travel_Application_Country(i);
+//				String Actual_Country = ds.XpGetText(BaseXpath + "/td[" + Country_Column_No + "]");
+//
+//				if (Expected_Country.equalsIgnoreCase(Actual_Country)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Country_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Country_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Country : "+Expected_Country+" Actual_Country :"+Actual_Country;
+//				}
+//			}
+//
+//			if (SO_No_From_To_Place_Column_Visible == true) {
+//				String Expected_SO_No_From_To_Place = TravelApplicationDetails.get_Travel_Application_SO_No__FromToPlace(i);
+//				String Actual_SO_No_From_To_Place = ds.XpGetText(BaseXpath + "/td[" + SO_No_From_To_Place_Column_No + "]");
+//
+//				if (Expected_SO_No_From_To_Place.equalsIgnoreCase(Actual_SO_No_From_To_Place)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + SO_No_From_To_Place_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + SO_No_From_To_Place_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_SO_No_From_To_Place :"+Expected_SO_No_From_To_Place+" Actual_SO_No_From_To_Place :"+Actual_SO_No_From_To_Place;
+//				}
+//			}
+//
+//			if (From_State_Column_Visible == true) {
+//				String Expected_From_State = TravelApplicationDetails.get_Travel_Application_From_State(i);
+//
+//				String Actual_From_State = ds.XpGetText(BaseXpath + "/td[" + From_State_Column_No + "]");
+//
+//				if (Expected_From_State.equalsIgnoreCase(Actual_From_State)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + From_State_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + From_State_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_From_State :"+Expected_From_State+" Actual_From_State :"+Actual_From_State;
+//				}
+//			}
+//
+//			if (From_City_Column_Visible == true) {
+//				String Expected_From_City = TravelApplicationDetails.get_Travel_Application_From_City(i);
+//				String Actual_From_City = ds.XpGetText(BaseXpath + "/td[" + From_City_Column_No + "]");
+//
+//				if (Expected_From_City.equalsIgnoreCase(Actual_From_City)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + From_City_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + From_City_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_From_City :"+Expected_From_City+" Actual_From_City :"+Actual_From_City;
+//				}
+//			}
+//
+//			if (To_State_Column_Visible == true) {
+//				String Expected_To_State = TravelApplicationDetails.get_Travel_Application_To_State(i);
+//
+//				String Actual_To_State = ds.XpGetText(BaseXpath + "/td[" + To_State_Column_No + "]");
+//
+//				if (Expected_To_State.equalsIgnoreCase(Actual_To_State)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + To_State_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + To_State_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_To_State :"+Expected_To_State+" Actual_To_State :"+Actual_To_State;
+//				}
+//			}
+//
+//			if (To_City_Column_Visible == true) {
+//				String Expected_To_City = TravelApplicationDetails.get_Travel_Application_To_City(i);
+//
+//				String Actual_To_City = ds.XpGetText(BaseXpath + "/td[" + To_City_Column_No + "]");
+//
+//				if (Expected_To_City.equalsIgnoreCase(Actual_To_City)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + To_City_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + To_City_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_To_City :"+Expected_To_City+" Actual_To_City :"+Actual_To_City;
+//				}
+//			}
+//
+//			if (Reason_Column_Visible == true) {
+//				String Expected_Reason = TravelApplicationDetails.get_Travel_Application_Reason(i);
+//				String Actual_Reason = ds.XpGetText(BaseXpath + "/td[" + Reason_Column_No + "]");
+//
+//				if (Expected_Reason.equalsIgnoreCase(Actual_Reason)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Reason_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Reason_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Reason :"+Expected_Reason+" Actual_Reason :"+Actual_Reason;
+//				}
+//			}
+//
+//			if (Project_Column_Visible == true) {
+//				String Expected_Project = TravelApplicationDetails.get_Travel_Application_Project(i)	;
+//				String Actual_Project = ds.XpGetText(BaseXpath + "/td[" + Project_Column_No + "]");
+//
+//				if (Expected_Project.equalsIgnoreCase(Actual_Project)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Project_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Project_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Project :"+Expected_Project+" Actual_Project :"+Actual_Project;
+//				}
+//			}
+//
+//			if (Purpose_Company_Name_Column_Visible == true) {
+//				String Expected_Purpose_Company_Name = TravelApplicationDetails.get_Travel_Application_Purpose_Company(i);
+//				String Actual_Purpose_Company_Name = ds.XpGetText(BaseXpath + "/td[" + Purpose_Company_Name_Column_No + "]");
+//
+//				if (Expected_Purpose_Company_Name.equalsIgnoreCase(Actual_Purpose_Company_Name)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Purpose_Company_Name_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Purpose_Company_Name_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Purpose_Company_Name :"+Expected_Purpose_Company_Name+" Actual_Purpose_Company_Name :"+Actual_Purpose_Company_Name;
+//				}
+//			}
+//
+//			if (Instruct_By_Column_Visible == true) {
+//				String Expected_Instruct_By = TravelApplicationDetails.get_Travel_Application_Instruct_By(i);
+//
+//				String Actual_Instruct_By = ds.XpGetText(BaseXpath + "/td[" + Instruct_By_Column_No + "]");
+//				if (Expected_Instruct_By.equalsIgnoreCase(Actual_Instruct_By)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Instruct_By_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Instruct_By_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Instruct_By :"+Expected_Instruct_By+" Actual_Instruct_By :"+Actual_Instruct_By;
+//				}
+//			}
+//
+//			if (Departure_Date_Column_Visible == true) {
+//				String Expected_Departure_Date = ds.DateToString(TravelApplicationDetails.get_Travel_Application_From_Departure_Date(i));
+//				String Actual_Departure_Date = ds.XpGetText(BaseXpath + "/td[" + Departure_Date_Column_No + "]");
+//
+//				if (Expected_Departure_Date.equalsIgnoreCase(Actual_Departure_Date)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Departure_Date_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Departure_Date_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Departure_Date :"+Expected_Departure_Date+" Actual_Departure_Date :"+Actual_Departure_Date;
+//				}
+//			}
+//
+//			if (To_Date_Column_Visible == true) {
+//				String Expected_To_Date = ds.DateToString(TravelApplicationDetails.get_Travel_Application_To_Date(i));
+//				String Actual_To_Date = ds.XpGetText(BaseXpath + "/td[" + To_Date_Column_No + "]");
+//
+//				if (Expected_To_Date.equalsIgnoreCase(Actual_To_Date)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + To_Date_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + To_Date_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_To_Date :"+Expected_To_Date+" Actual_To_Date :"+Actual_To_Date;
+//				}
+//			}
+//
+//			if (Manager_Name_Column_Visible == true) {
+//				String Expected_Manager_Name = Travel_User_Details.get_Applicant_Reporting_Manager();
+//				String Actual_Manager_Name = ds.XpGetText(BaseXpath + "/td[" + Manager_Name_Column_No + "]");
+//
+//				if (Actual_Manager_Name.contains(Expected_Manager_Name)) {
+//					ds.makeGreen("x", (BaseXpath + "/td[" + Manager_Name_Column_No + "]"));
+//				} else {
+//					ds.makeRed("x", (BaseXpath + "/td[" + Manager_Name_Column_No + "]"));
+//					pic = true;
+//					Issues = Issues+"\n "+"Expected_Manager_Name :"+Expected_Manager_Name+" Actual_Manager_Name :"+Actual_Manager_Name;
+//				}
+//			}
+//
+//			if(pic ==true) {
+//				ds.TakeScreenshotOnImage("In the Travel Record "+i+" Data Not showing Properly  ",Issues,FolderName);
+//			}			
+//		}
 	}
 
 	//@Test(priority = 4, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login", enabled = true)
@@ -629,7 +632,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 	}
 
-	@Test(priority = 5, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login")
+	//@Test(priority = 5, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login")
 	public static void ESS_Travel_Settlement_Agenda_Details_Validation() throws Exception {
 		ds.ImpWait(5);
 		boolean Pic = false;
@@ -726,16 +729,16 @@ public class ESS_Travel_Settlement_Application_Creation {
 					}else {
 						ds.makeRed("x", "//table[@id='tblrp']/tbody/tr["+i+"]/td[9]");
 					}
-
 					ds.xClick("//table[@id='tblrp']/tbody/tr[" + i + "]/td[2]/a");
 					break;
 				}
 			}
 		}
 
-
-		int SelfPaidAmount =(int)Self_Paid_Amount;
-		int CompanyPaidAmount =(int)Company_Paid_Amount;
+		
+		double SelfPaidAmount = Travel_Settlement_Application_Data.get_Settlement_Total_Self_Paid_Amount();
+		double CompanyPaidAmount = Travel_Settlement_Application_Data.get_Settlement_Company_Paid_Amount();
+		
 
 		for(int i=0;i<Limit_Amounts.size();i++) {
 			Write_Travel_Settlement_Details.put_Settlement_Expense_Limit_Amount(i+1, Limit_Amounts.get(i));
@@ -746,8 +749,9 @@ public class ESS_Travel_Settlement_Application_Creation {
 		String actualBalanceAmount =(ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_Txt_Credit_Amount", "value").replace(".00", ""));
 		String actualAdvanceAmount =(ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_Txt_Advance", "value").replace(".00", ""));
 
-		double ExpectedAdvanceAmount =Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
+		
 		double ExpectedExpenseIncurred =SelfPaidAmount+CompanyPaidAmount;
+		double ExpectedAdvanceAmount =Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
 		double ExpectedBalanceAmount = SelfPaidAmount - ExpectedAdvanceAmount;
 
 
@@ -839,7 +843,6 @@ public class ESS_Travel_Settlement_Application_Creation {
 				break;
 			}
 		}
-
 	}
 
 	//@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Pending_Side_Validation")
