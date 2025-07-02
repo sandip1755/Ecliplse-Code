@@ -27,6 +27,8 @@
 			<item value="+(j+1)+"/>
 		</list>
 		<list key="findhistory">
+			<item value="findelements"/>
+			<item value="wind"/>
 			<item value="//span[1]"/>
 			<item value="&quot;(//table[@id=&apos;ctl00_ContentPlaceHolder3_grv_TravelDetail&apos;])[1]"/>
 			<item value="&#x09;"/>
@@ -40,8 +42,6 @@
 			<item value="&#x09;&#x09;"/>
 			<item value="if(AddedAmount&gt;ExpMaxLimitExpenseAmount) {"/>
 			<item value="advance"/>
-			<item value="Total_City_LIst"/>
-			<item value="city"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

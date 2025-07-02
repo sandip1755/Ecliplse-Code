@@ -21,9 +21,8 @@ import All_Travel_Module_Creation_Data_Classes.Travel_User_Details;
 
 public class Admin_Travel_Application_Approval {
 
-	static String FolderName = "Admin_Travel_Appli_Approval";
+	static String FolderName = "Admin Travel Application Approval";
 	static DriverSetup ds = new DriverSetup();
-
 
 
 	@Test(priority = 1)

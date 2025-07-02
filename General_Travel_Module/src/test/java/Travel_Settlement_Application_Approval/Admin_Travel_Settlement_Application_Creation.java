@@ -18,7 +18,8 @@ import BaseSetup.DriverSetup;
 import CommonClasses.Booking_Details_Creation_and_Validation;
 
 public class Admin_Travel_Settlement_Application_Creation {
-
+	
+	
 	public static String UploadImageFile = System.getProperty("user.dir")+ ("\\Travel_Files\\Travel_Issues_Pictures\\Testing Upload Files\\Test Upload File.png");
 
 	static String FolderName = "Admin_Travel_Settlement_Application";

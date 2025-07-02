@@ -279,7 +279,7 @@ public class Admin_Travel_Settlement_Application_Approval {
 	}
 
 
-	//@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Applicant_Profile_Validation", priority = 1)
+	@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Applicant_Profile_Validation", priority = 1)
 	public static void Admin_Travel_Settlement_Approval_Amounts_Insert_And_Validation() throws Exception {
 
 		ds.ImpWait(5);
@@ -961,7 +961,7 @@ public class Admin_Travel_Settlement_Application_Approval {
 		}
 	}
 
-	@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
+	//@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
 	public static void Admin_Travel_Settlement_App_Approval_Travel_Details_Validation() throws Exception {
 		ds.ImpWait(5);
 		

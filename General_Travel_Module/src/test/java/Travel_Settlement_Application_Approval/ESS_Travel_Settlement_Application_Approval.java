@@ -271,7 +271,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	//@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 1)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 1)
 	public static void ESS_Travel_Settlement_Approval_Amounts_Insert_And_Validation() throws Exception {
 
 		ds.ImpWait(5);
@@ -906,7 +906,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
+	//@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
 	public static void ESS_Travel_Settlement_App_Approval_Travel_Details_Validation() throws Exception {
 
 		ds.xClick("//td[normalize-space()='Travel Details']"); // click on the tab

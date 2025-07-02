@@ -30,8 +30,8 @@ public class ESS_Travel_Settlement_Application_Creation {
 	static double Self_Paid_Amount = 0;
 	static double Company_Paid_Amount = 0;
 	static List<Double> Limit_Amounts = new ArrayList<Double>();
-
-
+	
+	
 	@Test(priority = 1)
 	public static void ESS_Travel_Settlement_Applicant_Login() throws Exception {
 		ds.ImpWait(4);
@@ -623,7 +623,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 //		}
 	}
 
-	//@Test(priority = 4, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login", enabled = true)
+	@Test(priority = 4, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login", enabled = true)
 	public static void ESS_Travel_Settlement_Travel_Booking_Details_Validation() throws Exception {
 		ds.ImpWait(5);
 		ds.xClick("//span[@class='tab-title'][normalize-space()='Other Details']"); // click on the tab
@@ -632,7 +632,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 	}
 
-	//@Test(priority = 5, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login")
+	@Test(priority = 5, dependsOnMethods = "ESS_Travel_Settlement_Applicant_Login")
 	public static void ESS_Travel_Settlement_Agenda_Details_Validation() throws Exception {
 		ds.ImpWait(5);
 		boolean Pic = false;
@@ -686,7 +686,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 
 	}
 
-	//@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Agenda_Details_Validation")
+	@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Agenda_Details_Validation")
 	public static void ESS_Travel_Settlement_Application_Submittion() throws Exception {
 		ds.ImpWait(5);
 
@@ -812,7 +812,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 	}
 
 
-	//@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Application_Submittion")
+	@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Application_Submittion")
 	public static void ESS_Travel_Settlement_Pending_Side_Validation() throws Exception {
 
 		ds.ImpWait(5);
@@ -845,7 +845,7 @@ public class ESS_Travel_Settlement_Application_Creation {
 		}
 	}
 
-	//@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Pending_Side_Validation")
+	@Test(priority = 1, dependsOnMethods = "ESS_Travel_Settlement_Pending_Side_Validation")
 	public static void ESS_Travel_Settlement_ApplicantLogout() {
 		ds.ESSLogOut();
 	}

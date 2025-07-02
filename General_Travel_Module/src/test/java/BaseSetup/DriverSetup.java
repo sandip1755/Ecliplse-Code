@@ -70,7 +70,6 @@ public class DriverSetup {
 		WebDriverManager.chromedriver().setup();
 		WebDriver driver = new ChromeDriver(options);
 		driver.manage().window().maximize();
-
 		return driver;
 		//	options.addArguments("--incognito");
 
