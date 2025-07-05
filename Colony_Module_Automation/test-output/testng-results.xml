@@ -1,17 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+<testng-results ignored="0" total="2" passed="1" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-06-11T16:45:56 IST" name="Default suite" finished-at="2025-06-11T16:58:04 IST" duration-ms="727136">
+  <suite started-at="2025-07-05T17:06:10 IST" name="Default suite" finished-at="2025-07-05T17:10:00 IST" duration-ms="229674">
     <groups>
     </groups>
-    <test started-at="2025-06-11T16:45:56 IST" name="Default test" finished-at="2025-06-11T16:58:04 IST" duration-ms="727136">
+    <test started-at="2025-07-05T17:06:10 IST" name="Default test" finished-at="2025-07-05T17:10:00 IST" duration-ms="229674">
       <class name="Masters_Creation.Colony_Master_Creation">
-        <test-method signature="Admin_Login()[pri:1, instance:Masters_Creation.Colony_Master_Creation@20a47036]" started-at="2025-06-11T16:45:57 IST" name="Admin_Login" finished-at="2025-06-11T16:46:10 IST" duration-ms="13744" status="PASS">
+        <test-method signature="Admin_Login()[pri:1, instance:Masters_Creation.Colony_Master_Creation@25ea068e]" started-at="2025-07-05T17:06:10 IST" name="Admin_Login" finished-at="2025-07-05T17:07:43 IST" duration-ms="92657" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Admin_Login -->
-        <test-method signature="Block_Room_Master_Creation()[pri:2, instance:Masters_Creation.Colony_Master_Creation@20a47036]" started-at="2025-06-11T16:46:10 IST" name="Block_Room_Master_Creation" finished-at="2025-06-11T16:58:04 IST" depends-on-methods="Masters_Creation.Colony_Master_Creation.Admin_Login" duration-ms="713253" status="PASS">
+        <test-method signature="Block_Room_Master_Creation()[pri:2, instance:Masters_Creation.Colony_Master_Creation@25ea068e]" started-at="2025-07-05T17:07:43 IST" name="Block_Room_Master_Creation" finished-at="2025-07-05T17:10:00 IST" depends-on-methods="Masters_Creation.Colony_Master_Creation.Admin_Login" duration-ms="136908" status="FAIL">
+          <exception class="org.openqa.selenium.StaleElementReferenceException">
+            <message>
+              <![CDATA[stale element reference: stale element not found in the current frame
+  (Session info: chrome=138.0.7204.96)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+Build info: version: '4.18.0', revision: 'b6bf9de7cc*'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [d08a3b2bba31139bc6c1bf723608fb4d, clickElement {id=f.2B9DF082178A6113C3ECD76CA97A9B4E.d.DAE5F941C7786CED7F85AC281A28F02E.e.2802}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 138.0.7204.96, chrome: {chromedriverVersion: 138.0.7204.92 (f079b9bc781e..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57481}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57481/devtoo..., se:cdpVersion: 138.0.7204.96, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (d08a3b2bba31139bc6c1bf723608fb4d)] -> id: ctl00_ContentPlaceHolder2_btn_head_add]
+Session ID: d08a3b2bba31139bc6c1bf723608fb4d]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.StaleElementReferenceException: stale element reference: stale element not found in the current frame
+  (Session info: chrome=138.0.7204.96)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+Build info: version: '4.18.0', revision: 'b6bf9de7cc*'
+System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [d08a3b2bba31139bc6c1bf723608fb4d, clickElement {id=f.2B9DF082178A6113C3ECD76CA97A9B4E.d.DAE5F941C7786CED7F85AC281A28F02E.e.2802}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 138.0.7204.96, chrome: {chromedriverVersion: 138.0.7204.92 (f079b9bc781e..., userDataDir: C:\Users\Heli\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57481}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57481/devtoo..., se:cdpVersion: 138.0.7204.96, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (d08a3b2bba31139bc6c1bf723608fb4d)] -> id: ctl00_ContentPlaceHolder2_btn_head_add]
+Session ID: d08a3b2bba31139bc6c1bf723608fb4d
+at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:185)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:134)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:51)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:519)
+at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+at BaseSetup.DriverSetup.idClick(DriverSetup.java:240)
+at Masters_Creation.Colony_Master_Creation.Block_Room_Master_Creation(Colony_Master_Creation.java:791)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:584)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:172)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:804)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:145)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:770)
+at org.testng.TestRunner.run(TestRunner.java:591)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:402)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:396)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:355)
+at org.testng.SuiteRunner.run(SuiteRunner.java:304)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1180)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1102)
+at org.testng.TestNG.runSuites(TestNG.java:1032)
+at org.testng.TestNG.run(TestNG.java:1000)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.StaleElementReferenceException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Block_Room_Master_Creation -->

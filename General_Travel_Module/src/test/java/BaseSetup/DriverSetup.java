@@ -231,7 +231,14 @@ public class DriverSetup {
 		driver.quit();
 	}
 
+	public int TotalActiveAlertsInPage() {
+		List<WebElement> alerts = driver.findElements(By.cssSelector("[class*='alert']"));
+		int visibleAlerts = (int) alerts.size();
 
+		System.out.println("Total Active Alerts in the page are :"+visibleAlerts);
+
+		return visibleAlerts;
+	}
 
 	public  boolean idSelected(String id) {
 		DriverSetup.makeOrange("id", id);
@@ -698,6 +705,18 @@ public class DriverSetup {
 		wait.until(ExpectedConditions.invisibilityOf(driver.findElement(By.xpath(xpath))));
 		//((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.xpath(xpath)));
 	}
+	
+	public void LoadingPageWait() {
+		DriverSetup ds = new DriverSetup();
+		ds.XpWaitInVisible(200, "//span[normalize-space()='Loading, Please wait ...']");
+	}
+	
+	public void ESSLoadingPageWait() {
+		DriverSetup ds = new DriverSetup();
+		ds.XpWaitInVisible(200, "//img[@src='image_new/indicator-big-ess.gif']");
+		
+		
+	}
 
 	public void idWaitClickable(int time, String id) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
@@ -969,25 +988,25 @@ public class DriverSetup {
 		ImageIO.write(newImage, "png", output);
 
 		// Sending the test result to Listeners
-		ITestResult result = Reporter.getCurrentTestResult();
-		if (result == null) {
-			try {
-				throw new IllegalStateException(Issue_Name);
-			} catch (Exception e) {
-			}
-		}
-		try {
-			Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
-			Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " Because " + ExpectedData);
-			// result.setStatus(ITestResult.FAILURE);
-			result.setThrowable(throwable);
-		} catch (Exception e) {
-		}
-		
-		try {
-			result.setTestName((FileName + ".png"));
-		} catch (Exception e) {
-		}
+//		ITestResult result = Reporter.getCurrentTestResult();
+//		if (result == null) {
+//			try {
+//				throw new IllegalStateException(Issue_Name);
+//			} catch (Exception e) {
+//			}
+//		}
+//		try {
+//			Throwable throwable = new Throwable(result.getMethod().getMethodName() + ": " + Issue_Name + " due to " + ExpectedData);
+//			Reporter.log(result.getMethod().getMethodName() + " failed due to: " + Issue_Name + " Because " + ExpectedData);
+//			// result.setStatus(ITestResult.FAILURE);
+//			result.setThrowable(throwable);
+//		} catch (Exception e) {
+//		}
+//		
+//		try {
+//			result.setTestName(result.getMethod().getMethodName() +(FileName + ".png"));
+//		} catch (Exception e) {
+//		}
 		
 	}
 

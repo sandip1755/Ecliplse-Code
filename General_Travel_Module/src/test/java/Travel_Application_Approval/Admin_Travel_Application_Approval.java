@@ -35,6 +35,17 @@ public class Admin_Travel_Application_Approval {
 		ds.idSendkeys("txtusename", AdminLoginID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		
+		if(ds.idDisplayed("ctl00_ContentPlaceHolder1_left_Emp_Search")) {
+			
+			Thread.sleep(3000);
+			try {
+				ds.acceptAlert();
+				Thread.sleep(1000);;
+				ds.acceptAlert();
+			}catch (Exception e) {		}
+			
+			}
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 
@@ -135,7 +146,7 @@ public class Admin_Travel_Application_Approval {
 		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
 		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
 		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name();
-		String Exp_ApplicationDate =Travel_User_Details.get_Applicant_Today_Date();
+		String Exp_ApplicationDate =Travel_User_Details.get_Application_Creation_Date();
 
 
 		////////User Data Comparison
@@ -491,7 +502,7 @@ public class Admin_Travel_Application_Approval {
 				}
 			}
 			if (Leave_Type_Column_Visible ==true){
-				String Expected_Leave_Type = Travel_Application_Data.get_Travel_Approval_Leave_Type(i);
+				String Expected_Leave_Type = Travel_Application_Data.get_Travel_Approval_Leave_Type(1);
 				ds.xDropDownSelect((BaseXpath+"["+i+"]/td["+Leave_Type_Column_No+"]/select"), Expected_Leave_Type);
 				String Actual_Leave_Type = ds.xGetDrpSelectedOption(BaseXpath+"["+i+"]/td["+Leave_Type_Column_No+"]/select");
 
@@ -702,7 +713,10 @@ public class Admin_Travel_Application_Approval {
 		}
 
 		boolean ApprovalStatus = ds.xDisplayed("//label[normalize-space()='Pending']");
-		ds.xClick("//button[normalize-space()='OK']");
+		try {
+			ds.xClick("//button[normalize-space()='OK']");
+		} catch (Exception e) {
+		}		
 
 		if(ApprovalStatus==true) {
 
@@ -946,37 +960,7 @@ public class Admin_Travel_Application_Approval {
 	public static void ESS_Applicant_Login() throws Exception {
 		ds.ImpWait(4);
 
-		String URL = Travel_Application_Data.get_Travel_Application_URL();
-		String Applicant_LoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
-
-		ds.getURL(URL);
-		ds.idSendkeys("txtusename",Applicant_LoginID);
-		ds.idSendkeys("txtpassword","ultimatixh4m5#");
-		ds.idClick("btnlogin");
-		
-		Travel_Application_Data.put_Docuement_Recived_Status("Pending");
-
-		try {
-			ds.idClick("ctl00_lbtnEss");
-		} catch (Exception e) {		}
-
-		// Closing the Change password pop up
-		try {
-			ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
-			ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
-		} catch (Exception e) {	}
-
-		
-		ds.ImpWait(1);
-		try {
-			ds.acceptAlert();
-		} catch (Exception e) {				}
-		
-		
-		ds.xClick("//a[@role='button']");
-		ds.xClick("//span[normalize-space()='Travel Details']");
-		//ds.xClick("//span[normalize-space()='Travel Tour Details']");
-		ds.xClick("//span[normalize-space()='Travel Application']");
+		ESS_Travel_Application_Creation.ESS_Applicant_Login();
 		FolderName = "Travel Application After Approval";
 	}
 
@@ -1072,7 +1056,7 @@ public class Admin_Travel_Application_Approval {
 		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
 		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
 		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name();
-		String Exp_ApplicationDate = Travel_User_Details.get_Applicant_Today_Date();
+		String Exp_ApplicationDate = Travel_User_Details.get_Application_Creation_Date();
 
 		// User Data Comparison
 		boolean pic = false;
@@ -1349,7 +1333,15 @@ public class Admin_Travel_Application_Approval {
 		}
 	}
 
-	
+	public static void main(String[] args) throws Exception {
+		ESS_Applicant_Login();
+		ESS_Travel_App_Duplication_Validation_and_Application_Selection();
+		ESS_Travel_Applicant_Profile_Validation();
+		ESS_Travel_App_Records_Validation();
+		ESSTravel_App_Approval_Booking_Details_Validation();
+		ESS_Travel_App_Approval_Advance_Details_Validation();
+		ESS_Travel_App_Approval_Agenda_Details_Validation();
+	}
 	
 	
 	

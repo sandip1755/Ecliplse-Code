@@ -20,8 +20,8 @@ import BaseSetup.DriverSetup;
 import CommonClasses.TravelExcelFIleHandler;
 
 public class Travel_Settlement_Details_Adding {
-	
-	
+
+
 	public static String UploadImageFile = System.getProperty("user.dir")+ ("\\Travel_Files\\Travel_Issues_Pictures\\Testing Upload Files\\Test Upload File.png");
 
 	static TravelExcelFIleHandler ex = new TravelExcelFIleHandler();
@@ -32,14 +32,14 @@ public class Travel_Settlement_Details_Adding {
 		ex.TravelSettlementFileOpen();
 		ex.TravelApplicationFileOpen();
 		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
-		Sheet SettlementApplication_User_Data = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");		
+		Sheet SettlementApplication_User_Data = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 
 		int total_applications=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
 
 		List<String> Citys= new ArrayList<String>();
 		List<String> Dates= new ArrayList<String>();
- 
-		// City and dates extracting from the travel application excel file		
+
+		// City and dates extracting from the travel application excel file
 		for(int a =1; a<=total_applications;a++) {
 			String city=Travel_Application.getRow(2+a).getCell(4).getStringCellValue();
 			Citys.add(city);
@@ -85,14 +85,14 @@ public class Travel_Settlement_Details_Adding {
 		int CityRow=9;
 		int DateRow=9;
 
-		for(int a=CityRow;a<=100;a++){	
+		for(int a=CityRow;a<=100;a++){
 			Row row=SettlementApplication_User_Data.getRow(a);
 			if (row != null) {
 				Cell cell = row.getCell(2);
 
 				if (cell != null) {
 					row.removeCell(cell); // This effectively removes the cell
-				}			
+				}
 			}
 		}
 
@@ -103,31 +103,31 @@ public class Travel_Settlement_Details_Adding {
 
 				if (cell != null) {
 					row.removeCell(cell); // This effectively removes the cell
-				}			
+				}
 			}
 		}
 
 
 
 		for(int a =0; a<Citys.size();a++) {
-			SettlementApplication_User_Data.getRow(a+9).createCell(2).setCellValue(Citys.get(a).toString());		
+			SettlementApplication_User_Data.getRow(a+9).createCell(2).setCellValue(Citys.get(a).toString());
 		}
 
 		// Adding the dates in the SettlementApplication_User_Data excel sheet in settlement application file
 		for(int a =0; a<Dates.size();a++) {
-			SettlementApplication_User_Data.getRow(a+9).createCell(3).setCellValue(Dates.get(a).toString());		
+			SettlementApplication_User_Data.getRow(a+9).createCell(3).setCellValue(Dates.get(a).toString());
 		}
 		ex.TravelApplicationFileWrite();
-		ex.TravelSettlementFileWrite();		
+		ex.TravelSettlementFileWrite();
 	}
 
-	
+
 	public static void Travel_Settlement_Applicant_Expense_Details_Adding(String ExpenseDetailsTableXpath,String FolderName) throws Exception {
 		ds.ImpWait(5);
-		
+
 		double Self_Paid_Amount = 0;
 		double Company_Paid_Amount = 0;
-		
+
 
 		// Expense Page Side Columns mapping
 		int Expense_Type_Column = 0,City_Column = 0,Travel_Mode_Column = 0,For_Date_Column = 0,From_Time_Column = 0,To_Time_Column = 0,Duration_Column = 0,No_of_Days_Column = 0,Limit_Amount_Column = 0,
@@ -139,7 +139,7 @@ public class Travel_Settlement_Details_Adding {
 				To_Time_Column_Visibile = false,Duration_Column_Visibile = false,No_of_Days_Column_Visibile = false,Limit_Amount_Column_Visibile = false,Expense_KM_Column_Visibile = false,
 				Expense_Amount_Column_Visibile = false,Diff_Amount_Column_Visibile = false,Self_Pay_Column_Visibile = false,Comments_Column_Visibile = false,
 				Receipt_Missing_Column_Visibile = false,Guest_Name_Column_Visibile = false,Other_Employee_Column_Visibile = false,Add_Column_Visibile = false,Delete_Column_Visibile = false;
-				
+
 		// Expense Page Side Columns Enabled
 		boolean Travel_Mode_Column_Enabled = false,For_Date_Column_Enabled = false,From_Time_Column_Enabled = false,To_Time_Column_Enabled = false,Duration_Column_Enabled = false,
 				No_of_Days_Column_Enabled = false,Limit_Amount_Column_Enabled = false,Expense_KM_Column_Enabled = false,Expense_Amount_Column_Enabled = false,Diff_Amount_Column_Enabled = false,
@@ -149,7 +149,7 @@ public class Travel_Settlement_Details_Adding {
 
 		int Total_Expenses_Table_Headers = ds.xTotalRecords(ExpenseDetailsTableXpath+ "//tr[1]/th");
 		// Column data allocation for loop end
-		for (int i = 1; i <= Total_Expenses_Table_Headers; i++) {		
+		for (int i = 1; i <= Total_Expenses_Table_Headers; i++) {
 			String HeaderName = ds.XpGetText(ExpenseDetailsTableXpath+ "//tr[1]/th[" + i + "]");
 			boolean visible = ds.xDisplayed(ExpenseDetailsTableXpath+ "//tr[1]/th[" + i + "]");
 			boolean enabled = ds.xEnabled(ExpenseDetailsTableXpath+ "//tr[1]/th[" + i + "]");
@@ -239,7 +239,7 @@ public class Travel_Settlement_Details_Adding {
 
 			int CurrentFillingRow = 1 + Creation;
 			String BaseXpath = ExpenseDetailsTableXpath+ "/tbody/tr[" + CurrentFillingRow + "]";
-										
+
 			// Selecting the Expense Type
 			if (Expense_Type_Column_Visibile == true) {
 				try {
@@ -336,10 +336,10 @@ public class Travel_Settlement_Details_Adding {
 
 				if(From_Time_Column_Enabled && To_Time_Column_Enabled) {
 					if (Show_From_Time_Setting) {
-						ds.makeGreen("x", fromXpath);
-						ds.makeGreen("x", toXpath);
 						ds.xSendkeysTime(fromXpath , From_Time);
 						ds.xSendkeysTime(toXpath , To_Time);
+						ds.makeGreen("x", fromXpath);
+						ds.makeGreen("x", toXpath);
 					} else {
 						ds.makeRed("x", fromXpath);
 						ds.makeRed("x", toXpath);
@@ -360,7 +360,7 @@ public class Travel_Settlement_Details_Adding {
 			// No_of_Days_Setting
 			if (No_of_Days_Column_Visibile== true) {
 				No_of_Days_Column_Enabled = ds.xEnabled(BaseXpath + "/td[" + No_of_Days_Column + "]/input[1]");
-				if (No_of_Days_Setting == true) {					
+				if (No_of_Days_Setting == true) {
 					if (No_of_Days_Column_Enabled == true) {
 						ds.makeGreen("x", BaseXpath + "/td[" + No_of_Days_Column + "]/input[1]");
 						ds.xSendkeys(BaseXpath + "/td[" + No_of_Days_Column + "]/input[1]", String.valueOf(No_of_Days));
@@ -391,7 +391,7 @@ public class Travel_Settlement_Details_Adding {
 			if (Fuel_Rate_Setting == true) {
 
 				if(Expense_KM_Column_Visibile==false || Expense_KM_Column_Enabled == false) {
-					ds.makeRed("x", BaseXpath + "/td[" + Expense_KM_Column + "]/input");	
+					ds.makeRed("x", BaseXpath + "/td[" + Expense_KM_Column + "]/input");
 					ds.TakeScreenshotOnImage("For Expense "+Expense_Type+" Fuel Type Column was Not Working","",FolderName);
 
 				}else {
@@ -403,11 +403,12 @@ public class Travel_Settlement_Details_Adding {
 
 				double ExpenseAmountForFuel = RatePerKM*Expense_KM;
 				Write_Travel_Settlement_Details.put_Settlement_Expense_Expense_Amount(Creation, ExpenseAmountForFuel);
+				Expense_Amount = (int)ExpenseAmountForFuel;
 			}
 
 			// Expense_Amount_Column_Visibile
 			if (Fuel_Rate_Setting == false) {
-				if( Expense_Amount_Column_Visibile = true && Expense_Amount_Column_Enabled ==true) {					
+				if( Expense_Amount_Column_Visibile = true && Expense_Amount_Column_Enabled ==true) {
 					ds.xSendkeys(BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]",String.valueOf(Expense_Amount));
 					ds.makeGreen("x", BaseXpath + "/td[" + Expense_Amount_Column + "]//input[1]");
 				}
@@ -488,11 +489,11 @@ public class Travel_Settlement_Details_Adding {
 
 			// Add_to_Overlimit_Setting
 			if (Add_to_Overlimit_Setting == false) {
-				
+
 			}
 
 			Thread.sleep(500);
-			int Total_Amount = Integer.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
+			double Total_Amount = Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
 
 			if (Self_Pay == true) {
 				Self_Paid_Amount = Self_Paid_Amount + Total_Amount;
@@ -504,7 +505,24 @@ public class Travel_Settlement_Details_Adding {
 			double Diff_Amount = Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
 			Write_Travel_Settlement_Details.put_Settlement_Expense_Diff_Amount(Creation,Diff_Amount);
 
-			int Exp_Diff_Ammount = (int) (ExpMaxLimitExpenseAmount - Total_Amount);
+			int Exp_Diff_Ammount = 0;
+			String Nolimit = ds.XpGetText(BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]");
+
+			
+			double Expected_Expense_Amount = (Double.valueOf(ds.XpGetText(BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]")));			
+			if((int)Expected_Expense_Amount == Expense_Amount) {
+				ds.makeGreen("x", (BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
+			}else {
+				ds.makeRed("x", (BaseXpath + "/td[" + Expense_Amount_Column + "]//span[1]"));
+				ds.TakeScreenshotOnImage("Expense Amount showing wrong For "+Expense_Type+" ", "Expected Expense Amount ="+Expense_Amount+" ,Actual Expense Amount ="+Expense_Amount,FolderName);
+			}
+			
+			
+			if((ExpMaxLimitExpenseAmount ==0) || Nolimit.equalsIgnoreCase("No Limit")) {
+				Exp_Diff_Ammount = 0;
+			}else {
+				Exp_Diff_Ammount = (int) (ExpMaxLimitExpenseAmount - Total_Amount);
+			}
 
 			if ((int)Diff_Amount == Exp_Diff_Ammount) {
 				ds.makeGreen("x", (BaseXpath + "/td[" + Diff_Amount_Column + "]//span[1]"));
@@ -536,6 +554,6 @@ public class Travel_Settlement_Details_Adding {
 		System.out.println("Total Expense Incurred Amount :" + (Self_Paid_Amount + Company_Paid_Amount));
 
 	}
-	
-	
+
+
 }

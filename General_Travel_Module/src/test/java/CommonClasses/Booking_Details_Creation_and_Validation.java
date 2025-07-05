@@ -27,18 +27,18 @@ public class Booking_Details_Creation_and_Validation {
 		String Issues = "";
 		boolean pic = false;
 		int record = 0;
-		
+
 		int Total_Booking_Details_Matched = 0;
 		int totalRecordsInTablePage = 0;
 
 		String RecordsTableXpath = UptoBookingTableXpath+"/tbody//tr[starts-with(@class,'middle_table')]";
 		totalRecordsInTablePage = ds.xTotalRecords(RecordsTableXpath);
 		int totalRecordsInTable = ds.xTotalRecords(RecordsTableXpath)*2;
-		
-		
-		
+
+
+
 		// Booking details Columns
-		int Mode_Column=0,From_Date_Column=0,To_Date_Column=0, From_Time_Column=0, To_Time_Column=0, Description_Column=0, Amount_Column=0, Self_Pay_Column=0, Add_Column=0,Delete_Column=0;		
+		int Mode_Column=0,From_Date_Column=0,To_Date_Column=0, From_Time_Column=0, To_Time_Column=0, Description_Column=0, Amount_Column=0, Self_Pay_Column=0, Add_Column=0,Delete_Column=0;
 		boolean Mode_Column_Visible=false,From_Date_Column_Visible=false,To_Date_Column_Visible=false, From_Time_Column_Visible=false, 
 				To_Time_Column_Visible=false, Description_Column_Visible=false, Amount_Column_Visible=false, Self_Pay_Column_Visible=false, Add_Column_Visible=false,Delete_Column_Visible=false;
 
@@ -59,32 +59,32 @@ public class Booking_Details_Creation_and_Validation {
 			double Actual_Amount  = 0;
 			String Actual_Self_Pay  = "";
 			//boolean Upload_File=false;
-			String Booked_Status="";
-			String Booked_by="";
-			String Booking_Date="";
-			String Current_Date= Travel_User_Details.get_Applicant_Today_Date();
+			//String Booked_Status="";
+			//String Booked_by="";
+			//String Booking_Date="";
+			//String Current_Date= Travel_User_Details.get_Application_Creation_Date();
 
 			String Xpath_Of_The_Record = "";
 			String Xpath_Of_The_Booking_Details = "";
 
-			
+
 			if(i==1) {
 				for (int header = 1; header <= ds.xTotalRecords(UptoBookingTableXpath+"/tbody//th"); header++) {
 					String HeaderName = ds.XpGetText(UptoBookingTableXpath+"/tbody//th["+header+"]");
 					boolean visisble = ds.xDisplayed(UptoBookingTableXpath+"/tbody//th["+header+"]");
 
-					if(HeaderName.contains("Mode")) {Mode_Column=header;	Mode_Column_Visible=visisble;}
+					if(HeaderName.contains("Mode")) {Mode_Column=header;Mode_Column_Visible=visisble;}
 					else if(HeaderName.contains("From Date")) {From_Date_Column=header;From_Date_Column_Visible=visisble;}
-					else if(HeaderName.contains("To Date")) {To_Date_Column=header;	To_Date_Column_Visible=visisble;}
+					else if(HeaderName.contains("To Date")) {To_Date_Column=header;To_Date_Column_Visible=visisble;}
 					else if(HeaderName.contains("From Time")) {From_Time_Column=header; From_Time_Column_Visible=visisble;}
 					else if(HeaderName.contains("To Time")) {To_Time_Column=header;To_Time_Column_Visible=visisble;}
 					else if(HeaderName.contains("Description")) {Description_Column=header; Description_Column_Visible=visisble;}
 					else if(HeaderName.contains("Amount")) {Amount_Column=header;Amount_Column_Visible=visisble;}
 					else if(HeaderName.contains("Self Pay")) {Self_Pay_Column=header; Self_Pay_Column_Visible=visisble;}
-					else if(HeaderName.contains("Add")) {Add_Column=header;	Add_Column_Visible=visisble;}
+					else if(HeaderName.contains("Add")) {Add_Column=header;Add_Column_Visible=visisble;}
 					else if(HeaderName.contains("Delete")) {Delete_Column=header;Delete_Column_Visible=visisble;}
 
-				}	
+				}
 
 
 				for(int recc =1;recc<=totalRecordsInTable;recc++) {
@@ -101,23 +101,23 @@ public class Booking_Details_Creation_and_Validation {
 				Actual_Mode = ds.XpGetText(Xpath_Of_The_Record + "/td["+Mode_Column+"]");
 				Actual_OuterDescription = ds.XpGetText(Xpath_Of_The_Record + "/td["+Description_Column+"]");
 				Actual_From_Date = ds.XpGetText(Xpath_Of_The_Record + "/td["+From_Date_Column+"]");
-				
+
 				try {
-					Actual_To_Date  = ds.XpGetText(Xpath_Of_The_Record + "/td["+To_Date_Column+"]");						
-				} catch (Exception e) {	}
+					Actual_To_Date  = ds.XpGetText(Xpath_Of_The_Record + "/td["+To_Date_Column+"]");
+				} catch (Exception e) {}
 				try {
 					Actual_From_Time  = ds.XpGetText(Xpath_Of_The_Record + "/td["+From_Time_Column+"]");
-				} catch (Exception e) {	}
+				} catch (Exception e) {}
 				try {
 					Actual_To_Time  = ds.XpGetText(Xpath_Of_The_Record + "/td["+To_Time_Column+"]");
-				} catch (Exception e) {	}
+				} catch (Exception e) {}
 				try {
 					Actual_Amount  =Double.valueOf(ds.XpGetText(Xpath_Of_The_Record + "/td["+Amount_Column+"]"));
-				} catch (Exception e) {	}
+				} catch (Exception e) {}
 				try {
 					Actual_Self_Pay  = ds.XpGetText(Xpath_Of_The_Record + "/td["+Self_Pay_Column+"]");
-				} catch (Exception e) {	}
-			} catch (Exception e) {				}
+				} catch (Exception e) {}
+			} catch (Exception e) {}
 
 			// Expected data
 			String Mode = "";
@@ -132,33 +132,33 @@ public class Booking_Details_Creation_and_Validation {
 
 			// Finding the Xpath with matching details
 			for (int xfind = 1; xfind <=totalBokingDetailsInExcelFile ; xfind++) {
-					Mode = TravelBookingDetails.get_Travel_Booking_Mode(xfind);
-					From_Date = TravelBookingDetails.get_Travel_Booking_From_Date(xfind);
-					To_Date  = TravelBookingDetails.get_Travel_Booking_To_Date(xfind);
-					From_Time  = ds.TimeToString(TravelBookingDetails.get_Travel_Booking_From_Time(xfind));
-					To_Time  = ds.TimeToString(TravelBookingDetails.get_Travel_Booking_To_Time(xfind));
-					Outer_Description  = TravelBookingDetails.get_Travel_Booking_Outer_Description(xfind);
-					Amount  = TravelBookingDetails.get_Travel_Booking_Amount(xfind);
-					Self_Pay  = TravelBookingDetails.get_Travel_Booking_Self_Pay(xfind);
-					Booking_Details_Availability = TravelBookingDetails.get_Travel_Booking_Booking_Details_Add(xfind);
+				Mode = TravelBookingDetails.get_Travel_Booking_Mode(xfind);
+				From_Date = TravelBookingDetails.get_Travel_Booking_From_Date(xfind);
+				To_Date  = TravelBookingDetails.get_Travel_Booking_To_Date(xfind);
+				From_Time  = ds.TimeToString(TravelBookingDetails.get_Travel_Booking_From_Time(xfind));
+				To_Time  = ds.TimeToString(TravelBookingDetails.get_Travel_Booking_To_Time(xfind));
+				Outer_Description  = TravelBookingDetails.get_Travel_Booking_Outer_Description(xfind);
+				Amount  = TravelBookingDetails.get_Travel_Booking_Amount(xfind);
+				Self_Pay  = TravelBookingDetails.get_Travel_Booking_Self_Pay(xfind);
+				Booking_Details_Availability = TravelBookingDetails.get_Travel_Booking_Booking_Details_Add(xfind);
 
 				//System.out.println(Actual_Mode+"\n"+(Mode)+"\n" +Actual_OuterDescription+"\n"+(Outer_Description)+"\n"+Actual_From_Date+"\n"+(From_Date)+"\n"+ Actual_Amount+"\n"+Amount);
-				
+
 				if (Actual_Mode.equalsIgnoreCase(Mode)&& (Actual_OuterDescription.contains(Outer_Description) && Actual_OuterDescription.contains(Mode))&&Actual_From_Date.equalsIgnoreCase(From_Date)&& Actual_Amount==Amount ) {
 					Booking_Details_Found = true;
 
 					record =i;
-					
+
 					ExcelRow=xfind;
 
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+Mode_Column+"]");
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+Description_Column+"]");
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+From_Date_Column+"]");
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+Amount_Column+"]");
-					
+
 					pic =false;
 					Issues ="";
-					
+
 					if(To_Date_Column_Visible) {
 						if(Actual_To_Date.equalsIgnoreCase(To_Date)) {
 							ds.makeGreen("x", Xpath_Of_The_Record + "/td["+To_Date_Column+"]");
@@ -201,8 +201,8 @@ public class Booking_Details_Creation_and_Validation {
 						pic =false;
 						Issues ="";
 					}
-					
-					Total_Booking_Details_Matched++;					
+
+					Total_Booking_Details_Matched++;
 
 					for(int c=0;c<Records.size();c++) {
 						int k= Records.get(c);
@@ -210,13 +210,13 @@ public class Booking_Details_Creation_and_Validation {
 							Records.remove(c);
 							break;
 						}
-					}				
+					}
 					break;
 				}
 			}
 
 			// Started Comparing the data if Booking details was Found
-			
+
 			if (Booking_Details_Found == true) {
 				ds.ImpWait(3);
 				boolean BookingDetailsValidation = false;
@@ -226,14 +226,14 @@ public class Booking_Details_Creation_and_Validation {
 					boolean bookingDetailsOff = ds.xDisplayed((Xpath_Of_The_Booking_Details + "//tr[1]/td[" + 3 + "]/span[2]"));
 					if (bookingDetailsOff == true) {
 						//ds.makeRed("x", Xpath_Of_The_Booking_Details);
-						
+
 						//Making true to check Null values was showing or not 
 						BookingDetailsValidation = true;
 						NullBookingValues = true;
-//						Issues = Issues + "\n " + ("Not added the booking details in " + record
-//								+ " travel record for " + Actual_Mode
-//								+ " Travel Mode Details, but still showing the booking details In the Application ");
-//						pic =true;
+						//Issues = Issues + "\n " + ("Not added the booking details in " + record
+						//+ " travel record for " + Actual_Mode
+						//+ " Travel Mode Details, but still showing the booking details In the Application ");
+						//pic =true;
 					} 
 				}
 
@@ -287,9 +287,9 @@ public class Booking_Details_Creation_and_Validation {
 
 					// All Expected Values
 
-					String Expected_From_Place__Hotel_City = null,Expected_To_Place__Hotel_Name = null,Expected_Booking_Date__Hotel_Date = null,Expected_PickUp_Time = null,Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = null,Expected_Bus_No__Train_No__Flight_No__Auto_No = null,Expected_Inner_Description = null;						
+					String Expected_From_Place__Hotel_City = null,Expected_To_Place__Hotel_Name = null,Expected_Booking_Date__Hotel_Date = null,Expected_PickUp_Time = null,Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = null,Expected_Bus_No__Train_No__Flight_No__Auto_No = null,Expected_Inner_Description = null;
 					int Expected_No_of_person = 0;
-					
+
 					if(NullBookingValues == false) {
 						try {
 							Expected_From_Place__Hotel_City = TravelBookingDetails.get_Travel_Booking_From_Place__Hotel_City(ExcelRow).trim();
@@ -336,14 +336,14 @@ public class Booking_Details_Creation_and_Validation {
 						Expected_PickUp_Time = "";
 						Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = "";
 						Expected_Bus_No__Train_No__Flight_No__Auto_No = "";
-						Expected_Inner_Description = "";						
+						Expected_Inner_Description = "";
 						Expected_No_of_person = 0;
 					}
 
 					// All Actual Values
 					String Actual_From_Place__Hotel_City = null,Actual_To_Place__Hotel_Name = null,Actual_Booking_Date__Hotel_Date = null,
 							Actual_PickUp_Time = null,Actual_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = null,
-							Actual_Bus_No__Train_No__Flight_No__Auto_No = null,Actual_Inner_Description = null;						
+							Actual_Bus_No__Train_No__Flight_No__Auto_No = null,Actual_Inner_Description = null;
 					int Actual_No_of_person = 0;
 
 					int From_Place__Hotel_City_Column = 0,To_Place__Hotel_Name_Column = 0,Booking_Date__Hotel_Date_Column = 0,
@@ -369,7 +369,7 @@ public class Booking_Details_Creation_and_Validation {
 
 							if(TabName.contains("No Of Pessengers") || TabName.contains("No of person")) { No_of_person_Column = TabDetail; No_of_person_Visible = true; }
 							if(TabName.contains("Booking Date")) { Booking_Date__Hotel_Date_Column = TabDetail; Booking_Date__Hotel_Date_Visible = true; }
-							if(TabName.contains("Pick Up Address")) { From_Place__Hotel_City_Column = TabDetail; From_Place__Hotel_City_Visible = true; }							
+							if(TabName.contains("Pick Up Address")) { From_Place__Hotel_City_Column = TabDetail; From_Place__Hotel_City_Visible = true; }
 							if(TabName.contains("Pick Up Time")) { PickUp_Time_Column = TabDetail; PickUp_Time_Visible = true; }
 							if(TabName.contains("Drop Address")) { To_Place__Hotel_Name_Column = TabDetail; To_Place__Hotel_Name_Visible = true; }
 
@@ -384,7 +384,7 @@ public class Booking_Details_Creation_and_Validation {
 
 
 						if(No_of_person_Visible ==true ){
-							Actual_No_of_person = Integer.valueOf(ds.XpGetText(	Xpath_Of_The_Booking_Details + "//tr[1]/td[" + No_of_person_Column + "]/span[2]"));
+							Actual_No_of_person = Integer.valueOf(ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + No_of_person_Column + "]/span[2]"));
 
 							if (Actual_No_of_person == (Expected_No_of_person)) {
 								ds.makeGreen("x", Xpath_Of_The_Booking_Details + "//tr[1]/td[" + No_of_person_Column+ "]/span[2]");
@@ -395,7 +395,7 @@ public class Booking_Details_Creation_and_Validation {
 								pic = true;
 							}
 						}
-						
+
 						if(Booking_Date__Hotel_Date_Visible ==true ){
 
 							Actual_Booking_Date__Hotel_Date = ds.XpGetText(
@@ -412,7 +412,7 @@ public class Booking_Details_Creation_and_Validation {
 							}
 						}
 
-						
+
 						if(From_Place__Hotel_City_Visible ==true ){
 							Actual_From_Place__Hotel_City = ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + From_Place__Hotel_City_Column + "]/span[2]");
 
@@ -432,7 +432,7 @@ public class Booking_Details_Creation_and_Validation {
 							if (Actual_PickUp_Time.equalsIgnoreCase(Expected_PickUp_Time)) {
 								ds.makeGreen("x",Xpath_Of_The_Booking_Details + "//tr[1]/td[" + PickUp_Time_Column + "]/span[2]");
 							} else {
-								ds.makeRed("x",	Xpath_Of_The_Booking_Details + "//tr[1]/td[" + PickUp_Time_Column + "]/span[2]");
+								ds.makeRed("x",Xpath_Of_The_Booking_Details + "//tr[1]/td[" + PickUp_Time_Column + "]/span[2]");
 								Issues = Issues+"\n "+("Expected :" + Expected_PickUp_Time + "\n Actual    :" + Actual_PickUp_Time);
 								pic = true;
 							}
@@ -473,7 +473,7 @@ public class Booking_Details_Creation_and_Validation {
 							if(TabName.contains("To") || TabName.contains("To Place")) { To_Place__Hotel_Name_Column = TabDetail; To_Place__Hotel_Name_Visible = true; }
 							if(TabName.contains("Name")) { Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column = TabDetail; Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible = true; }
 							if(TabName.contains("No")) { Bus_No__Train_No__Flight_No__Auto_No_Column = TabDetail; Bus_No__Train_No__Flight_No__Auto_No_Visible = true; }
-							
+
 						}
 
 						if( From_Place__Hotel_City_Visible == false||  To_Place__Hotel_Name_Visible == false||  Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false||  Bus_No__Train_No__Flight_No__Auto_No_Visible == false) {
@@ -518,11 +518,11 @@ public class Booking_Details_Creation_and_Validation {
 								ds.makeGreen("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column + "]/span[2]");
 							} else {
 								ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column + "]/span[2]");
-								Issues = Issues+"\n "+("Expected :" + Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No	+ "\n Actual    :" + Actual_Bus_Route_Name__Train_Name__Airline_Name__Bill_No);
+								Issues = Issues+"\n "+("Expected :" + Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No+ "\n Actual    :" + Actual_Bus_Route_Name__Train_Name__Airline_Name__Bill_No);
 								pic = true;
 							}
 						}
-						
+
 
 						if(Bus_No__Train_No__Flight_No__Auto_No_Visible == true){
 							Actual_Bus_No__Train_No__Flight_No__Auto_No = ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + Bus_No__Train_No__Flight_No__Auto_No_Column + "]/span[2]");
@@ -549,7 +549,7 @@ public class Booking_Details_Creation_and_Validation {
 						break;
 					}
 
-					
+
 					//// TODO Validation Of Other Details
 					case ("Other"):
 					case ("OTHER"):{
@@ -562,7 +562,7 @@ public class Booking_Details_Creation_and_Validation {
 
 							if(TabName.contains("Bill No")) { Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column = TabDetail; Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible = true; }
 							if(TabName.contains("Description")) { InnerDescription_Column = TabDetail; InnerDescription_Visible = true; }
-							
+
 						}
 
 						if(Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false||  InnerDescription_Visible == false) {
@@ -585,7 +585,7 @@ public class Booking_Details_Creation_and_Validation {
 							}
 						}
 
-						
+
 						if( InnerDescription_Visible == true) {
 							Actual_Inner_Description = ds.XpGetText(
 									Xpath_Of_The_Booking_Details + "//tr[1]/td[" + InnerDescription_Column + "]/span[2]");
@@ -622,7 +622,7 @@ public class Booking_Details_Creation_and_Validation {
 
 						}
 
-						if(To_Place__Hotel_Name_Visible  == false||From_Place__Hotel_City_Visible  == false|| Booking_Date__Hotel_Date_Visible  == false||Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false) 						{
+						if(To_Place__Hotel_Name_Visible  == false||From_Place__Hotel_City_Visible  == false|| Booking_Date__Hotel_Date_Visible  == false||Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false) {
 							ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td[1]");
 							ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td//span[1]");
 							Issues = Issues+"\n "+"Not showing Related tab details for "+bookingMode+" Travel MOde in "+record+" Travel Record"; 
@@ -673,7 +673,7 @@ public class Booking_Details_Creation_and_Validation {
 						}
 
 
-						
+
 
 
 						if( Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == true){
@@ -715,7 +715,7 @@ public class Booking_Details_Creation_and_Validation {
 							if(TabName.contains("To") || TabName.contains("To Place")) { To_Place__Hotel_Name_Column = TabDetail; To_Place__Hotel_Name_Visible = true; }
 							if(TabName.contains("Description")) { InnerDescription_Column = TabDetail; InnerDescription_Visible = true; }
 							if(TabName.contains("Auto No")) { Bus_No__Train_No__Flight_No__Auto_No_Column = TabDetail; Bus_No__Train_No__Flight_No__Auto_No_Visible = true; }
-							
+
 						}
 
 						if( From_Place__Hotel_City_Visible == false||  To_Place__Hotel_Name_Visible == false||  InnerDescription_Visible == false||  Bus_No__Train_No__Flight_No__Auto_No_Visible == false) {
@@ -760,11 +760,11 @@ public class Booking_Details_Creation_and_Validation {
 								ds.makeGreen("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ InnerDescription_Column + "]/span[2]");
 							} else {
 								ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ InnerDescription_Column + "]/span[2]");
-								Issues = Issues+"\n "+("Expected :" + Expected_Inner_Description	+ "\n Actual    :" + Actual_Inner_Description);
+								Issues = Issues+"\n "+("Expected :" + Expected_Inner_Description+ "\n Actual    :" + Actual_Inner_Description);
 								pic = true;
 							}
 						}
-						
+
 
 						if(Bus_No__Train_No__Flight_No__Auto_No_Visible == true){
 							Actual_Bus_No__Train_No__Flight_No__Auto_No = ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + Bus_No__Train_No__Flight_No__Auto_No_Column + "]/span[2]");
@@ -799,8 +799,8 @@ public class Booking_Details_Creation_and_Validation {
 				}
 			}
 		}
-		
-		
+
+
 		if(!(totalBokingDetailsInExcelFile==Total_Booking_Details_Matched)) {
 			ds.TakeScreenshotOnImage("Booking details not matched with Expected Booking details ",
 					"Total Booking details added in the application was "+totalBokingDetailsInExcelFile+
@@ -808,11 +808,11 @@ public class Booking_Details_Creation_and_Validation {
 					"\n but total Mtached booking details was "+Total_Booking_Details_Matched,
 					FolderName);
 		}
-		
+
 	}
 
 
-	
+
 	public static void Travel_Records_Details_Validation(String TravelTableXpath, String FolderName) throws Exception {
 		ds.ImpWait(5);
 
@@ -826,7 +826,7 @@ public class Booking_Details_Creation_and_Validation {
 				Departure_Date_Column_Visible = false,To_Date_Column_Visible = false,Period_Column_Visible = false,Remarks_Column_Visible = false,
 				Manager_Name_Column_Visible = false,Application_Code_Column_Visible = false,Leave_Type_Column_Visible = false;
 
-		
+
 
 		int Total_Travel_Details_Table_Headers=ds.xTotalRecords(TravelTableXpath + "//th");
 
@@ -851,12 +851,12 @@ public class Booking_Details_Creation_and_Validation {
 			else if (HeaderName.contains("Manager Name")) { Manager_Name_Column_No = i; Manager_Name_Column_Visible = true;}
 			else if (HeaderName.contains("Application Code")) {Application_Code_Column_No = i;Application_Code_Column_Visible = true;}
 			else if (HeaderName.contains("Leave Type")) {Leave_Type_Column_No = i;Leave_Type_Column_Visible = true;}
-			
+
 		}
-		
+
 
 		int Total_Travel_Details_In_Table =ds.xTotalRecords(TravelTableXpath + "//tr[starts-with(@class, 'middle_table')]");
-		
+
 		for(int i=1;i<=Total_Travel_Details_In_Table;i++) {
 			boolean pic =false;
 			String Issues = "";
@@ -888,7 +888,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Country_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Country : "+Expected_Country+", Actual_Country : "+Actual_Country);
-				}	
+				}
 			}
 
 
@@ -902,7 +902,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+SO_No_From_To_Place_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_SO_No_From_To_Place : "+Expected_SO_No_From_To_Place+", Actual_SO_No_From_To_Place : "+Actual_SO_No_From_To_Place);
-				}	
+				}
 			}
 
 
@@ -916,7 +916,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+From_State_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_From_State : "+Expected_From_State+", Actual_From_State: "+Actual_From_State);
-				}	
+				}
 			}
 
 
@@ -930,7 +930,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+From_City_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_From_City : "+Expected_From_City+", Actual_From_City: "+Actual_From_City);
-				}	
+				}
 			}
 
 
@@ -945,7 +945,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+To_State_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_To_State : "+Expected_To_State+", Actual_To_State: "+Actual_To_State);
-				}	
+				}
 			}
 
 
@@ -960,7 +960,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+To_City_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_To_City : "+Expected_To_City+", Actual_To_City: "+Actual_To_City);
-				}	
+				}
 			}
 
 
@@ -975,7 +975,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Reason_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Reason : "+Expected_Reason+", Actual_Reason: "+Actual_Reason);
-				}	
+				}
 			}
 
 
@@ -990,7 +990,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Project_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Project : "+Expected_Project+", Actual_Project: "+Actual_Project);
-				}	
+				}
 			}
 
 
@@ -1005,7 +1005,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Purpose_Company_Name_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Purpose_Company_Name : "+Expected_Purpose_Company_Name+", Actual_Purpose_Company_Name: "+Actual_Purpose_Company_Name);
-				}	
+				}
 			}
 
 
@@ -1020,7 +1020,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Instruct_By_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Instruct_By : "+Expected_Instruct_By+", Actual_Instruct_By: "+Actual_Instruct_By);
-				}	
+				}
 			}
 
 
@@ -1035,7 +1035,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+ Departure_Date_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Departure_Date : "+Expected_Departure_Date+", Actual_Departure_Date: "+Actual_Departure_Date);
-				}	
+				}
 			}
 
 			if( Period_Column_Visible == true ) {
@@ -1048,7 +1048,7 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Period_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Period : "+Expected_Period+", Actual_Period: "+Actual_Period);
-				}	
+				}
 			}
 
 
@@ -1063,13 +1063,13 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+To_Date_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_To_Date : "+Expected_To_Date+", Actual_To_Date: "+Actual_To_Date);
-				}	
+				}
 			}
 
 			if (Leave_Type_Column_Visible ==true){
 				String Expected_Leave = (Travel_Application_Data.get_Travel_Approval_Leave_Type(1));
 				String Actual_Leave = ds.XpGetText(BaseXpath+"/td["+Leave_Type_Column_No+"]");
-				
+
 				if(Expected_Leave.equalsIgnoreCase(Actual_Leave)) {
 					ds.makeGreen("x", (BaseXpath+"/td["+Leave_Type_Column_No+"]"));
 				}else{
@@ -1090,9 +1090,9 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeRed("x", (BaseXpath+"/td["+Remarks_Column_No+"]"));
 					pic=true;
 					Issues = Issues+"\n "+("Expected_Remarks : "+Expected_Remarks+", Actual_Remarks: "+Actual_Remarks);
-				}	
+				}
 			}
-			
+
 			if (Manager_Name_Column_Visible == true) {
 				String Expected_Manager_Name = Travel_User_Details.get_Applicant_Reporting_Manager();
 				String Actual_Manager_Name = ds.XpGetText(BaseXpath + "/td[" + Manager_Name_Column_No + "]");
@@ -1105,7 +1105,7 @@ public class Booking_Details_Creation_and_Validation {
 					Issues = Issues+"\n "+"Expected_Manager_Name :"+Expected_Manager_Name+" Actual_Manager_Name :"+Actual_Manager_Name;
 				}
 			}
-			
+
 
 			if(pic==true) {
 				ds.TakeScreenshotOnImage("Not showing the Travel data properly in the Record "+i+" ",Issues, FolderName);
@@ -1114,12 +1114,12 @@ public class Booking_Details_Creation_and_Validation {
 
 	}
 
-	
-	
-	
+
+
+
 	public static void Travel_Booking_Details_Validation_Old_Logic(String UptoBookingTableXpath, String FolderName ) throws Exception {
 
-		
+
 		// getting the total Booking details in the Applicant Excel File
 		int totalBokingDetailsInExcelFile = (int) TravelBookingDetails.get_Total_Travel_Booking_Records();
 		boolean Booking_Details_Found = false;
@@ -1127,7 +1127,7 @@ public class Booking_Details_Creation_and_Validation {
 		String Issues = "";
 		boolean pic = false;
 		int record = 0;
-		
+
 		int Total_Booking_Details_Matched = 0;
 		int totalRecordsInTablePage = 0;
 
@@ -1160,13 +1160,13 @@ public class Booking_Details_Creation_and_Validation {
 			String Booked_Status="";
 			String Booked_by="";
 			String Booking_Date="";
-			String Current_Date= Travel_User_Details.get_Applicant_Today_Date();
+			String Current_Date= Travel_User_Details.get_Application_Creation_Date();
 
 			String Xpath_Of_The_Record = "";
 			String Xpath_Of_The_Booking_Details = "";
 
 			// Booking details Columns
-			int 	Mode_Column=0,From_Date_Column=0,To_Date_Column=0, From_Time_Column=0, To_Time_Column=0, Description_Column=0, Amount_Column=0, Self_Pay_Column=0, Add_Column=0,Delete_Column=0;		
+			int Mode_Column=0,From_Date_Column=0,To_Date_Column=0, From_Time_Column=0, To_Time_Column=0, Description_Column=0, Amount_Column=0, Self_Pay_Column=0, Add_Column=0,Delete_Column=0;
 			boolean Mode_Column_Visible=false,From_Date_Column_Visible=false,To_Date_Column_Visible=false, From_Time_Column_Visible=false, 
 					To_Time_Column_Visible=false, Description_Column_Visible=false, Amount_Column_Visible=false, Self_Pay_Column_Visible=false, Add_Column_Visible=false,Delete_Column_Visible=false;
 			boolean HelpDesk_Amount_Column_Visible=false,
@@ -1176,15 +1176,15 @@ public class Booking_Details_Creation_and_Validation {
 				String HeaderName = ds.XpGetText(UptoBookingTableXpath+"/tbody//th["+header+"]");
 				boolean visisble = ds.xDisplayed(UptoBookingTableXpath+"/tbody//th["+header+"]");
 
-				if(HeaderName.contains("Mode")) {Mode_Column=header;	Mode_Column_Visible=visisble;}
+				if(HeaderName.contains("Mode")) {Mode_Column=header;Mode_Column_Visible=visisble;}
 				else if(HeaderName.contains("From Date")) {From_Date_Column=header;From_Date_Column_Visible=visisble;}
-				else if(HeaderName.contains("To Date")) {To_Date_Column=header;	To_Date_Column_Visible=visisble;}
+				else if(HeaderName.contains("To Date")) {To_Date_Column=header;To_Date_Column_Visible=visisble;}
 				else if(HeaderName.contains("From Time")) {From_Time_Column=header; From_Time_Column_Visible=visisble;}
 				else if(HeaderName.contains("To Time")) {To_Time_Column=header;To_Time_Column_Visible=visisble;}
 				else if(HeaderName.contains("Description")) {Description_Column=header; Description_Column_Visible=visisble;}
 				else if(HeaderName.contains("Amount")) {Amount_Column=header;Amount_Column_Visible=visisble;}
 				else if(HeaderName.contains("Self Pay")) {Self_Pay_Column=header; Self_Pay_Column_Visible=visisble;}
-				else if(HeaderName.contains("Add")) {Add_Column=header;	Add_Column_Visible=visisble;}
+				else if(HeaderName.contains("Add")) {Add_Column=header;Add_Column_Visible=visisble;}
 				else if(HeaderName.contains("Delete")) {Delete_Column=header;Delete_Column_Visible=visisble;}
 
 			}
@@ -1192,12 +1192,12 @@ public class Booking_Details_Creation_and_Validation {
 			String RecordsTableXpath = UptoBookingTableXpath+"/tbody//tr[@class='middle_table']";
 			totalRecordsInTablePage = ds.xTotalRecords(RecordsTableXpath);
 			int totalRecordsInTable = ds.xTotalRecords(RecordsTableXpath)*2;
-//			if(i==1) {
-//				for(int recc =1;recc<=totalRecordsInTable;recc++) {
-//					Records.add(recc);
-//				}
-//			}			
-			
+			//if(i==1) {
+			//for(int recc =1;recc<=totalRecordsInTable;recc++) {
+			//Records.add(recc);
+			//}
+			//}
+
 			for(int recc =1;recc<=totalRecordsInTable;recc++) {
 				Records.add(recc);
 			}
@@ -1215,32 +1215,32 @@ public class Booking_Details_Creation_and_Validation {
 					Actual_Mode = ds.XpGetText(Xpath_Of_The_Record + "/td["+Mode_Column+"]");
 					Actual_OuterDescription = ds.XpGetText(Xpath_Of_The_Record + "/td["+Description_Column+"]");
 					Actual_From_Date = ds.XpGetText(Xpath_Of_The_Record + "/td["+From_Date_Column+"]");
-					
+
 					try {
-						Actual_To_Date  = ds.XpGetText(Xpath_Of_The_Record + "/td["+To_Date_Column+"]");						
-					} catch (Exception e) {	}
+						Actual_To_Date  = ds.XpGetText(Xpath_Of_The_Record + "/td["+To_Date_Column+"]");
+					} catch (Exception e) {}
 					try {
 						Actual_From_Time  = ds.XpGetText(Xpath_Of_The_Record + "/td["+From_Time_Column+"]");
-					} catch (Exception e) {	}
+					} catch (Exception e) {}
 					try {
 						Actual_To_Time  = ds.XpGetText(Xpath_Of_The_Record + "/td["+To_Time_Column+"]");
-					} catch (Exception e) {	}
+					} catch (Exception e) {}
 					try {
 						Actual_Amount  =Double.valueOf(ds.XpGetText(Xpath_Of_The_Record + "/td["+Amount_Column+"]"));
-					} catch (Exception e) {	}
+					} catch (Exception e) {}
 					try {
 						Actual_Self_Pay  = ds.XpGetText(Xpath_Of_The_Record + "/td["+Self_Pay_Column+"]");
-					} catch (Exception e) {	}
+					} catch (Exception e) {}
 
-					
-					
-					
-					
-					
-				} catch (Exception e) {				}
+
+
+
+
+
+				} catch (Exception e) {}
 
 				//System.out.println(Actual_Mode+"\n"+(Mode)+"\n" +Actual_OuterDescription+"\n"+(Outer_Description)+"\n"+Actual_From_Date+"\n"+(From_Date)+"\n"+ Actual_Amount+"\n"+Amount);
-				
+
 				if (Actual_Mode.equalsIgnoreCase(Mode)&& (Actual_OuterDescription.contains(Outer_Description) && Actual_OuterDescription.contains(Mode))&&Actual_From_Date.equalsIgnoreCase(From_Date)&& Actual_Amount==Amount ) {
 					Booking_Details_Found = true;
 
@@ -1250,10 +1250,10 @@ public class Booking_Details_Creation_and_Validation {
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+Description_Column+"]");
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+From_Date_Column+"]");
 					ds.makeGreen("x", Xpath_Of_The_Record + "/td["+Amount_Column+"]");
-					
+
 					pic =false;
 					Issues ="";
-					
+
 					if(To_Date_Column_Visible) {
 						if(Actual_To_Date.equalsIgnoreCase(To_Date)) {
 							ds.makeGreen("x", Xpath_Of_The_Record + "/td["+To_Date_Column+"]");
@@ -1296,8 +1296,8 @@ public class Booking_Details_Creation_and_Validation {
 						pic =false;
 						Issues ="";
 					}
-					
-					Total_Booking_Details_Matched++;					
+
+					Total_Booking_Details_Matched++;
 
 					for(int c=0;c<Records.size();c++) {
 						int k= Records.get(0);
@@ -1306,7 +1306,7 @@ public class Booking_Details_Creation_and_Validation {
 						}else {
 							break;
 						}
-					}				
+					}
 					break;
 				} else {
 					for(int c=0;c<Records.size();c++) {
@@ -1322,7 +1322,7 @@ public class Booking_Details_Creation_and_Validation {
 			}
 
 			// Started Comparing the data if Booking details was Found
-			
+
 			if (Booking_Details_Found == true) {
 				ds.ImpWait(3);
 				boolean BookingDetailsValidation = false;
@@ -1332,7 +1332,7 @@ public class Booking_Details_Creation_and_Validation {
 					boolean bookingDetailsOff = ds.xDisplayed((Xpath_Of_The_Booking_Details + "//tr[1]/td[" + 3 + "]/span[2]"));
 					if (bookingDetailsOff == true) {
 						ds.makeRed("x", Xpath_Of_The_Booking_Details);
-						
+
 						//Making true to check Null values was showing or not 
 						BookingDetailsValidation = true;
 						NullBookingValues = true;
@@ -1393,9 +1393,9 @@ public class Booking_Details_Creation_and_Validation {
 
 					// All Expected Values
 
-					String Expected_From_Place__Hotel_City = null,Expected_To_Place__Hotel_Name = null,Expected_Booking_Date__Hotel_Date = null,Expected_PickUp_Time = null,Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = null,Expected_Bus_No__Train_No__Flight_No__Auto_No = null,Expected_Inner_Description = null;						
+					String Expected_From_Place__Hotel_City = null,Expected_To_Place__Hotel_Name = null,Expected_Booking_Date__Hotel_Date = null,Expected_PickUp_Time = null,Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = null,Expected_Bus_No__Train_No__Flight_No__Auto_No = null,Expected_Inner_Description = null;
 					int Expected_No_of_person = 0;
-					
+
 					if(NullBookingValues == false) {
 						try {
 							Expected_From_Place__Hotel_City = TravelBookingDetails.get_Travel_Booking_From_Place__Hotel_City(i).trim();
@@ -1442,14 +1442,14 @@ public class Booking_Details_Creation_and_Validation {
 						Expected_PickUp_Time = "";
 						Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = "";
 						Expected_Bus_No__Train_No__Flight_No__Auto_No = "";
-						Expected_Inner_Description = "";						
+						Expected_Inner_Description = "";
 						Expected_No_of_person = 0;
 					}
 
 					// All Actual Values
 					String Actual_From_Place__Hotel_City = null,Actual_To_Place__Hotel_Name = null,Actual_Booking_Date__Hotel_Date = null,
 							Actual_PickUp_Time = null,Actual_Bus_Route_Name__Train_Name__Airline_Name__Bill_No = null,
-							Actual_Bus_No__Train_No__Flight_No__Auto_No = null,Actual_Inner_Description = null;						
+							Actual_Bus_No__Train_No__Flight_No__Auto_No = null,Actual_Inner_Description = null;
 					int Actual_No_of_person = 0;
 
 					int From_Place__Hotel_City_Column = 0,To_Place__Hotel_Name_Column = 0,Booking_Date__Hotel_Date_Column = 0,
@@ -1475,7 +1475,7 @@ public class Booking_Details_Creation_and_Validation {
 
 							if(TabName.contains("No Of Pessengers") || TabName.contains("No of person")) { No_of_person_Column = TabDetail; No_of_person_Visible = true; }
 							if(TabName.contains("Booking Date")) { Booking_Date__Hotel_Date_Column = TabDetail; Booking_Date__Hotel_Date_Visible = true; }
-							if(TabName.contains("Pick Up Address")) { From_Place__Hotel_City_Column = TabDetail; From_Place__Hotel_City_Visible = true; }							
+							if(TabName.contains("Pick Up Address")) { From_Place__Hotel_City_Column = TabDetail; From_Place__Hotel_City_Visible = true; }
 							if(TabName.contains("Pick Up Time")) { PickUp_Time_Column = TabDetail; PickUp_Time_Visible = true; }
 							if(TabName.contains("Drop Address")) { To_Place__Hotel_Name_Column = TabDetail; To_Place__Hotel_Name_Visible = true; }
 
@@ -1490,7 +1490,7 @@ public class Booking_Details_Creation_and_Validation {
 
 
 						if(No_of_person_Visible ==true ){
-							Actual_No_of_person = Integer.valueOf(ds.XpGetText(	Xpath_Of_The_Booking_Details + "//tr[1]/td[" + No_of_person_Column + "]/span[2]"));
+							Actual_No_of_person = Integer.valueOf(ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + No_of_person_Column + "]/span[2]"));
 
 							if (Actual_No_of_person == (Expected_No_of_person)) {
 								ds.makeGreen("x", Xpath_Of_The_Booking_Details + "//tr[1]/td[" + No_of_person_Column+ "]/span[2]");
@@ -1501,7 +1501,7 @@ public class Booking_Details_Creation_and_Validation {
 								pic = true;
 							}
 						}
-						
+
 						if(Booking_Date__Hotel_Date_Visible ==true ){
 
 							Actual_Booking_Date__Hotel_Date = ds.XpGetText(
@@ -1518,7 +1518,7 @@ public class Booking_Details_Creation_and_Validation {
 							}
 						}
 
-						
+
 						if(From_Place__Hotel_City_Visible ==true ){
 							Actual_From_Place__Hotel_City = ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + From_Place__Hotel_City_Column + "]/span[2]");
 
@@ -1538,7 +1538,7 @@ public class Booking_Details_Creation_and_Validation {
 							if (Actual_PickUp_Time.equalsIgnoreCase(Expected_PickUp_Time)) {
 								ds.makeGreen("x",Xpath_Of_The_Booking_Details + "//tr[1]/td[" + PickUp_Time_Column + "]/span[2]");
 							} else {
-								ds.makeRed("x",	Xpath_Of_The_Booking_Details + "//tr[1]/td[" + PickUp_Time_Column + "]/span[2]");
+								ds.makeRed("x",Xpath_Of_The_Booking_Details + "//tr[1]/td[" + PickUp_Time_Column + "]/span[2]");
 								Issues = Issues+"\n "+("Expected :" + Expected_PickUp_Time + "\n Actual    :" + Actual_PickUp_Time);
 								pic = true;
 							}
@@ -1579,7 +1579,7 @@ public class Booking_Details_Creation_and_Validation {
 							if(TabName.contains("To") || TabName.contains("To Place")) { To_Place__Hotel_Name_Column = TabDetail; To_Place__Hotel_Name_Visible = true; }
 							if(TabName.contains("Name")) { Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column = TabDetail; Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible = true; }
 							if(TabName.contains("No")) { Bus_No__Train_No__Flight_No__Auto_No_Column = TabDetail; Bus_No__Train_No__Flight_No__Auto_No_Visible = true; }
-							
+
 						}
 
 						if( From_Place__Hotel_City_Visible == false||  To_Place__Hotel_Name_Visible == false||  Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false||  Bus_No__Train_No__Flight_No__Auto_No_Visible == false) {
@@ -1624,11 +1624,11 @@ public class Booking_Details_Creation_and_Validation {
 								ds.makeGreen("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column + "]/span[2]");
 							} else {
 								ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column + "]/span[2]");
-								Issues = Issues+"\n "+("Expected :" + Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No	+ "\n Actual    :" + Actual_Bus_Route_Name__Train_Name__Airline_Name__Bill_No);
+								Issues = Issues+"\n "+("Expected :" + Expected_Bus_Route_Name__Train_Name__Airline_Name__Bill_No+ "\n Actual    :" + Actual_Bus_Route_Name__Train_Name__Airline_Name__Bill_No);
 								pic = true;
 							}
 						}
-						
+
 
 						if(Bus_No__Train_No__Flight_No__Auto_No_Visible == true){
 							Actual_Bus_No__Train_No__Flight_No__Auto_No = ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + Bus_No__Train_No__Flight_No__Auto_No_Column + "]/span[2]");
@@ -1655,7 +1655,7 @@ public class Booking_Details_Creation_and_Validation {
 						break;
 					}
 
-					
+
 					//// TODO Validation Of Other Details
 					case ("Other"):
 					case ("OTHER"):{
@@ -1668,7 +1668,7 @@ public class Booking_Details_Creation_and_Validation {
 
 							if(TabName.contains("Bill No")) { Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Column = TabDetail; Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible = true; }
 							if(TabName.contains("Description")) { InnerDescription_Column = TabDetail; InnerDescription_Visible = true; }
-							
+
 						}
 
 						if(Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false||  InnerDescription_Visible == false) {
@@ -1691,7 +1691,7 @@ public class Booking_Details_Creation_and_Validation {
 							}
 						}
 
-						
+
 						if( InnerDescription_Visible == true) {
 							Actual_Inner_Description = ds.XpGetText(
 									Xpath_Of_The_Booking_Details + "//tr[1]/td[" + InnerDescription_Column + "]/span[2]");
@@ -1728,7 +1728,7 @@ public class Booking_Details_Creation_and_Validation {
 
 						}
 
-						if(To_Place__Hotel_Name_Visible  == false||From_Place__Hotel_City_Visible  == false|| Booking_Date__Hotel_Date_Visible  == false||Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false) 						{
+						if(To_Place__Hotel_Name_Visible  == false||From_Place__Hotel_City_Visible  == false|| Booking_Date__Hotel_Date_Visible  == false||Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == false) {
 							ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td[1]");
 							ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td//span[1]");
 							Issues = Issues+"\n "+"Not showing Related tab details for "+bookingMode+" Travel MOde in "+record+" Travel Record"; 
@@ -1779,7 +1779,7 @@ public class Booking_Details_Creation_and_Validation {
 						}
 
 
-						
+
 
 
 						if( Bus_Route_Name__Train_Name__Airline_Name__Bill_No_Visible == true){
@@ -1821,7 +1821,7 @@ public class Booking_Details_Creation_and_Validation {
 							if(TabName.contains("To") || TabName.contains("To Place")) { To_Place__Hotel_Name_Column = TabDetail; To_Place__Hotel_Name_Visible = true; }
 							if(TabName.contains("Description")) { InnerDescription_Column = TabDetail; InnerDescription_Visible = true; }
 							if(TabName.contains("Auto No")) { Bus_No__Train_No__Flight_No__Auto_No_Column = TabDetail; Bus_No__Train_No__Flight_No__Auto_No_Visible = true; }
-							
+
 						}
 
 						if( From_Place__Hotel_City_Visible == false||  To_Place__Hotel_Name_Visible == false||  InnerDescription_Visible == false||  Bus_No__Train_No__Flight_No__Auto_No_Visible == false) {
@@ -1866,11 +1866,11 @@ public class Booking_Details_Creation_and_Validation {
 								ds.makeGreen("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ InnerDescription_Column + "]/span[2]");
 							} else {
 								ds.makeRed("x", Xpath_Of_The_Booking_Details + "//tr[1]/td["+ InnerDescription_Column + "]/span[2]");
-								Issues = Issues+"\n "+("Expected :" + Expected_Inner_Description	+ "\n Actual    :" + Actual_Inner_Description);
+								Issues = Issues+"\n "+("Expected :" + Expected_Inner_Description+ "\n Actual    :" + Actual_Inner_Description);
 								pic = true;
 							}
 						}
-						
+
 
 						if(Bus_No__Train_No__Flight_No__Auto_No_Visible == true){
 							Actual_Bus_No__Train_No__Flight_No__Auto_No = ds.XpGetText(Xpath_Of_The_Booking_Details + "//tr[1]/td[" + Bus_No__Train_No__Flight_No__Auto_No_Column + "]/span[2]");
@@ -1905,8 +1905,8 @@ public class Booking_Details_Creation_and_Validation {
 				}
 			}
 		}
-		
-		
+
+
 		if(!(Total_Booking_Details_Matched==totalRecordsInTablePage)) {
 			ds.TakeScreenshotOnImage("Booking details not matched with Expected Booking details ",
 					"Total Booking details added in the application was "+totalBokingDetailsInExcelFile+
@@ -1914,7 +1914,7 @@ public class Booking_Details_Creation_and_Validation {
 					"\n but total Mtached booking details was "+Total_Booking_Details_Matched,
 					FolderName);
 		}
-		
+
 	}
 
 	//Travel_Booking_Details_Validation_Old_Logic was not using because taking huge time to validate the booking details

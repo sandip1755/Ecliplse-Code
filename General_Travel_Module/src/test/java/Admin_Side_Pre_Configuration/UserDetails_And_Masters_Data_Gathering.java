@@ -34,7 +34,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 
 		Sheet Admin_Settings_Data = ex.TravelAdminGetSheet("Admin_Settings_Data");
-		ds.ImpWait(4);
+		ds.ImpWait(5);
 
 		String URL = Admin_Settings_Data.getRow(0).getCell(1).getStringCellValue();
 		String AdminLoginID = Admin_Settings_Data.getRow(1).getCell(1).getStringCellValue();
@@ -43,13 +43,24 @@ public class UserDetails_And_Masters_Data_Gathering {
 		ds.idSendkeys("txtusename", AdminLoginID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		
+		if(ds.idDisplayed("ctl00_ContentPlaceHolder1_left_Emp_Search")) {
+		
+		Thread.sleep(3000);
+		try {
+			ds.acceptAlert();
+			Thread.sleep(1000);;
+			ds.acceptAlert();
+		}catch (Exception e) {		}
+		
+		}
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 
 
 	}
 
-	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 2)
+	//@Test(dependsOnMethods = "Travel_Admin_Login", priority = 1)
 	public static void travelAdminSettingsCollection() throws Exception {
 
 		ds.ImpWait(5);
@@ -235,14 +246,6 @@ public class UserDetails_And_Masters_Data_Gathering {
 			ud.getRow(21).createCell(SettingAvailable).setCellValue("No");
 		}
 
-
-
-
-
-
-
-
-
 		ex.TravelAdminFileWrite();
 		int test = (int) ud.getRow(15).getCell(beforeCell).getNumericCellValue();
 		if (test == beforeEnableTravelTypeinTravelModuleTravelExpense) {
@@ -252,9 +255,11 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 	}
 
-	@Test(dependsOnMethods = "Travel_Admin_Login",priority = 3)
+	
+	@Test(dependsOnMethods = "Travel_Admin_Login",priority = 2)
 	public static void travelModeMasterDataCollection() throws Exception {
 		Sheet tmn = ex.TravelAdminGetSheet("Travel_Mode_Name");
+		ds.ImpWait(5);
 
 		try {
 			ds.xClick("//span[normalize-space()='Masters']");
@@ -264,7 +269,12 @@ public class UserDetails_And_Masters_Data_Gathering {
 			ds.xClick("//a[@href='/admin_associates/travel-mode-master']");
 		}
 
-		ds.xClick("//input[@class='showallbutton']");	// click on the Show all Button
+		try {
+			ds.xClick("//input[@class='showallbutton']");	// click on the Show all Button
+			Thread.sleep(3000);
+		} catch (Exception e) {
+		}
+		
 		int totalRecords=ds.xTotalRecords("//table[@id='tblrp']/tbody[1]/tr/td[2]"); // Getting the size of the Table rows
 
 
@@ -287,26 +297,193 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 		}
 
-
 		ex.TravelAdminFileWrite();
-
 	}
 
+
+	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 3)
+	public static void Travel_Applicant_User_Details_Gathering() throws Exception {
+		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
+		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
+
+		ds.ImpWait(3);
+
+		ds.idClick("ctl00_LinkButton1");
+
+		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Code + Full Name");
+
+		ds.xClick("//span[normalize-space()='Employee']");
+		ds.xClick("//span[normalize-space()='Employee Master']");
+
+		String empID=Application_User_Details.getRow(1).getCell(1).getStringCellValue().split("@")[0];
+
+		ds.idSendkeys("ctl00_ContentPlaceHolder2_txtEmpCodeName", empID);
+		ds.idClick("ctl00_ContentPlaceHolder2_btsearch1");
+
+		ds.LoadingPageWait();
+		Thread.sleep(1000);
+		try {
+			ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
+		} catch (Exception e) {		}
+
+		Thread.sleep(1000);
+
+		boolean userFound=false;
+
+		for(int i=1;i<=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;i++) {
+
+			String tableEmpId=ds.XpGetText("//table[@id='tblrp']/tbody/tr["+(i+1)+"]/td[3]");
+			if(tableEmpId.equalsIgnoreCase(empID)) {
+				ds.xClick("//table[@id='tblrp']/tbody/tr["+(i+1)+"]/td[3]/a");
+				userFound=true;
+				if(userFound) {
+
+					String Initial = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlinitial");
+
+					String FirstName="";
+					String MiddleName="";
+					String ThirdName="";
+
+					FirstName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtF_Name","Value");
+					MiddleName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtS_Name","Value");
+					ThirdName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtT_Name","Value");
+					if(MiddleName==(null)) {MiddleName="";}
+					if(ThirdName==(null)) {ThirdName="";}
+
+					String UserName=(Initial.trim()+" "+FirstName.trim()+" "+MiddleName.trim()+" "+ThirdName.trim()).trim();
+					String BranchName= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBranch");
+					String Grade= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlGrade");
+					String DateOfJoining= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_wucdatejoining","Value");
+					String Band= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBand");
+					String Shift= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlshift");
+					String Department= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlJdept");
+					String Designation= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlJDesig");
+					String EmpType= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlJtype");
+					String Category= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlCategory");
+					String ReportingManager= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlEmp").split("-")[1].trim();;
+					String CTC= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtCTC","Value");
+					String GrossSalary= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtgross","Value");
+					String BasicSalary= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtBsalary","Value");
+					String SubBranch= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlsubBranch");
+					String DateOfBirth= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtdob","Value");
+					String Gender = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlPer_Gender");					
+					String AadharCardNumber = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtAadharCardNo", "Value");
+					String PanCardNumber = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtPan", "Value");
+
+
+
+					ds.idClick("ctl00_ContentPlaceHolder2_btnContact");
+					String MobileNumber = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtMobNo", "value");
+					String WorkPhoneNo	 = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtWorkNo", "value");
+					String PersonalPhoneNo = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtPTelNo", "value");
+					String Email=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtWemail","value");
+
+
+					ds.idClick("ctl00_ContentPlaceHolder2_btnSalary");
+
+					String Bank = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlbank");
+					String Accout_No = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtaccNo", "value");
+					String BussSegment=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBusinessSegment");
+					String VerticalName=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlVertical");
+					String SubVerticalName=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlSubVertical");
+
+
+					int row=4;
+					Application_User_Details.createRow(row);
+					Application_User_Details.getRow(row).createCell(0).setCellValue(UserName);
+					Application_User_Details.getRow(row).createCell(1).setCellValue(BranchName);
+					Application_User_Details.getRow(row).createCell(2).setCellValue(Grade);
+					Application_User_Details.getRow(row).createCell(3).setCellValue(Band);
+					Application_User_Details.getRow(row).createCell(4).setCellValue(DateOfJoining);
+					Application_User_Details.getRow(row).createCell(5).setCellValue(Shift);
+					Application_User_Details.getRow(row).createCell(6).setCellValue(Designation);
+					Application_User_Details.getRow(row).createCell(7).setCellValue(CTC);
+					Application_User_Details.getRow(row).createCell(8).setCellValue(BasicSalary);
+					Application_User_Details.getRow(row).createCell(9).setCellValue(GrossSalary);
+					Application_User_Details.getRow(row).createCell(10).setCellValue(Department);
+					Application_User_Details.getRow(row).createCell(11).setCellValue(EmpType);
+					Application_User_Details.getRow(row).createCell(12).setCellValue(Category);
+					Application_User_Details.getRow(row).createCell(13).setCellValue(SubBranch);
+					Application_User_Details.getRow(row).createCell(14).setCellValue(Gender);
+					Application_User_Details.getRow(row).createCell(15).setCellValue(ReportingManager);
+					Application_User_Details.getRow(row).createCell(16).setCellValue(DateOfBirth);
+					Application_User_Details.getRow(row).createCell(17).setCellValue(MobileNumber);
+					Application_User_Details.getRow(row).createCell(18).setCellValue(Email);
+					Application_User_Details.getRow(row).createCell(19).setCellValue(BussSegment);
+					Application_User_Details.getRow(row).createCell(20).setCellValue(VerticalName);
+					Application_User_Details.getRow(row).createCell(21).setCellValue(SubVerticalName);
+					Application_User_Details.getRow(row).createCell(22).setCellValue(WorkPhoneNo);
+					Application_User_Details.getRow(row).createCell(23).setCellValue(PersonalPhoneNo);
+					Application_User_Details.getRow(row).createCell(24).setCellValue(AadharCardNumber);
+					Application_User_Details.getRow(row).createCell(25).setCellValue(PanCardNumber); 
+					Application_User_Details.getRow(row).createCell(26).setCellValue(Bank);
+					Application_User_Details.getRow(row).createCell(27).setCellValue(Accout_No); 
+
+					// Storing in Settlement Application File
+					SettlementApplication_User_Data.createRow(row);
+					SettlementApplication_User_Data.getRow(row).createCell(0).setCellValue(UserName);
+					SettlementApplication_User_Data.getRow(row).createCell(1).setCellValue(BranchName);
+					SettlementApplication_User_Data.getRow(row).createCell(2).setCellValue(Grade);
+					SettlementApplication_User_Data.getRow(row).createCell(3).setCellValue(Band);
+					SettlementApplication_User_Data.getRow(row).createCell(4).setCellValue(DateOfJoining);
+					SettlementApplication_User_Data.getRow(row).createCell(5).setCellValue(Shift);
+					SettlementApplication_User_Data.getRow(row).createCell(6).setCellValue(Designation);
+					SettlementApplication_User_Data.getRow(row).createCell(7).setCellValue(CTC);
+					SettlementApplication_User_Data.getRow(row).createCell(8).setCellValue(BasicSalary);
+					SettlementApplication_User_Data.getRow(row).createCell(9).setCellValue(GrossSalary);
+					SettlementApplication_User_Data.getRow(row).createCell(10).setCellValue(Department);
+					SettlementApplication_User_Data.getRow(row).createCell(11).setCellValue(EmpType);
+					SettlementApplication_User_Data.getRow(row).createCell(12).setCellValue(Category);
+					SettlementApplication_User_Data.getRow(row).createCell(13).setCellValue(SubBranch);
+					SettlementApplication_User_Data.getRow(row).createCell(14).setCellValue(Gender);
+					SettlementApplication_User_Data.getRow(row).createCell(15).setCellValue(ReportingManager);
+					SettlementApplication_User_Data.getRow(row).createCell(16).setCellValue(DateOfBirth);
+					SettlementApplication_User_Data.getRow(row).createCell(17).setCellValue(MobileNumber);
+					SettlementApplication_User_Data.getRow(row).createCell(18).setCellValue(Email);
+					SettlementApplication_User_Data.getRow(row).createCell(19).setCellValue(BussSegment);
+					SettlementApplication_User_Data.getRow(row).createCell(20).setCellValue(VerticalName);
+					SettlementApplication_User_Data.getRow(row).createCell(21).setCellValue(SubVerticalName);
+					SettlementApplication_User_Data.getRow(row).createCell(22).setCellValue(WorkPhoneNo);
+					SettlementApplication_User_Data.getRow(row).createCell(23).setCellValue(PersonalPhoneNo);
+					SettlementApplication_User_Data.getRow(row).createCell(24).setCellValue(AadharCardNumber);
+					SettlementApplication_User_Data.getRow(row).createCell(25).setCellValue(PanCardNumber);
+					SettlementApplication_User_Data.getRow(row).createCell(26).setCellValue(Bank);
+					SettlementApplication_User_Data.getRow(row).createCell(27).setCellValue(Accout_No); 
+
+
+
+					ds.idClick("ctl00_LinkButton1");
+					ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
+					i=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")+12;
+					break;
+				}
+			}
+		}
+		ex.TravelApplicationFileWrite();
+		ex.TravelSettlementFileWrite();
+	}
+	
+	
 	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 4)
 	public static void travelModesDesignationWise() throws Exception {
-
-		DriverSetup ds= new DriverSetup();
-
+		ds.ImpWait(5);
+	
 		Sheet Desingnation_Travel_Modes = ex.TravelAdminGetSheet("Desingnation_Travel_Modes");
 
-		try {
-			ds.xClick("//span[normalize-space()='Masters']");
-			ds.xClick("//span[normalize-space()='Job Master']");
-			ds.xClick("//span[normalize-space()='Designation Master']");
-		} catch (Exception e) {
-			ds.xClick("//a[@href='/admin_associates/master-Designation']");
-		}
+		ds.xClick("//span[normalize-space()='Masters']");
+		ds.xClick("//span[normalize-space()='Job Master']");
+		ds.xClick("//span[normalize-space()='Designation Master']");
 
+
+		
+		ds.idDropDownSelectWithText("ctl00_ContentPlaceHolder2_ddlsearch_desi", "Designation");
+		ds.idSendkeys("ctl00_ContentPlaceHolder2_txtsearch_Desi", Travel_User_Details.get_Applicant_Designation());
+		
+		ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_desi");
+		ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_desi");
+		
+		Thread.sleep(3000);
+		
 		try {
 			ds.xClick("//input[@class='showallbutton']");	// click on the Show all Button
 		} catch (Exception e) {
@@ -346,6 +523,14 @@ public class UserDetails_And_Masters_Data_Gathering {
 			ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
 			// Storing the values in the Excel sheet in Travel_Mode_Name page
 
+			
+			ds.idSendkeys("ctl00_ContentPlaceHolder2_txtsearch_Desi", Travel_User_Details.get_Applicant_Designation());
+			
+			ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_desi");
+			ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_desi");
+			
+			
+			
 			Collections.sort(TravelModeData);
 			TravelMode = TravelModeData.toString().replace("[", "").replace("]", "");
 
@@ -366,7 +551,9 @@ public class UserDetails_And_Masters_Data_Gathering {
 			Desingnation_Travel_Modes.getRow(i).createCell(TravelModeCell).setCellValue(TravelMode);
 			Desingnation_Travel_Modes.getRow(i).createCell(statusCell).setCellValue(status);
 			Desingnation_Travel_Modes.getRow(i).createCell(TravelModesOutsideCell).setCellValue(TravelModesOutside);
-
+			
+			
+			Thread.sleep(3000);
 		}
 
 		ex.TravelAdminFileWrite();
@@ -374,10 +561,11 @@ public class UserDetails_And_Masters_Data_Gathering {
 	}
 
 
-
 	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void Travel_Expense_Type_Master_Data_Collection() throws Exception {
+		ds.ImpWait(5);
 		Sheet Expense_Type_Master = ex.TravelAdminGetSheet("Expense Type Master");
+		Delete_Exsting_Master_Data(1,"Expense Type Master");
 		Delete_Exsting_Master_Data(1,"Grade Wise KM Rate");
 		Delete_Exsting_Master_Data(1,"Designation Wise KM Rate");
 		Delete_Exsting_Master_Data(1,"Desig City Wise Price Limit");
@@ -429,22 +617,69 @@ public class UserDetails_And_Masters_Data_Gathering {
 			}
 			ds.xClick("//table[@id='tblrp']//tbody/tr["+i+"]/td[2]/a");
 
+			ds.idWaitVisible(10, "ctl00_ContentPlaceHolder2_txtExpenseName");
+			
+			
+			
+			String travelName= "";;
+			boolean showFromTimeInSettlement=false;
+			boolean CityCategoryWise=false;
+			boolean ExpenseAmountGrade=false;
+			boolean ExpenseAmountDesignation=false;
+			boolean AddtoOverlimit=false;
+			boolean PrePostDatedisableinSettlement=false;
+			boolean FuelRate=false;
+			boolean PaidPercentageWhenReceiptMissing= false;
+			boolean DisplayTravelMode=false;
+			boolean gstApplicable=false;
+			boolean NoofDays=false;
+			boolean GuestName=false;
+			String EffectiveDate="";
+			
+			try {
+				travelName= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtExpenseName", "value");
+			}catch (Exception e) {	}
+			try {
+				showFromTimeInSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Travl");
+			}catch (Exception e) {	}
+			try {
+				CityCategoryWise= ds.idSeleced("ctl00_ContentPlaceHolder2_chkCityCat");
+			}catch (Exception e) {	}
+			try {
+				ExpenseAmountGrade= ds.idSeleced("ctl00_ContentPlaceHolder2_chkgrd");
+			}catch (Exception e) {	}
+			try {
+				ExpenseAmountDesignation= ds.idSeleced("ctl00_ContentPlaceHolder2_ChkDesig");
+			}catch (Exception e) {	}
+			try {
+				AddtoOverlimit= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_ovrlmit");
+			}catch (Exception e) {	}
+			try {
+				PrePostDatedisableinSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_preepostdate");
+			}catch (Exception e) {	}
+			try {
+				FuelRate=  ds.idSeleced("ctl00_ContentPlaceHolder2_chk_is_petrol");
+			}catch (Exception e) {	}
+			try {
+				PaidPercentageWhenReceiptMissing=  ds.idSeleced("ctl00_ContentPlaceHolder2_chk_deductper");
+			}catch (Exception e) {	}
+			try {
+				DisplayTravelMode= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_travel_mode");
+			}catch (Exception e) {	}
+			try {
+				gstApplicable	= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Gst");
+			}catch (Exception e) {	}
+			try {
+				NoofDays= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_NoofDays");
+			}catch (Exception e) {	}
+			try {
+				GuestName= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_GuestName");
+			}catch (Exception e) {	}
+			try {
+	EffectiveDate= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtEffectiveDate", "value");
+			}catch (Exception e) {	}
 
-
-			String travelName= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtExpenseName", "value");
-			boolean showFromTimeInSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Travl");
-			boolean CityCategoryWise= ds.idSeleced("ctl00_ContentPlaceHolder2_chkCityCat");
-			boolean ExpenseAmountGrade= ds.idSeleced("ctl00_ContentPlaceHolder2_chkgrd");
-			boolean ExpenseAmountDesignation= ds.idSeleced("ctl00_ContentPlaceHolder2_ChkDesig");
-			boolean AddtoOverlimit= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_ovrlmit");
-			boolean PrePostDatedisableinSettlement= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_preepostdate");
-			boolean FuelRate=  ds.idSeleced("ctl00_ContentPlaceHolder2_chk_is_petrol");
-			boolean PaidPercentageWhenReceiptMissing=  ds.idSeleced("ctl00_ContentPlaceHolder2_chk_deductper");
-			boolean DisplayTravelMode= ds.idSeleced("ctl00_ContentPlaceHolder2_chk_travel_mode");
-			boolean gstApplicable	= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_Gst");
-			boolean NoofDays= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_NoofDays");
-			boolean GuestName= ds.idSeleced("ctl00_ContentPlaceHolder2_Chk_GuestName");
-			String EffectiveDate= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtEffectiveDate", "value");
+			
 			double PaidPercentage = 0;
 
 			if(PaidPercentageWhenReceiptMissing==true) {
@@ -1335,180 +1570,21 @@ public class UserDetails_And_Masters_Data_Gathering {
 				ds.idClick("ctl00_ContentPlaceHolder2_lnkback");
 			} catch (Exception e) {			}
 
+			ds.LoadingPageWait();
+			
 			ds.ImpWait(2);
 			ds.PageRefresh();
-			ds.xClick("//input[@class='showallbutton']");
-		}
-
-		ds.Quit();
-
-	}
-
-
-
-
-
-	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
-	public static void Travel_Applicant_User_Details_Gathering() throws Exception {
-		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
-		Sheet Application_User_Details=ex.TravelApplicationGetSheet("Application_User_Details");
-
-		ds.ImpWait(3);
-
-		ds.idClick("ctl00_LinkButton1");
-
-		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Code + Full Name");
-
-		ds.xClick("//span[normalize-space()='Employee']");
-		ds.xClick("//span[normalize-space()='Employee Master']");
-
-		String empID=Application_User_Details.getRow(1).getCell(1).getStringCellValue().split("@")[0];
-
-		ds.idSendkeys("ctl00_ContentPlaceHolder2_txtEmpCodeName", empID);
-		ds.idClick("ctl00_ContentPlaceHolder2_btsearch1");
-
-		try {
-			ds.idClick("ctl00_ContentPlaceHolder2_btnShowAll");
-		} catch (Exception e) {		}
-
-		Thread.sleep(5000);
-
-		boolean userFound=false;
-
-		for(int i=1;i<=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")-1;i++) {
-
-			String tableEmpId=ds.XpGetText("//table[@id='tblrp']/tbody/tr["+(i+1)+"]/td[3]");
-			if(tableEmpId.equalsIgnoreCase(empID)) {
-				ds.xClick("//table[@id='tblrp']/tbody/tr["+(i+1)+"]/td[3]/a");
-				userFound=true;
-				if(userFound) {
-
-					String Initial = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlinitial");
-
-					String FirstName="";
-					String MiddleName="";
-					String ThirdName="";
-
-					FirstName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtF_Name","Value");
-					MiddleName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtS_Name","Value");
-					ThirdName=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtT_Name","Value");
-					if(MiddleName==(null)) {MiddleName="";}
-					if(ThirdName==(null)) {ThirdName="";}
-
-					String UserName=(Initial.trim()+" "+FirstName.trim()+" "+MiddleName.trim()+" "+ThirdName.trim()).trim();
-					String BranchName= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBranch");
-					String Grade= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlGrade");
-					String DateOfJoining= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_wucdatejoining","Value");
-					String Band= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBand");
-					String Shift= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlshift");
-					String Department= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlJdept");
-					String Designation= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlJDesig");
-					String EmpType= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlJtype");
-					String Category= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlCategory");
-					String ReportingManager= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlEmp").split("-")[1].trim();;
-					String CTC= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtCTC","Value");
-					String GrossSalary= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtgross","Value");
-					String BasicSalary= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtBsalary","Value");
-					String SubBranch= ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlsubBranch");
-					String DateOfBirth= ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtdob","Value");
-					String Gender = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlPer_Gender");					
-					String AadharCardNumber = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtAadharCardNo", "Value");
-					String PanCardNumber = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtPan", "Value");
-
-
-
-					ds.idClick("ctl00_ContentPlaceHolder2_btnContact");
-					String MobileNumber = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtMobNo", "value");
-					String WorkPhoneNo	 = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtWorkNo", "value");
-					String PersonalPhoneNo = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtPTelNo", "value");
-					String Email=ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtWemail","value");
-
-
-					ds.idClick("ctl00_ContentPlaceHolder2_btnSalary");
-
-					String Bank = ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlbank");
-					String Accout_No = ds.IDGetAttriVal("ctl00_ContentPlaceHolder2_txtaccNo", "value");
-					String BussSegment=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlBusinessSegment");
-					String VerticalName=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlVertical");
-					String SubVerticalName=ds.idGetSelectedDropdownValue("ctl00_ContentPlaceHolder2_ddlSubVertical");
-
-
-					int row=4;
-					Application_User_Details.createRow(row);
-					Application_User_Details.getRow(row).createCell(0).setCellValue(UserName);
-					Application_User_Details.getRow(row).createCell(1).setCellValue(BranchName);
-					Application_User_Details.getRow(row).createCell(2).setCellValue(Grade);
-					Application_User_Details.getRow(row).createCell(3).setCellValue(Band);
-					Application_User_Details.getRow(row).createCell(4).setCellValue(DateOfJoining);
-					Application_User_Details.getRow(row).createCell(5).setCellValue(Shift);
-					Application_User_Details.getRow(row).createCell(6).setCellValue(Designation);
-					Application_User_Details.getRow(row).createCell(7).setCellValue(CTC);
-					Application_User_Details.getRow(row).createCell(8).setCellValue(BasicSalary);
-					Application_User_Details.getRow(row).createCell(9).setCellValue(GrossSalary);
-					Application_User_Details.getRow(row).createCell(10).setCellValue(Department);
-					Application_User_Details.getRow(row).createCell(11).setCellValue(EmpType);
-					Application_User_Details.getRow(row).createCell(12).setCellValue(Category);
-					Application_User_Details.getRow(row).createCell(13).setCellValue(SubBranch);
-					Application_User_Details.getRow(row).createCell(14).setCellValue(Gender);
-					Application_User_Details.getRow(row).createCell(15).setCellValue(ReportingManager);
-					Application_User_Details.getRow(row).createCell(16).setCellValue(DateOfBirth);
-					Application_User_Details.getRow(row).createCell(17).setCellValue(MobileNumber);
-					Application_User_Details.getRow(row).createCell(18).setCellValue(Email);
-					Application_User_Details.getRow(row).createCell(19).setCellValue(BussSegment);
-					Application_User_Details.getRow(row).createCell(20).setCellValue(VerticalName);
-					Application_User_Details.getRow(row).createCell(21).setCellValue(SubVerticalName);
-					Application_User_Details.getRow(row).createCell(22).setCellValue(WorkPhoneNo);
-					Application_User_Details.getRow(row).createCell(23).setCellValue(PersonalPhoneNo);
-					Application_User_Details.getRow(row).createCell(24).setCellValue(AadharCardNumber);
-					Application_User_Details.getRow(row).createCell(25).setCellValue(PanCardNumber); 
-					Application_User_Details.getRow(row).createCell(26).setCellValue(Bank);
-					Application_User_Details.getRow(row).createCell(27).setCellValue(Accout_No); 
-
-					// Storing in Settlement Application File
-					SettlementApplication_User_Data.createRow(row);
-					SettlementApplication_User_Data.getRow(row).createCell(0).setCellValue(UserName);
-					SettlementApplication_User_Data.getRow(row).createCell(1).setCellValue(BranchName);
-					SettlementApplication_User_Data.getRow(row).createCell(2).setCellValue(Grade);
-					SettlementApplication_User_Data.getRow(row).createCell(3).setCellValue(Band);
-					SettlementApplication_User_Data.getRow(row).createCell(4).setCellValue(DateOfJoining);
-					SettlementApplication_User_Data.getRow(row).createCell(5).setCellValue(Shift);
-					SettlementApplication_User_Data.getRow(row).createCell(6).setCellValue(Designation);
-					SettlementApplication_User_Data.getRow(row).createCell(7).setCellValue(CTC);
-					SettlementApplication_User_Data.getRow(row).createCell(8).setCellValue(BasicSalary);
-					SettlementApplication_User_Data.getRow(row).createCell(9).setCellValue(GrossSalary);
-					SettlementApplication_User_Data.getRow(row).createCell(10).setCellValue(Department);
-					SettlementApplication_User_Data.getRow(row).createCell(11).setCellValue(EmpType);
-					SettlementApplication_User_Data.getRow(row).createCell(12).setCellValue(Category);
-					SettlementApplication_User_Data.getRow(row).createCell(13).setCellValue(SubBranch);
-					SettlementApplication_User_Data.getRow(row).createCell(14).setCellValue(Gender);
-					SettlementApplication_User_Data.getRow(row).createCell(15).setCellValue(ReportingManager);
-					SettlementApplication_User_Data.getRow(row).createCell(16).setCellValue(DateOfBirth);
-					SettlementApplication_User_Data.getRow(row).createCell(17).setCellValue(MobileNumber);
-					SettlementApplication_User_Data.getRow(row).createCell(18).setCellValue(Email);
-					SettlementApplication_User_Data.getRow(row).createCell(19).setCellValue(BussSegment);
-					SettlementApplication_User_Data.getRow(row).createCell(20).setCellValue(VerticalName);
-					SettlementApplication_User_Data.getRow(row).createCell(21).setCellValue(SubVerticalName);
-					SettlementApplication_User_Data.getRow(row).createCell(22).setCellValue(WorkPhoneNo);
-					SettlementApplication_User_Data.getRow(row).createCell(23).setCellValue(PersonalPhoneNo);
-					SettlementApplication_User_Data.getRow(row).createCell(24).setCellValue(AadharCardNumber);
-					SettlementApplication_User_Data.getRow(row).createCell(25).setCellValue(PanCardNumber);
-					SettlementApplication_User_Data.getRow(row).createCell(26).setCellValue(Bank);
-					SettlementApplication_User_Data.getRow(row).createCell(27).setCellValue(Accout_No); 
-
-
-
-					ds.idClick("ctl00_LinkButton1");
-					ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
-					i=ds.xTotalRecords("//table[@id='tblrp']/tbody/tr")+12;
-					break;
-				}
+			
+			try {
+				ds.xClick("//input[@class='showallbutton']");
+				
+			} catch (Exception e) {
 			}
 		}
-		ex.TravelApplicationFileWrite();
-		ex.TravelSettlementFileWrite();
 	}
 
-	@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 6 )
+
+	@Test(dependsOnMethods = "Travel_Admin_Login", priority = 6 )
 	public static void User_Applicable_Travel_Modes() throws Exception {
 
 		Sheet Desingnation_Travel_Modes=ex.TravelAdminGetSheet("Desingnation_Travel_Modes");
@@ -1594,6 +1670,117 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 
 
+	@AfterClass
+	public static void Dates_City_Details_adding_in_Settlement_Application_File() throws Exception {
+		ex.TravelApplicationFileOpen();
+		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
+		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
+		Sheet SettlementApplication_User_Data = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");		
+
+		int total_applications=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
+
+		List<String> Citys= new ArrayList<String>();
+		List<String> Dates= new ArrayList<String>();
+
+		// City and dates extracting from the travel application excel file		
+		for(int a =1; a<=total_applications;a++) {
+			String city=Travel_Application.getRow(2+a).getCell(4).getStringCellValue();
+			Citys.add(city);
+			city=Travel_Application.getRow(2+a).getCell(6).getStringCellValue();
+			Citys.add(city);
+
+			Date date=Travel_Application.getRow(2+a).getCell(11).getDateCellValue();
+			int period=(int) Travel_Application.getRow(2+a).getCell(12).getNumericCellValue();
+
+			for(int b=0;b<=period;b++) {
+				LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+				Date = Date.plusDays(b);
+
+				int day=Date.getDayOfMonth();
+				int month=Date.getMonthValue();
+				int year=Date.getYear();
+
+
+				String Day="";
+				String Month="";
+
+				if(day<10) {
+					Day="0"+String.valueOf(day);
+				}else {
+					Day=String.valueOf(day);
+				}
+
+				if(month<10) {
+					Month="0"+String.valueOf(month);
+				}else {
+					Month=String.valueOf(month);
+				}
+
+				String StringDate= Day+"/"+Month+"/"+year;
+				Dates.add(StringDate);
+			}
+
+		}
+
+		Citys = Citys.stream().distinct().collect(Collectors.toList());
+		Dates = Dates.stream().distinct().collect(Collectors.toList());
+
+		int CityRow=9;
+		int DateRow=9;
+
+		for(int a=CityRow;a<=100;a++){	
+			Row row=SettlementApplication_User_Data.getRow(a);
+			if (row != null) {
+				Cell cell = row.getCell(2);
+
+				if (cell != null) {
+					row.removeCell(cell); // This effectively removes the cell
+				}			
+			}
+		}
+
+		for(int a=DateRow;a<=100;a++){
+			Row row=SettlementApplication_User_Data.getRow(a);
+			if (row != null) {
+				Cell cell = row.getCell(3);
+
+				if (cell != null) {
+					row.removeCell(cell); // This effectively removes the cell
+				}			
+			}
+		}
+
+
+
+		for(int a =0; a<Citys.size();a++) {
+			SettlementApplication_User_Data.getRow(a+9).createCell(2).setCellValue(Citys.get(a).toString());		
+		}
+
+		// Adding the dates in the SettlementApplication_User_Data excel sheet in settlement application file
+		for(int a =0; a<Dates.size();a++) {
+			SettlementApplication_User_Data.getRow(a+9).createCell(3).setCellValue(Dates.get(a).toString());
+			try {
+				Application_User_Details.getRow(a+9).createCell(9).setCellValue(Dates.get(a).toString());
+			} catch (Exception e) {
+				Application_User_Details.createRow(a+9);
+				Application_User_Details.getRow(a+9).createCell(9).setCellValue(Dates.get(a).toString());
+			}
+
+
+		}
+
+		ex.TravelApplicationFileWrite();
+		ex.TravelSettlementFileWrite();	
+
+		Travel_City_Category_Gethering.City_Details_Data_Collection(Citys);
+
+		ex.TravelApplicationFileWrite();
+		ex.TravelSettlementFileWrite();	
+
+
+	}
+
+	@AfterClass
 	public static void User_Applicable_Travel_Expences() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
 
@@ -1601,6 +1788,24 @@ public class UserDetails_And_Masters_Data_Gathering {
 		String ApplicantDesignation=Travel_User_Details.get_Applicant_Designation();
 		List<String> TotalApplicableTravelExpenses = new ArrayList<String>();
 		int ExpenseFillingRow=9;
+		
+		int totalRows= SettlementApplication_User_Data.getLastRowNum();
+
+		for(int a=9;a<totalRows;a++){	
+			Row row=SettlementApplication_User_Data.getRow(a);
+			if (row != null) {
+				// Get the 2nd cell (index 1)
+				Cell cell = row.getCell(1); // 2nd cell in the row (0-based index)
+
+				if (cell != null) {
+					// Clear the value of the cell or set it to BLANK
+					row.removeCell(cell); // This effectively removes the cell
+				}
+				ex.TravelSettlementFileWrite();
+			}
+		}
+		
+		
 
 		int totalTravelExpenses = Expense_Master_Settings.get_Expense_Master_Total_Expense_In_Excel();
 
@@ -1765,117 +1970,7 @@ public class UserDetails_And_Masters_Data_Gathering {
 		ex.TravelAdminFileWrite();
 	}
 
-
-	@AfterClass
-	public static void Dates_City_Details_adding_in_Settlement_Application_File() throws Exception {
-		ex.TravelApplicationFileOpen();
-		Sheet Travel_Application = ex.TravelApplicationGetSheet("Travel_Application");
-		Sheet Application_User_Details = ex.TravelApplicationGetSheet("Application_User_Details");
-		Sheet SettlementApplication_User_Data = ex.TravelSettlementGetSheet("SettlementApplication_User_Data");		
-
-		int total_applications=(int)Travel_Application.getRow(1).getCell(1).getNumericCellValue();
-
-		List<String> Citys= new ArrayList<String>();
-		List<String> Dates= new ArrayList<String>();
-
-		// City and dates extracting from the travel application excel file		
-		for(int a =1; a<=total_applications;a++) {
-			String city=Travel_Application.getRow(2+a).getCell(4).getStringCellValue();
-			Citys.add(city);
-			city=Travel_Application.getRow(2+a).getCell(6).getStringCellValue();
-			Citys.add(city);
-
-			Date date=Travel_Application.getRow(2+a).getCell(11).getDateCellValue();
-			int period=(int) Travel_Application.getRow(2+a).getCell(12).getNumericCellValue();
-
-			for(int b=0;b<=period;b++) {
-				LocalDate Date = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-				Date = Date.plusDays(b);
-
-				int day=Date.getDayOfMonth();
-				int month=Date.getMonthValue();
-				int year=Date.getYear();
-
-
-				String Day="";
-				String Month="";
-
-				if(day<10) {
-					Day="0"+String.valueOf(day);
-				}else {
-					Day=String.valueOf(day);
-				}
-
-				if(month<10) {
-					Month="0"+String.valueOf(month);
-				}else {
-					Month=String.valueOf(month);
-				}
-
-				String StringDate= Day+"/"+Month+"/"+year;
-				Dates.add(StringDate);
-			}
-
-		}
-
-		Citys = Citys.stream().distinct().collect(Collectors.toList());
-		Dates = Dates.stream().distinct().collect(Collectors.toList());
-
-		int CityRow=9;
-		int DateRow=9;
-
-		for(int a=CityRow;a<=100;a++){	
-			Row row=SettlementApplication_User_Data.getRow(a);
-			if (row != null) {
-				Cell cell = row.getCell(2);
-
-				if (cell != null) {
-					row.removeCell(cell); // This effectively removes the cell
-				}			
-			}
-		}
-
-		for(int a=DateRow;a<=100;a++){
-			Row row=SettlementApplication_User_Data.getRow(a);
-			if (row != null) {
-				Cell cell = row.getCell(3);
-
-				if (cell != null) {
-					row.removeCell(cell); // This effectively removes the cell
-				}			
-			}
-		}
-
-
-
-		for(int a =0; a<Citys.size();a++) {
-			SettlementApplication_User_Data.getRow(a+9).createCell(2).setCellValue(Citys.get(a).toString());		
-		}
-
-		// Adding the dates in the SettlementApplication_User_Data excel sheet in settlement application file
-		for(int a =0; a<Dates.size();a++) {
-			SettlementApplication_User_Data.getRow(a+9).createCell(3).setCellValue(Dates.get(a).toString());
-			try {
-				Application_User_Details.getRow(a+9).createCell(9).setCellValue(Dates.get(a).toString());
-			} catch (Exception e) {
-				Application_User_Details.createRow(a+9);
-				Application_User_Details.getRow(a+9).createCell(9).setCellValue(Dates.get(a).toString());
-			}
-
-
-		}
-
-		ex.TravelApplicationFileWrite();
-		ex.TravelSettlementFileWrite();	
-
-		Travel_City_Category_Gethering.City_Details_Data_Collection(Citys);
-
-		ex.TravelApplicationFileWrite();
-		ex.TravelSettlementFileWrite();	
-
-
-	}
-
+	
 	//@Test(dependsOnMethods = "Travel_Applicant_User_Details_Gathering", priority = 7)	
 	public static void User_Applicable_Travel_Expences_PageSide() throws Exception {
 		Sheet SettlementApplication_User_Data=ex.TravelSettlementGetSheet("SettlementApplication_User_Data");
@@ -2145,11 +2240,6 @@ public class UserDetails_And_Masters_Data_Gathering {
 
 	}
 
-
-	public static void main(String[] args) throws Exception {
-		Travel_Admin_Login();
-		Travel_Expense_Type_Master_Data_Collection();
-	}
 
 	//@Test(dependsOnMethods = "Travel_Admin_Login", priority = 5)
 	public static void Travel_Expense_Type_Master_Data_Collection_Old() throws Exception {

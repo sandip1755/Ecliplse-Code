@@ -2,6 +2,7 @@ package All_Travel_Module_Creation_Data_Classes;
 
 
 import java.time.LocalDate;
+import java.util.Date;
 
 import org.apache.poi.ss.usermodel.Sheet;
 
@@ -32,11 +33,23 @@ public class Travel_User_Details {
 		String Today_Date =ds.DateToString(currentDate); 
 		return Today_Date;
 	}
+	
+	public static String get_Application_Creation_Date()throws Exception {
+		String currentDate = Application_User_Details.getRow(2).getCell(3).getStringCellValue();
+		return currentDate;
+	}
+	
+	public static void put_Application_Creation_Date(String currentDate)throws Exception {
+		Application_User_Details.getRow(2).createCell(3).setCellValue(currentDate);
+		ex.TravelApplicationFileWrite();
+	}
+	
+	
 
 	public static String get_Applicant_User_Name()throws Exception {		
 		String User_Name =null;
 		User_Name = Application_User_Details.getRow(4).getCell(0).getStringCellValue();
-		User_Name = User_Name.replace(" ", " ");
+		User_Name = User_Name.replace("  ", " ");
 		return User_Name;
 	}
 

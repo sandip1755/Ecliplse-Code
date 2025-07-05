@@ -51,7 +51,7 @@ public class Travel_City_Category_Gethering {
 			ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Loc");
 			ds.idClick("ctl00_ContentPlaceHolder2_btnsearch_Loc");			
 
-			Thread.sleep(6000);
+			ds.LoadingPageWait();
 			String recondsCount = ds.XpGetText("//div[@id='ctl00_ContentPlaceHolder2_Tabbind_TabCitySearch']//span[@class='selected-item-counter']");
 
 			int TotalRecords =Integer.valueOf(recondsCount.split(" ")[0]);			

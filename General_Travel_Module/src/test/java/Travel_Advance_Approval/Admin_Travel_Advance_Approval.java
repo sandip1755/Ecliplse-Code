@@ -253,7 +253,7 @@ public class Admin_Travel_Advance_Approval {
 		String Exp_ReportingMangerName = Travel_User_Details.get_Applicant_Reporting_Manager();
 		String Exp_BranchName = Travel_User_Details.get_Applicant_Branch_Name_();
 		String Exp_Designation = Travel_User_Details.get_Applicant_Designation();
-		String Exp_ApplicationDate =Travel_User_Details.get_Applicant_Today_Date();
+		String Exp_ApplicationDate =Travel_User_Details.get_Application_Creation_Date();
 
 		////////User Data Comparison
 

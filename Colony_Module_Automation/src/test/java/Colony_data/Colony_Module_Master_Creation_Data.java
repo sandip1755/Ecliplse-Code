@@ -282,6 +282,7 @@ public class Colony_Module_Master_Creation_Data {
 		private static int get_Block_Room_Master_Colony_Name_Column = 4;
 		private static int get_Block_Room_Master_Block_Name_Column = 5;
 		private static int get_Block_Room_Master_Effective_Date_Column = 6;
+		private static int get_Block_Room_Master_Free_Units_Column = 7;
 
 		public static int  get_Block_Room_Master_Creating_Records() {
 			int total =0;
@@ -337,6 +338,13 @@ public class Colony_Module_Master_Creation_Data {
 			value = Block_Room_Master.getRow(2 + i).getCell(get_Block_Room_Master_Effective_Date_Column).getDateCellValue();
 			return value;
 		}
+		
+		public static double get_Block_Room_Master_Free_Units (int i) {
+			double value =0;
+			value = Block_Room_Master.getRow(2 + i).getCell(get_Block_Room_Master_Free_Units_Column).getNumericCellValue();
+			return value;
+		}
+
 
 
 		//putters
@@ -347,6 +355,7 @@ public class Colony_Module_Master_Creation_Data {
 		private static int put_Block_Room_Master_Colony_Name_Column = 13;
 		private static int put_Block_Room_Master_Block_Name_Column = 14;
 		private static int put_Block_Room_Master_Effective_Date_Column = 15;
+		private static int put_Block_Room_Master_Free_Units_Column = 16;
 
 		public static void put_Block_Room_Master_Existing_Records(int records) throws Exception {
 			Block_Room_Master.getRow(1).createCell(10).setCellValue(records);
@@ -431,12 +440,12 @@ public class Colony_Module_Master_Creation_Data {
 			ex.ColonyModuleAdminFileWrite(); 
 		}
 
-		public static void put_Block_Room_Master_Creation_Status(int i, String Status) throws Exception {
+		public static void put_Block_Room_Master_Free_Units(int i, int FreeUnits) throws Exception {
 			try {
-				Block_Room_Master.getRow(2 + i).createCell(put_Block_Room_Master_Effective_Date_Column + 1).setCellValue(Status);
+				Block_Room_Master.getRow(2 + i).createCell(put_Block_Room_Master_Free_Units_Column).setCellValue(FreeUnits);
 			} catch (Exception e) {
 				Block_Room_Master.createRow(2 + i);
-				Block_Room_Master.getRow(2 + i).createCell(put_Block_Room_Master_Effective_Date_Column + 1).setCellValue(Status);
+				Block_Room_Master.getRow(2 + i).createCell(put_Block_Room_Master_Free_Units_Column).setCellValue(FreeUnits);
 
 			}
 			ex.ColonyModuleAdminFileWrite(); 

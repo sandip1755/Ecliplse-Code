@@ -1,5 +1,6 @@
 package Travel_Application_Approval;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
@@ -105,6 +106,8 @@ public class Admin_Travel_Application_Creation {
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder3_ddlEmp",Travel_User_Details.get_Applicant_User_ID());
 		Assert.assertTrue(true);
 		Thread.sleep(15000);
+		
+		Travel_User_Details.put_Application_Creation_Date(Travel_User_Details.get_Application_Creation_Date());
 
 		String ReportingMangerNameID = "ctl00_ContentPlaceHolder3_ddlEmployeeSupervisor",
 				BandID = "ctl00_ContentPlaceHolder3_lblbandname",

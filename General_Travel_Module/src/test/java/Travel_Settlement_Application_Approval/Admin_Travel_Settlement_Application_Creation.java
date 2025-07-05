@@ -104,7 +104,7 @@ public class Admin_Travel_Settlement_Application_Creation {
 				Exp_Designation = Travel_User_Details.get_Applicant_Designation(),Exp_Department = Travel_User_Details.get_Applicant_Department(),Exp_Grade = Travel_User_Details.get_Applicant_Grade(),
 				Exp_EmpType = Travel_User_Details.get_Applicant_Employment_Type(),Exp_Category = Travel_User_Details.get_Applicant_Category(),Exp_SubBranch = Travel_User_Details.get_Applicant_Sub_Branch(),
 				Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment(),Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name(),
-				Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name(),Exp_ApprovalDate = Travel_User_Details.get_Applicant_Today_Date();
+				Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name(),Exp_ApprovalDate = Travel_User_Details.get_Application_Creation_Date();
 
 		//////// User Data Comparison
 

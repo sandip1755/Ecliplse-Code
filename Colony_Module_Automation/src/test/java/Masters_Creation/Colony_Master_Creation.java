@@ -531,6 +531,7 @@ public class Colony_Master_Creation {
 		List<String> ExistingCombination = new ArrayList<String>();
 		int lastAddedRecordsCount =0;
 		boolean duplicateValidation = false;
+		boolean BlankValidation = false;
 		ds.xClick("//span[normalize-space()='Masters']");
 		ds.xClick("//span[normalize-space()='Colony Master']");
 		ds.xClick("//span[normalize-space()='Block Room Master']");	
@@ -541,7 +542,7 @@ public class Colony_Master_Creation {
 			Thread.sleep(2000);
 		} catch (Exception e) {		}
 
-		int Room_Number_No=0,	Room_Capacity_No=0,	Room_Rent_Perhead_No=0,	Room_Rent_No=0,	Colony_Name_No=0,	Block_Name_No=0,	Effective_Date_No=0;	
+		int Room_Number_No=0,	Room_Capacity_No=0,	Room_Rent_Perhead_No=0,	Room_Rent_No=0,	Colony_Name_No=0,	Block_Name_No=0,	Free_Unit_No=0,	Effective_Date_No=0;	
 
 		int Total_Headers = ds.xTotalRecords("//table[@id='tblrp']//th");	
 		for(int i = 1; i<=Total_Headers;i++) {
@@ -568,6 +569,9 @@ public class Colony_Master_Creation {
 			else if(HeaderName.equalsIgnoreCase("Effective Date")) {
 				Effective_Date_No=i;
 			}
+			else if(HeaderName.equalsIgnoreCase("Free Unit")) {
+				Free_Unit_No=i;
+			}	
 		}
 
 		String BaseXpath = "//table[@id='tblrp']/tbody/tr";
@@ -579,6 +583,7 @@ public class Colony_Master_Creation {
 			int Room_Capacity = Integer.valueOf( ds.XpGetText(BaseXpath+"["+i+"]//td["+Room_Capacity_No+"]"));
 			int Room_Rent_Per_head = Integer.valueOf( ds.XpGetText(BaseXpath+"["+i+"]//td["+Room_Rent_Perhead_No+"]"));
 			int Room_Rent = Integer.valueOf(ds.XpGetText(BaseXpath+"["+i+"]//td["+Room_Rent_No+"]"));
+			int Free_Unit = Integer.valueOf(ds.XpGetText(BaseXpath+"["+i+"]//td["+Free_Unit_No+"]"));
 			String Colony_Name = ds.XpGetText(BaseXpath+"["+i+"]//td["+Colony_Name_No+"]");
 			String Block_Name = ds.XpGetText(BaseXpath+"["+i+"]//td["+Block_Name_No+"]");
 			String Effective_Date = ds.XpGetText(BaseXpath+"["+i+"]//td["+Effective_Date_No+"]");
@@ -594,7 +599,7 @@ public class Colony_Master_Creation {
 			Block_Room_Master.put_Block_Room_Master_Colony_Name(i, Colony_Name);
 			Block_Room_Master.put_Block_Room_Master_Block_Name(i, Block_Name);
 			Block_Room_Master.put_Block_Room_Master_Effective_Date(i, Effective_Date);
-			Block_Room_Master.put_Block_Room_Master_Creation_Status(i, "Old");
+			Block_Room_Master.put_Block_Room_Master_Free_Units(i, Free_Unit);
 
 		}
 
@@ -603,13 +608,14 @@ public class Colony_Master_Creation {
 		String Room_Capacity_ID ="ctl00_ContentPlaceHolder2_txtRoomCapacity";
 		String Room_Rent_Perhead_ID ="ctl00_ContentPlaceHolder2_txtRoomRentPH";
 		String Total_Room_Rent_ID ="ctl00_ContentPlaceHolder2_txtRoomRent";
+		String Free_Units_ID = "ctl00_ContentPlaceHolder2_txtFreeUnit";
 		String Colony_Name_ID ="ctl00_ContentPlaceHolder2_ddlColony";
 		String Block_Name_ID ="ctl00_ContentPlaceHolder2_ddlBlock";
 		String Effective_Date_ID ="ctl00_ContentPlaceHolder2_txtEffectiveDate";
 
 
 		// Mandatory Fields and clear Button Validation	
-		{
+		if(BlankValidation == true){
 
 			ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");
 			Thread.sleep(1000);
@@ -772,6 +778,8 @@ public class Colony_Master_Creation {
 			String Colony_Name = Block_Room_Master.get_Block_Room_Master_Colony_Name(Creation);
 			String Block_Name = Block_Room_Master.get_Block_Room_Master_Block_Name(Creation);
 			Date Effective_Date = Block_Room_Master.get_Block_Room_Master_Effective_Date(Creation);
+			String Free_Units = String.valueOf(Block_Room_Master.get_Block_Room_Master_Free_Units(Creation)).trim();
+			
 
 			String Combination = (Room_Number+Colony_Name+Block_Name);
 
@@ -780,6 +788,7 @@ public class Colony_Master_Creation {
 				try {
 					ds.idSendkeys(Room_Number_ID, Room_Number);
 				} catch (Exception e) {
+					Thread.sleep(1500);
 					ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");
 					Thread.sleep(1500);
 					ds.idSendkeys(Room_Number_ID, Room_Number);
@@ -796,6 +805,7 @@ public class Colony_Master_Creation {
 					ds.idSendkeys(Room_Capacity_ID, Room_Capacity);				
 					ds.idSendkeys(Room_Rent_Perhead_ID, Room_Rent_Perhead);
 					ds.idSendkeys(Total_Room_Rent_ID, Total_Room_Rent);
+					ds.idSendkeys(Free_Units_ID, Free_Units);
 					Thread.sleep(1100);
 					ds.idDropDownSelectByText(Colony_Name_ID, Colony_Name);
 					Thread.sleep(1100);
@@ -811,7 +821,7 @@ public class Colony_Master_Creation {
 
 						ds.TakeScreenshotOnImage("Blocks Options Showing Wrong for the Colony Name "+Colony_Name,"\n Expected Block Options: "+ExpDropdownValues+"\n Actual Blocks Options :"+ActDropdownValues, FolderName);						
 					}
-
+					ds.ImpWait(3);
 
 					ds.idDropDownSelectByText(Block_Name_ID, Block_Name);
 					ds.idSendDate(Effective_Date_ID, Effective_Date);
@@ -833,6 +843,7 @@ public class Colony_Master_Creation {
 					ds.idSendkeys(Room_Capacity_ID, Room_Capacity);					
 					ds.idSendkeys(Room_Rent_Perhead_ID, Room_Rent_Perhead);
 					ds.idSendkeys(Total_Room_Rent_ID, Total_Room_Rent);
+					ds.idSendkeys(Free_Units_ID, Free_Units);
 					ds.idDropDownSelectByText(Colony_Name_ID, Colony_Name);
 					Thread.sleep(1000);
 					ds.idDropDownSelectByText(Block_Name_ID, Block_Name);
@@ -840,7 +851,7 @@ public class Colony_Master_Creation {
 
 					Thread.sleep(500);
 					ds.idClick("ctl00_ContentPlaceHolder2_btn_Add");
-
+					ds.ImpWait(3);
 					String Message = ds.getPopUpMessage();
 					Thread.sleep(500);
 					if(Message.contains("already exists")) {
@@ -886,7 +897,9 @@ public class Colony_Master_Creation {
 						else if(HeaderName.equalsIgnoreCase("Colony Name")) {
 							Colony_Name_No=j;
 						}
-
+						else if(HeaderName.equalsIgnoreCase("Free Unit")) {
+							Free_Unit_No=j;
+						}
 						else if(HeaderName.equalsIgnoreCase("Block Name")) {
 							Block_Name_No=j;
 						}
@@ -905,11 +918,12 @@ public class Colony_Master_Creation {
 						String Act_Room_Capacity = ds.XpGetText(BaseXpath+"["+k+"]//td["+Room_Capacity_No+"]").trim();
 						String Act_Room_Rent_Per_head = ds.XpGetText(BaseXpath+"["+k+"]//td["+Room_Rent_Perhead_No+"]").trim();
 						String Act_Room_Rent = ds.XpGetText(BaseXpath+"["+k+"]//td["+Room_Rent_No+"]").trim();
+						String Act_Free_Units = ds.XpGetText(BaseXpath+"["+k+"]//td["+Free_Unit_No+"]").trim();
 
 						String newEffective_Date=ds.DateToString(Block_Room_Master.get_Block_Room_Master_Effective_Date(Creation));
 
-						String Act_Combination = (Act_Room_Number+" "+Act_Colony_Name+" "+Act_Block_Name+" "+Act_Effective_Date+" "+Act_Room_Capacity+" "+Act_Room_Rent_Per_head+" "+Act_Room_Rent);
-						String Exp_Combination = (Room_Number+" "+Colony_Name+" "+Block_Name+" "+newEffective_Date+" "+Room_Capacity+" "+Room_Rent_Perhead+" "+Total_Room_Rent);
+						String Act_Combination = (Act_Room_Number+" "+Act_Colony_Name+" "+Act_Block_Name+" "+Act_Effective_Date+" "+Act_Room_Capacity+" "+Act_Room_Rent_Per_head+" "+Act_Room_Rent+" "+Act_Free_Units);
+						String Exp_Combination = (Room_Number+" "+Colony_Name+" "+Block_Name+" "+newEffective_Date+" "+Room_Capacity+" "+Room_Rent_Perhead+" "+Total_Room_Rent+" "+Free_Units);
 
 						//					System.out.println("Act_Combination: "+Act_Combination);
 						//					System.out.println("Exp_Combination: "+Exp_Combination);
@@ -924,12 +938,13 @@ public class Colony_Master_Creation {
 							ds.makeGreen("x", BaseXpath+"["+k+"]//td["+Room_Capacity_No+"]");
 							ds.makeGreen("x", BaseXpath+"["+k+"]//td["+Room_Rent_Perhead_No+"]"); 
 							ds.makeGreen("x", BaseXpath+"["+k+"]//td["+Room_Rent_No+"]");
+							ds.makeGreen("x", BaseXpath+"["+k+"]//td["+Free_Unit_No+"]");
 							break;
 						}
 
 						else if(k==newTotal_Records && !Act_Combination.equalsIgnoreCase(Exp_Combination)) {
 							ds.TakeScreenshotOnImage("Created Record "+Creation +" was not showing in the Records Table ",
-									"Room_Number : "+Room_Number+", Colony_Name : "+Colony_Name+", Block_Name : "+Block_Name+", Effective_Date : "+newEffective_Date+", Room_Capacity : "+Room_Capacity+", Room_Rent_Perhead : "+Room_Rent_Perhead+", Total_Room_Rent : "+Total_Room_Rent,FolderName);
+									"Room_Number : "+Room_Number+", Colony_Name : "+Colony_Name+", Block_Name : "+Block_Name+", Effective_Date : "+newEffective_Date+", Room_Capacity : "+Room_Capacity+", Room_Rent_Perhead : "+Room_Rent_Perhead+", Total_Room_Rent : "+Total_Room_Rent+", Free Units : "+Free_Units,FolderName);
 						}			
 					}				
 				}			
@@ -969,6 +984,9 @@ public class Colony_Master_Creation {
 			else if(HeaderName.equalsIgnoreCase("Colony Name")) {
 				Colony_Name_No=j;
 			}
+			else if(HeaderName.equalsIgnoreCase("Free Unit")) {
+				Free_Unit_No=j;
+			}
 
 			else if(HeaderName.equalsIgnoreCase("Block Name")) {
 				Block_Name_No=j;
@@ -994,6 +1012,7 @@ public class Colony_Master_Creation {
 				int Room_Capacity = Integer.valueOf( ds.XpGetText(BaseXpath+"["+i+"]//td["+Room_Capacity_No+"]"));
 				int Room_Rent_Per_head = Integer.valueOf( ds.XpGetText(BaseXpath+"["+i+"]//td["+Room_Rent_Perhead_No+"]"));
 				int Room_Rent = Integer.valueOf(ds.XpGetText(BaseXpath+"["+i+"]//td["+Room_Rent_No+"]"));
+				int Free_Units = Integer.valueOf(ds.XpGetText(BaseXpath+"["+i+"]//td["+Free_Unit_No+"]"));
 
 				lastAddedRecordsCount=lastAddedRecordsCount+1;
 
@@ -1005,7 +1024,7 @@ public class Colony_Master_Creation {
 				Block_Room_Master.put_Block_Room_Master_Colony_Name(lastAddedRecordsCount, Colony_Name);
 				Block_Room_Master.put_Block_Room_Master_Block_Name(lastAddedRecordsCount, Block_Name);
 				Block_Room_Master.put_Block_Room_Master_Effective_Date(lastAddedRecordsCount, Effective_Date);
-				Block_Room_Master.put_Block_Room_Master_Creation_Status(lastAddedRecordsCount, "New Record");
+				Block_Room_Master.put_Block_Room_Master_Free_Units(lastAddedRecordsCount, Free_Units);
 
 			}
 

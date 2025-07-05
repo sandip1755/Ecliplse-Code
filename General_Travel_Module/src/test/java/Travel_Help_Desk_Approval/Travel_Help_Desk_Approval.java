@@ -140,7 +140,7 @@ public class Travel_Help_Desk_Approval {
 					//double Actual_Count =Double.valueOf(ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Count_Column+"]").split("/")[1].trim());
 					String Actual_Status = ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Status_Column+"]");
 
-					String Expected_Approval_Date = Travel_User_Details.get_Applicant_Today_Date();
+					String Expected_Approval_Date = Travel_User_Details.get_Application_Creation_Date();
 					String Expected_Employee_Code = Travel_User_Details.get_Applicant_User_ID();
 					String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();
 					String Expected_Branch = Travel_User_Details.get_Applicant_Branch_Name_();
@@ -254,7 +254,7 @@ public class Travel_Help_Desk_Approval {
 				Exp_Mobile_no = Travel_User_Details.get_Applicant_Mobile_Number(),
 				Exp_PAN_No = Travel_User_Details.get_Applicant_Pan_Card_No();
 
-		String Exp_ApplicationDate =Travel_User_Details.get_Applicant_Today_Date();
+		String Exp_ApplicationDate =Travel_User_Details.get_Application_Creation_Date();
 		Exp_ApplicationDate=Exp_ApplicationDate.replace("/0", "/");
 
 		////////User Data Comparison
@@ -500,7 +500,7 @@ public class Travel_Help_Desk_Approval {
 				String Actual_Manager = ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Manager_Column+"]");
 				String Actual_Status = ds.XpGetText("//table[@id='tblrp']//tr["+i+"]/td["+Status_Column+"]");
 
-				String Expected_Approval_Date = Travel_User_Details.get_Applicant_Today_Date();
+				String Expected_Approval_Date = Travel_User_Details.get_Application_Creation_Date();
 				Expected_Approval_Date=Expected_Approval_Date.replace("/0", "/");
 				String Expected_Employee_Code = Travel_User_Details.get_Applicant_User_ID();
 				String Expected_Employee_Name = Travel_User_Details.get_Applicant_User_Name();

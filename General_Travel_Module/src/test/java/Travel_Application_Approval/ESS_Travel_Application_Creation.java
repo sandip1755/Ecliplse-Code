@@ -31,15 +31,6 @@ public class ESS_Travel_Application_Creation {
 	public static void ESS_Applicant_Login() throws Exception {
 		ds.ImpWait(4);
 
-		if(Travel_Application_Data.get_Masters_Data_Applicant_Data()==true) {
-			UserDetails_And_Masters_Data_Gathering.Travel_Admin_Login();
-			//UserDetails_And_Masters_Data_Gathering.travelModeMasterDataCollection();
-			//UserDetails_And_Masters_Data_Gathering.travelModesDesignationWise();
-			UserDetails_And_Masters_Data_Gathering.Travel_Applicant_User_Details_Gathering();
-			UserDetails_And_Masters_Data_Gathering.User_Applicable_Travel_Modes();
-			ds.AdminLogOut();				
-		} 
-
 		String URL = Travel_Application_Data.get_Travel_Application_URL();
 		String Applicant_LoginID = Travel_Application_Data.get_Travel_Applicant_LoginID();
 
@@ -54,18 +45,25 @@ public class ESS_Travel_Application_Creation {
 			ds.idClick("ctl00_lbtnEss");
 		} catch (Exception e) {		}
 
-		// Closing the Change password pop up
+		
 		try {
+			ds.ImpWait(1);
+			ds.acceptAlert();
+		} catch (Exception e) {				}
+		try {
+			ds.ImpWait(1);
+			ds.acceptAlert();
+		} catch (Exception e) {				}
+		ds.ImpWait(4);
+		
+		try {
+			ds.ImpWait(4);
 			ds.EnableIdElement("ctl00_ContentPlaceHolder2_btnclosepopup");
+			ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
+			Thread.sleep(1000);
 			ds.idClick("ctl00_ContentPlaceHolder2_btnclosepopup");
 		} catch (Exception e) {	}
 
-		
-		ds.ImpWait(1);
-		try {
-			ds.acceptAlert();
-		} catch (Exception e) {				}
-		
 		
 		ds.xClick("//a[@role='button']");
 		ds.xClick("//span[normalize-space()='Travel Details']");
@@ -107,6 +105,8 @@ public class ESS_Travel_Application_Creation {
 		try {
 			ds.idClick("ctl00_ContentPlaceHolder3_btn_head_add");
 		} catch (Exception e) {}
+		
+		Travel_User_Details.put_Application_Creation_Date(Travel_User_Details.get_Applicant_Today_Date());
 
 		// User Profile Data
 		String EmployeeNameID = "ctl00_ContentPlaceHolder3_lblemp";
@@ -1088,6 +1088,14 @@ public class ESS_Travel_Application_Creation {
 		ds.idSendkeys("txtusename", AdminLoginID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		
+		try {
+			Thread.sleep(5000);
+				ds.acceptAlert();
+		} catch (Exception e) {
+		}
+		
+		
 
 	}
 
@@ -1767,24 +1775,11 @@ public class ESS_Travel_Application_Creation {
 	}
 
 
-
-
 public static void main(String[] args) throws Exception {
 	Admin_Login();
-	 Admin_Travel_Application_Navigation();
-	 Admin_Travel_Application_Finding();
-	 Admin_side_Travel_Booking_Records_Validation();
-	
-	
-	
-	
+	Admin_Travel_Application_Navigation();
+	Admin_Travel_Application_Finding();
+	Admin_side_Travel_Booking_Records_Validation();
 }
-
-
-
-
-
-
-
 
 }

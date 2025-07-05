@@ -124,7 +124,7 @@ public class Admin_Salary_Process {
 		double Total_Approved_Self_Pay_Yes_Amount=Travel_Settlement_Application_Data.get_Travel_approverd_SelfPay_Yes_Amount();
 		double Travel_Advance_Amount = Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
 
-		String ClaimApprovalDate = Travel_User_Details.get_Applicant_Today_Date();
+		String ClaimApprovalDate = Travel_User_Details.get_Application_Creation_Date();
 		int ApprovalMonth=Integer.valueOf(ClaimApprovalDate.split("/")[1]);
 		ds.idDropDownSelectWithIndex("ctl00_ContentPlaceHolder2_ddl_search_month", (ApprovalMonth-1));
 

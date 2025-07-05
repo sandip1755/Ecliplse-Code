@@ -2,13 +2,13 @@
 <launchConfiguration type="org.testng.eclipse.launchconfig">
     <stringAttribute key="org.eclipse.jdt.launching.CLASSPATH_PROVIDER" value="org.eclipse.m2e.launchconfig.classpathProvider"/>
     <stringAttribute key="org.eclipse.jdt.launching.MAIN_TYPE" value="org.testng.remote.RemoteTestNG"/>
-    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="Travel_Module_New_Version"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="General_Travel_Module"/>
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.m2e.launchconfig.sourcepathProvider"/>
     <mapAttribute key="org.testng.eclipse.ALL_CLASS_METHODS">
-        <mapEntry key="ESS_Travel.ESS_Travel_Application_Creation" value="Admin_side_Travel_Booking_Records_Validation;ESS_Travel_Details_Creation;Admin_Travel_Application_Finding;ESS_Applicant_Login;ESS_Saving_Travel_Application;ESS_Advance_Agenda_Details_Creation;Admin_Logout;ESS_Applicant_LogOut;ESS_Booking_Details_Creation;Admin_Login;Existing_Tavel_Tickets_Storing;Admin_side_Travel_Records_Validation;Admin_side_Travel_Advance_Agenda_Details_Validation;Admin_side_User_Details_Validation;Admin_Travel_Application_Navigation;ESS_Applicant_Profile_Data_Validation"/>
+        <mapEntry key="Travel_Application_Approval.ESS_Travel_Application_Creation" value="Admin_Travel_Application_Finding;ESS_Travel_Details_Creation;Admin_side_Travel_Booking_Records_Validation;ESS_Saving_Travel_Application;Admin_Travel_Application_Navigation;Admin_Login;ESS_Booking_Details_Creation;Admin_side_User_Details_Validation;main;ESS_Advance_Agenda_Details_Creation;ESS_Applicant_Profile_Data_Validation;Admin_Logout;Admin_side_Travel_Advance_Agenda_Details_Validation;ESS_Applicant_LogOut;Existing_Tavel_Tickets_Storing;Admin_side_Travel_Records_Validation;ESS_Applicant_Login"/>
     </mapAttribute>
     <listAttribute key="org.testng.eclipse.CLASS_TEST_LIST">
-        <listEntry value="ESS_Travel.ESS_Travel_Application_Creation"/>
+        <listEntry value="Travel_Application_Approval.ESS_Travel_Application_Creation"/>
     </listAttribute>
     <listAttribute key="org.testng.eclipse.METHOD_TEST_LIST"/>
     <listAttribute key="org.testng.eclipse.PACKAGE_TEST_LIST"/>

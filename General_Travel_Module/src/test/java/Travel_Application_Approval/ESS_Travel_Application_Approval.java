@@ -20,7 +20,7 @@ public class ESS_Travel_Application_Approval {
 	static DriverSetup ds = new DriverSetup();
 
 	
-	public static int ApproverLevel=3;
+	public static int ApproverLevel=2;
 	static String FolderName ="ESS_Travel_Appli_Approval//ApproverLevel "+ApproverLevel;
 
 
@@ -140,7 +140,7 @@ public class ESS_Travel_Application_Approval {
 		String Exp_BussSegment = Travel_User_Details.get_Applicant_Bussiness_Segment();
 		String Exp_VerticalName = Travel_User_Details.get_Applicant_Vertical_Name();
 		String Exp_SubVerticalName = Travel_User_Details.get_Applicant_Sub_Vertical_Name();
-		String Exp_ApplicationDate = Travel_User_Details.get_Applicant_Today_Date();
+		String Exp_ApplicationDate = Travel_User_Details.get_Application_Creation_Date();
 
 		// User Data Comparison
 		boolean pic = false;
