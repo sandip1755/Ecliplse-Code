@@ -32,7 +32,6 @@
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Colony_master"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Login_Data"/>
-    <fullyQualifiedTypeName name="org.openqa.selenium.By"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Colony_Block_Master"/>
     <fullyQualifiedTypeName name="Colony_data.Colony_Module_Master_Creation_Data.Block_Room_Master"/>
     <fullyQualifiedTypeName name="java.lang.Exception"/>
@@ -58,6 +57,7 @@
     <fullyQualifiedTypeName name="org.openqa.selenium.WebDriver"/>
     <fullyQualifiedTypeName name="All_Travel_Module_Creation_Data_Classes.Travel_User_Details"/>
     <fullyQualifiedTypeName name="org.testng.annotations.AfterClass"/>
-    <fullyQualifiedTypeName name="java.lang.Thread"/>
     <fullyQualifiedTypeName name="Travel_Application_Approval.ESS_Travel_Application_Creation"/>
+    <fullyQualifiedTypeName name="java.lang.Thread"/>
+    <fullyQualifiedTypeName name="org.openqa.selenium.By"/>
 </qualifiedTypeNameHistroy>

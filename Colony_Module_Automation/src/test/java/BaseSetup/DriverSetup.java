@@ -309,11 +309,20 @@ public class DriverSetup {
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
 		DriverSetup.makeOrange("id", id);
 		Actions a = new Actions(driver);
+		driver.findElement(By.id(id)).clear();
 
 		WebElement e = driver.findElement(By.id(id));
 		a.moveToElement(e).doubleClick().keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL).sendKeys(Keys.DELETE).perform();		
 		e.clear();		
-		e.sendKeys(Keys.ARROW_UP,sendKeysData);
+		e.sendKeys(Keys.ARROW_UP,Keys.DELETE,Keys.BACK_SPACE,sendKeysData);
+	}
+	
+	public void idSendkeysNumber(String id,String sendKeysData) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", driver.findElement(By.id(id)));
+		DriverSetup.makeOrange("id", id);
+		driver.findElement(By.id(id)).clear();
+		driver.findElement(By.id(id)).sendKeys(Keys.ARROW_UP,Keys.DELETE,Keys.BACK_SPACE,sendKeysData);
+
 	}
 
 	public void idSendkeys(String id,double sendKeysData) {

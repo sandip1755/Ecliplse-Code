@@ -433,24 +433,16 @@ public class Admin_Travel_Settlement_Application_Approval {
 				String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_GridView1']//tr[1]/th[" + i + "]");
 
 				// Storing the Details of Limit Amount
-				if (HeaderName.contains("Expense Type")) {
-					Expense_Type_Column = i;
-				}
+				if (HeaderName.contains("Expense Type")) {Expense_Type_Column = i;}
 
 				// Storing the Details of Expense Amount
-				if (HeaderName.equalsIgnoreCase("Amount")) {
-					Expense_Amount_Column = i;
-				}
+				else if (HeaderName.equalsIgnoreCase("Amount")) {Expense_Amount_Column = i;}
 
 				// Storing the Details of Approved Amount
-				if (HeaderName.contains("Approved Amount")) {
-					Approved_Amount_Column = i;
-				}
-
+				else if (HeaderName.contains("Approved Amount")) {Approved_Amount_Column = i;}
+				
 				// Storing the Details of Self Pay
-				if (HeaderName.contains("Self Pay")) {
-					Self_Pay_Column = i;
-				}	
+				else if (HeaderName.contains("Self Pay")) {Self_Pay_Column = i;}	
 			}
 
 			String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_GridView1']//tr[@class='middle_table class-border-left']";
@@ -458,6 +450,11 @@ public class Admin_Travel_Settlement_Application_Approval {
 			int TotalExpenses = ds.xTotalRecords(BaseXpath);
 
 			for(int i=1;i<=TotalExpenses;i++) {
+				if(Expense_Type_Column ==0) {
+					ds.TakeScreenshotOnImage("Travel Settlement Approver side not showing the Expense Type Column and Unable to validate the data ","",FolderName);
+					break;
+				}
+				
 				String ExpenseType = ds.XpGetText(BaseXpath+"["+i+"]/td["+Expense_Type_Column+"]");
 				int TotalExpensesInExcelFile= GetTravel_Settlement_Details.get_Settlement_Total_Expenses_Records();
 
@@ -542,7 +539,7 @@ public class Admin_Travel_Settlement_Application_Approval {
 	}
 
 
-	//@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 3)
+	@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 3)
 	public static void Admin_Travel_Settlement_App_Approval_Expense_Details_Validation() throws Exception {
 
 		ds.ImpWait(5);
@@ -724,8 +721,10 @@ public class Admin_Travel_Settlement_Application_Approval {
 				String Expected_To_Time =ds.TimeToString12HrFormatWithAmPm( GetTravel_Settlement_Details.get_Settlement_Expense_To_Time(Creation));
 				String Actual_To_Time = ds.XpGetAttriVal(BaseXpath + "[" + To_Time_Column + "]//input[1]","value");
 
-				if(Creation<10) {
+				if(Creation<9) {
 					Actual_To_Time = ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_GridView1_ctl0"+(Creation+1)+"_txtTo_Time","value");
+				}else {
+					Actual_To_Time = ds.IDGetAttriVal("ctl00_ContentPlaceHolder3_GridView1_ctl"+(Creation+1)+"_txtTo_Time","value");
 				}
 
 				if (Actual_To_Time.equals(Expected_To_Time)) {
@@ -961,7 +960,7 @@ public class Admin_Travel_Settlement_Application_Approval {
 		}
 	}
 
-	//@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
+	@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
 	public static void Admin_Travel_Settlement_App_Approval_Travel_Details_Validation() throws Exception {
 		ds.ImpWait(5);
 		
@@ -973,7 +972,7 @@ public class Admin_Travel_Settlement_Application_Approval {
 		
 	}
 
-	//@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 5)
+	@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 5)
 	public static void Admin_Travel_Settlement_App_Approval_Booking_Details_Validation() throws Exception {
 
 		ds.xClick("//td[normalize-space()='Travel Other Detail']"); // click on the tab
@@ -986,7 +985,7 @@ public class Admin_Travel_Settlement_Application_Approval {
 
 	}
 
-	//@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 6)
+	@Test(dependsOnMethods = "Admin_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 6)
 	public static void Admin_Travel_Settlement_App_Approval_Agenda_Details_Validation() throws Exception {
 
 		boolean Pic = false;

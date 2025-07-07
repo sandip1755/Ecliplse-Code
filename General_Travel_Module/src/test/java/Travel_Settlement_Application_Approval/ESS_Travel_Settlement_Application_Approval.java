@@ -392,12 +392,13 @@ public class ESS_Travel_Settlement_Application_Approval {
 				String HeaderName = ds.XpGetText("//table[@id='ctl00_ContentPlaceHolder3_GridView1']//tr[1]/th[" + i + "]");
 
 				if (HeaderName.contains("Expense Type")) { Expense_Type_Column = i; }
-				if (HeaderName.equalsIgnoreCase("Amount")) { Expense_Amount_Column = i; } 
-				if (HeaderName.contains("Approved Amount")) { Approved_Amount_Column = i; }
-				if (HeaderName.contains("Self Pay")) { Self_Pay_Column = i; }
-				if (HeaderName.contains("City")) { City_Column = i; }
+				else if (HeaderName.equalsIgnoreCase("Amount")) { Expense_Amount_Column = i; } 
+				else if (HeaderName.contains("Approved Amount")) { Approved_Amount_Column = i; }
+				else if (HeaderName.contains("Self Pay")) { Self_Pay_Column = i; }
+				else if (HeaderName.contains("City")) { City_Column = i; }
 				
 			}
+			
 
 			String BaseXpath = "//table[@id='ctl00_ContentPlaceHolder3_GridView1']//tr[@class='middle_table class-border-left']";
 
@@ -405,6 +406,12 @@ public class ESS_Travel_Settlement_Application_Approval {
 			int TotalExpensesInExcelFile=GetTravel_Settlement_Details.get_Settlement_Total_Expenses_Records();
 
 			for(int i=1;i<=TotalExpenses;i++) {
+				
+				if(Expense_Type_Column ==0) {
+					ds.TakeScreenshotOnImage("Travel Settlement Approver side not showing the Expense Type Column and Unable to validate the data ","",FolderName);
+					break;
+				}
+				
 				String ExpenseType = ds.XpGetText(BaseXpath+"["+i+"]/td["+Expense_Type_Column+"]");
 				String City = ds.XpGetText(BaseXpath+"["+i+"]/td["+City_Column+"]");
 				
@@ -509,7 +516,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	//@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 2)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_Applicant_Profile_Validation", priority = 2)
 	public static void ESS_Travel_Settlement_App_Approval_Expense_Details_Validation() throws Exception {
 
 		ds.xClick("//td[normalize-space()='Expense Detail']");
@@ -906,7 +913,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	//@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 4)
 	public static void ESS_Travel_Settlement_App_Approval_Travel_Details_Validation() throws Exception {
 
 		ds.xClick("//td[normalize-space()='Travel Details']"); // click on the tab
@@ -916,7 +923,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 		Booking_Details_Creation_and_Validation.Travel_Records_Details_Validation(BaseXpath, FolderName);
 	}
 
-	//@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 5)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 5)
 	public static void  ESS_Travel_Settlement_App_Approval_Booking_Details_Validation() throws Exception {
 
 		ds.ImpWait(4);
@@ -929,7 +936,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	//@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 6)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 6)
 	public static void  ESS_Travel_Settlement_App_Approval_Agenda_Details_Validation() throws Exception {
 		
 		boolean Pic = false;
@@ -1021,7 +1028,7 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 	}
 
-	//@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 7)
+	@Test(dependsOnMethods = "ESS_Travel_Settlement_App_Approval_Duplication_Validation_and_Application_Selection", priority = 7)
 	public static void ESS_Travel_Settlement_App_Approval_Submission() throws Exception {
 		ds.ImpWait(5);
 	
@@ -1116,9 +1123,9 @@ public class ESS_Travel_Settlement_Application_Approval {
 
 			ds.xClick("//a[@role='button']");
 			ds.xClick("//span[normalize-space()='Travel Claim Details']");
-			ds.xClick("//span[normalize-space()='Travel Reimbursement']");
+			ds.xClick("//span[normalize-space()='Travel Settlement']");
 			if(Approvers_Count==ApproverLevel) {
-			ds.xClick("//label[normalize-space()='Sanctioned']");
+			ds.xClick("//label[normalize-space()='Approved']");
 			Page = "Sanctioned";
 			BaseXpath=null;
 			BaseXpath = "(//table[@id='tblrp'])[1]/tbody//tr";

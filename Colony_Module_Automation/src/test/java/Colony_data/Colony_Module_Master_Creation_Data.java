@@ -339,9 +339,9 @@ public class Colony_Module_Master_Creation_Data {
 			return value;
 		}
 		
-		public static double get_Block_Room_Master_Free_Units (int i) {
-			double value =0;
-			value = Block_Room_Master.getRow(2 + i).getCell(get_Block_Room_Master_Free_Units_Column).getNumericCellValue();
+		public static int get_Block_Room_Master_Free_Units (int i) {
+			int value =0;
+			value = (int)Block_Room_Master.getRow(2 + i).getCell(get_Block_Room_Master_Free_Units_Column).getNumericCellValue();
 			return value;
 		}
 

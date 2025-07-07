@@ -45,8 +45,8 @@ public class Colony_Master_Creation {
 		ds.ImpWait(5);
 
 		ds.xClick("//span[normalize-space()='Masters']");
-		ds.xClick("//span[normalize-space()='Colony Master']");
-		ds.xClick("//span[normalize-space()='Colony Master']");
+		ds.xClick("(//span[normalize-space()='Colony Master'])[1]");
+		ds.xClick("(//span[normalize-space()='Colony Master'])[2]");
 		List<String> ExistingColonyIDs = new ArrayList<String>();
 		List<String> ExistingColonyNames = new ArrayList<String>();
 		int lastAddedRecordsCount =0;
@@ -778,7 +778,7 @@ public class Colony_Master_Creation {
 			String Colony_Name = Block_Room_Master.get_Block_Room_Master_Colony_Name(Creation);
 			String Block_Name = Block_Room_Master.get_Block_Room_Master_Block_Name(Creation);
 			Date Effective_Date = Block_Room_Master.get_Block_Room_Master_Effective_Date(Creation);
-			String Free_Units = String.valueOf(Block_Room_Master.get_Block_Room_Master_Free_Units(Creation)).trim();
+			int Free_Units = (Block_Room_Master.get_Block_Room_Master_Free_Units(Creation));
 			
 
 			String Combination = (Room_Number+Colony_Name+Block_Name);
@@ -806,7 +806,7 @@ public class Colony_Master_Creation {
 					ds.idSendkeys(Room_Rent_Perhead_ID, Room_Rent_Perhead);
 					ds.idSendkeys(Total_Room_Rent_ID, Total_Room_Rent);
 					ds.idSendkeys(Free_Units_ID, Free_Units);
-					Thread.sleep(1100);
+					Thread.sleep(100);
 					ds.idDropDownSelectByText(Colony_Name_ID, Colony_Name);
 					Thread.sleep(1100);
 

@@ -33,6 +33,18 @@ public class Travel_Help_Desk_Approval {
 		ds.idSendkeys("txtusename", Help_Desk_Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		
+		Thread.sleep(3000);
+		try {
+			ds.acceptAlert();
+			Thread.sleep(1000);
+			ds.acceptAlert();
+			Thread.sleep(1000);
+		} catch (Exception e) {
+		}
+		
+		Thread.sleep(1000);
+		
 		try {
 			ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 		} catch (Exception e) {			}

@@ -49,7 +49,6 @@ public class ESS_Travel_Settlement_Application_Creation {
 			Thread.sleep(1000);
 			ds.acceptAlert();
 		} catch (Exception e) {
-			// TODO: handle exception
 		}
 
 		if(ds.idDisplayed("ctl00_lbtnEss")){
@@ -882,10 +881,6 @@ public class ESS_Travel_Settlement_Application_Creation {
 		ds.ESSLogOut();
 	}
 
-public static void main(String[] args) throws Exception {
-	ESS_Travel_Settlement_Applicant_Login();
-	ESS_Travel_Settlement_Pending_Side_Validation();
-	
-}
+
 
 }

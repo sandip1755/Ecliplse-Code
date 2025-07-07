@@ -36,6 +36,16 @@ public class Admin_Travel_Advance_Approval {
 		ds.idSendkeys("txtusename", Advance_Approver_Login_ID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		Thread.sleep(3000);
+		try {
+			ds.acceptAlert();
+			Thread.sleep(1000);
+			ds.acceptAlert();
+			Thread.sleep(1000);
+		} catch (Exception e) {
+		}
+		
+		Thread.sleep(1000);
 		try {
 	ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 		} catch (Exception e) {		}
@@ -419,6 +429,8 @@ String BaseXpath = "(//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail'])[
 			ds.xClick("//label[normalize-space()='Rejected']");			
 			Travel_Settlement_Application_Data.put_Approved_Travel_Advance_Expense_Amount(0);
 		}
+		
+		ds.LoadingPageWait();
 
 		// Validating the application as per approval in table
 		int Application_Code_Column = 0;
@@ -478,6 +490,17 @@ String BaseXpath = "(//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail'])[
 		ds.idSendkeys("txtusename", AdminLoginID);
 		ds.idSendkeys("txtpassword", "ultimatixh4m5#");
 		ds.idClick("btnlogin");
+		
+		Thread.sleep(3000);
+		try {
+			ds.acceptAlert();
+			Thread.sleep(1000);
+			ds.acceptAlert();
+			Thread.sleep(1000);
+		} catch (Exception e) {
+		}
+		
+		Thread.sleep(1000);
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder1_left_Emp_Search", "Employee Code");
 	}
@@ -492,9 +515,12 @@ String BaseXpath = "(//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail'])[
 		ds.xClick("//span[normalize-space()='Other Payment Process']");
 		ds.xClick("//span[normalize-space()='Payment Process']");
 
-		ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");		
+		ds.idClick("ctl00_ContentPlaceHolder2_btn_head_add");
+		
+		ds.idWaitVisible(30, "ctl00_ContentPlaceHolder2_ddlAddProcess");
 
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlAddProcess", "Travel Advance Amount");
+		Thread.sleep(1000);
 		ds.idDropDownSelect("ctl00_ContentPlaceHolder2_ddlEmp", Applicant);
 
 		double PaymentAmount = Travel_Settlement_Application_Data.get_Approved_Travel_Advance_Expense_Amount();
@@ -1027,7 +1053,11 @@ String BaseXpath = "(//table[@id='ctl00_ContentPlaceHolder3_grv_TravelDetail'])[
 		
 	}
 
-
+public static void main(String[] args) throws Exception {
+	Admin_Side_Travel_Advance_Payment_Approver_Login();
+	Admin_Side_Travel_Advance_Payment_Process_Approval();
+	Admin_Side_Approved_Travel_Advance_Payment_Validation();
+}
 
 
 

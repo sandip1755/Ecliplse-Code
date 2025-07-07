@@ -713,7 +713,10 @@ public class DriverSetup {
 	
 	public void ESSLoadingPageWait() {
 		DriverSetup ds = new DriverSetup();
-		ds.XpWaitInVisible(200, "//img[@src='image_new/indicator-big-ess.gif']");
+		try {
+			ds.XpWaitVisible(5, "//img[@src='image_new/indicator-big-ess.gif']");
+			ds.XpWaitInVisible(200, "//img[@src='image_new/indicator-big-ess.gif']");
+		} catch (Exception e) {	}
 		
 		
 	}

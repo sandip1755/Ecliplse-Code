@@ -1775,11 +1775,4 @@ public class ESS_Travel_Application_Creation {
 	}
 
 
-public static void main(String[] args) throws Exception {
-	Admin_Login();
-	Admin_Travel_Application_Navigation();
-	Admin_Travel_Application_Finding();
-	Admin_side_Travel_Booking_Records_Validation();
-}
-
 }
