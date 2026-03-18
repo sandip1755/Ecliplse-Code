@@ -12,7 +12,7 @@
        		</methods>    	
     	</class>
     	
-    	<class name="Admin_Side.Sanction_Applicant_Data_Gathering"/>
+    	<!--class name="Admin_Side.Sanction_Applicant_Data_Gathering"/-->
 	 	<class name="Admin_Side.Admin_Sanction_Application_Creation"/>
 	 	<class name="ESS_Side.Sanction_Approval_Flow_Multi_Level"/>
 	  

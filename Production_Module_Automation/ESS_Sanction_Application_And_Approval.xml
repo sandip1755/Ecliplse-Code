@@ -12,7 +12,7 @@
           		<include name="ESS_Sanction_Application_And_ApprovalSuite"/>
         	</methods>    	
     	</class>
-    	<class name="Admin_Side.Sanction_Applicant_Data_Gathering"/>
+    	<!--class name="Admin_Side.Sanction_Applicant_Data_Gathering"/-->
 	 	<class name="ESS_Side.ESS_Sanction_Application_Creation"/>
 	 	<class name="ESS_Side.Sanction_Approval_Flow_Multi_Level"/>
     </classes>

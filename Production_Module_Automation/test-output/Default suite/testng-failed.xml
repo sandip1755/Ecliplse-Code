@@ -3,11 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="ESS_Side.Sanction_Approval_Flow_Multi_Level">
+      <class name="Admin_Side.Sanction_Applicant_Data_Gathering">
         <methods>
-          <include name="ESS_Multilevel_Approvals"/>
+          <include name="Sanction_Applicant_User_Details_Gathering"/>
+          <include name="Production_Admin_Login"/>
+          <include name="Production_Admin_LogOut"/>
         </methods>
-      </class> <!-- ESS_Side.Sanction_Approval_Flow_Multi_Level -->
+      </class> <!-- Admin_Side.Sanction_Applicant_Data_Gathering -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
